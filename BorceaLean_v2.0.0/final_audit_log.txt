@@ -1,0 +1,20 @@
+Borcea.eventuallyGC15 : Borcea.EventuallyGC
+Borcea.eventuallyBorcea15 : Borcea.EventuallyBorcea
+Borcea.large_degree_borcea15 :
+  ∃ M,
+    ∀ (m : ℕ),
+      M ≤ m →
+        ∀ (a : ℂ) (y : Fin m → ℂ) (c : ℂ), ∃ w, Borcea.Critical a y w ∧ ‖w - a‖ ≤ Borcea.totalBudget a y c / (↑m + 1)
+def Borcea.EventuallyGC : Prop :=
+∃ M, ∀ (m : ℕ), M ≤ m → Borcea.GCdegree m
+def Borcea.GCdegree : ℕ → Prop :=
+fun m => ∀ (a : ℂ) (y : Fin m → ℂ) (c : ℂ), Borcea.GershgorinAt a y c
+def Borcea.BorceaDegree : ℕ → Prop :=
+fun m => ∀ (a : ℂ) (y : Fin m → ℂ) (c : ℂ), Borcea.BorceaAt a y c
+def Borcea.Critical : {m : ℕ} → ℂ → (Fin m → ℂ) → ℂ → Prop :=
+fun {m} a y w => Polynomial.eval w (Polynomial.derivative (Borcea.targetPolynomial a y)) = 0
+def Borcea.totalBudget : {m : ℕ} → ℂ → (Fin m → ℂ) → ℂ → ℝ :=
+fun {m} a y c => ‖a - c‖ + Borcea.otherBudget y c
+'Borcea.eventuallyGC15' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Borcea.eventuallyBorcea15' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Borcea.large_degree_borcea15' depends on axioms: [propext, Classical.choice, Quot.sound]

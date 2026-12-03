@@ -1,0 +1,57 @@
+Borcea.eventuallyGC15 : Borcea.EventuallyGC
+Borcea.eventuallyBorcea15 : Borcea.EventuallyBorcea
+Borcea.large_degree_borcea15 :
+  ∃ M,
+    ∀ (m : ℕ),
+      M ≤ m →
+        ∀ (a : ℂ) (y : Fin m → ℂ) (c : ℂ), ∃ w, Borcea.Critical a y w ∧ ‖w - a‖ ≤ Borcea.totalBudget a y c / (↑m + 1)
+Borcea.large_degree_polynomial_gc16 :
+  ∃ N,
+    2 ≤ N ∧
+      ∀ (p : Polynomial ℂ),
+        N ≤ p.natDegree →
+          ∀ (a c : ℂ),
+            Polynomial.eval a p = 0 →
+              ∃ w,
+                Polynomial.eval w (Polynomial.derivative p) = 0 ∧
+                  ‖↑p.natDegree * w - ↑(p.natDegree - 1) * a - c‖ ≤
+                    (Multiset.map (fun z => ‖z - c‖) (p.roots.erase a)).sum
+Borcea.large_degree_polynomial_pointwise16 :
+  ∃ N,
+    2 ≤ N ∧
+      ∀ (p : Polynomial ℂ),
+        N ≤ p.natDegree →
+          ∀ (a c : ℂ),
+            Polynomial.eval a p = 0 →
+              ∃ w, Polynomial.eval w (Polynomial.derivative p) = 0 ∧ ‖w - a‖ ≤ Borcea.rootMean16 p c
+Borcea.large_degree_first_variance16 :
+  ∃ N, 2 ≤ N ∧ ∀ (p : Polynomial ℂ), N ≤ p.natDegree → Borcea.criticalHausdorff16 p ≤ Borcea.sigmaOne16 p
+Borcea.large_degree_hausdorff_borcea16 :
+  ∃ N,
+    2 ≤ N ∧
+      ∀ (p : Polynomial ℂ),
+        N ≤ p.natDegree → Borcea.directedHausdorff16 p (Polynomial.derivative p) ≤ Borcea.sigmaOne16 p
+Borcea.large_degree_zero_variance16 :
+  ∃ N, 2 ≤ N ∧ ∀ (p : Polynomial ℂ), N ≤ p.natDegree → Borcea.sigmaOne16 p = 0 → Borcea.criticalHausdorff16 p = 0
+def Borcea.rootBudget16 : Polynomial ℂ → ℂ → ℝ :=
+fun p c => (Multiset.map (fun z => ‖z - c‖) p.roots).sum
+def Borcea.rootMean16 : Polynomial ℂ → ℂ → ℝ :=
+fun p c => Borcea.rootBudget16 p c / ↑p.natDegree
+def Borcea.sigmaOne16 : Polynomial ℂ → ℝ :=
+fun p => sInf (Set.range (Borcea.rootMean16 p))
+def Borcea.rootSet16 : Polynomial ℂ → Set ℂ :=
+fun p => {z | z ∈ p.roots}
+def Borcea.rootDistance16 : Polynomial ℂ → ℂ → ℝ :=
+fun q a => sInf ((fun w => ‖w - a‖) '' Borcea.rootSet16 q)
+def Borcea.directedHausdorff16 : Polynomial ℂ → Polynomial ℂ → ℝ :=
+fun p q => sSup (Borcea.rootDistance16 q '' Borcea.rootSet16 p)
+def Borcea.criticalHausdorff16 : Polynomial ℂ → ℝ :=
+fun p => Borcea.directedHausdorff16 p (Polynomial.derivative p)
+'Borcea.eventuallyGC15' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Borcea.eventuallyBorcea15' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Borcea.large_degree_borcea15' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Borcea.large_degree_polynomial_gc16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Borcea.large_degree_polynomial_pointwise16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Borcea.large_degree_first_variance16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Borcea.large_degree_hausdorff_borcea16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Borcea.large_degree_zero_variance16' depends on axioms: [propext, Classical.choice, Quot.sound]

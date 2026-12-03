@@ -1,0 +1,21 @@
+'Borcea.displacement_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Borcea.degree_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Borcea.gershgorinAt_implies_borceaAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Borcea.borceaAt_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Borcea.quadratic_midpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Borcea.gcDegree_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Borcea.reciprocal_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Borcea.eventuallyGC_iff_not_unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Borcea.fullGC_of_finite_and_eventual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Borcea.fullGC_of_eventual_and_propagation' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Borcea.LargeDegreeGoal : Prop :=
+Borcea.EventuallyGC
+def Borcea.QuarticGoal : Prop :=
+Borcea.BorceaDegree 3
+def Borcea.LocalPolynomialGoal : Prop :=
+∀ (d : ℕ) (P : Polynomial ℂ),
+  1 ≤ d →
+    P.Monic →
+      P.natDegree = d →
+        Polynomial.eval 1 P = 0 →
+          ∃ q, Polynomial.eval q (P + Polynomial.derivative P) = 0 ∧ ‖q‖ ≤ ↑d - 1 ∧ (3 ≤ d → ‖q‖ < ↑d - 1)

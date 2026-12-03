@@ -1,0 +1,2311 @@
+⚠ [7351/7371] Replayed Borcea.Core
+warning: Borcea/Core.lean:59:14: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Core.lean:61:12: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Core.lean:108:62: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Core.lean:118:21: This simp argument is unused:
+  Fin.sum_univ_one
+
+Hint: Omit it from the simp argument list.
+  simp [otherBudget,̵ ̵F̵i̵n̵.̵s̵u̵m̵_̵u̵n̵i̵v̵_̵o̵n̵e̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [7353/7371] Replayed Borcea.Step2
+warning: Borcea/Step2.lean:36:34: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: Borcea/Step2.lean:54:0: 'Borcea.derivative_at_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step2.lean:55:0: 'Borcea.repeated_target_critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step2.lean:56:0: 'Borcea.repeated_target_borcea' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step2.lean:57:0: 'Borcea.not_gershgorinAt_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7354/7371] Replayed Borcea.Step3
+info: Borcea/Step3.lean:98:0: 'Borcea.critical_of_factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step3.lean:99:0: 'Borcea.critical_product_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step3.lean:100:0: 'Borcea.exists_norm_pow_le_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step3.lean:101:0: 'Borcea.critical_product_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7355/7371] Replayed Borcea.Step4
+info: Borcea/Step4.lean:141:0: 'Borcea.target_monic' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step4.lean:142:0: 'Borcea.target_natDegree' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step4.lean:143:0: 'Borcea.target_derivative_natDegree' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step4.lean:144:0: 'Borcea.target_derivative_leadingCoeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step4.lean:145:0: 'Borcea.enumerate_multiset_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step4.lean:146:0: 'Borcea.exists_critical_factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step4.lean:147:0: 'Borcea.unconditional_product_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [7356/7371] Replayed Borcea.Step5
+warning: Borcea/Step5.lean:143:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: Borcea/Step5.lean:250:0: 'Borcea.amgm_fin_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step5.lean:251:0: 'Borcea.degreeRoot_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step5.lean:252:0: 'Borcea.degreeRoot_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step5.lean:253:0: 'Borcea.le_of_pow_le_pow_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step5.lean:254:0: 'Borcea.critical_arithmetic_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step5.lean:255:0: 'Borcea.target_distance_sum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step5.lean:256:0: 'Borcea.critical_centre_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step5.lean:257:0: 'Borcea.degree_le_mul_degreeRoot' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step5.lean:258:0: 'Borcea.borcea_of_near_condition' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step5.lean:259:0: 'Borcea.borcea_at_target_centre' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step5.lean:260:0: 'Borcea.borcea_at_median_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step5.lean:261:0: 'Borcea.critical_free_disk_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [7357/7371] Replayed Borcea.Step6
+warning: Borcea/Step6.lean:114:22: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step6.lean:174:57: This simp argument is unused:
+  Polynomial.eval_one
+
+Hint: Omit it from the simp argument list.
+  simp only [Polynomial.eval_add, Polynomial.eval_mul, P̵o̵l̵y̵n̵o̵m̵i̵a̵l̵.̵e̵v̵a̵l̵_̵o̵n̵e̵,̵Polynomial.eval_pow, Polynomial.eval_sub,
+  ̲  ̲ ̲ ̲ ̲ ̲Polynomial.eval_X, Polynomial.eval_C, one_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Borcea/Step6.lean:161:20: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step6.lean:227:40: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: Borcea/Step6.lean:316:0: 'Borcea.affine_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step6.lean:317:0: 'Borcea.affine_factor_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step6.lean:318:0: 'Borcea.target_comp_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step6.lean:319:0: 'Borcea.affine_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step6.lean:320:0: 'Borcea.affine_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step6.lean:321:0: 'Borcea.critical_affine_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step6.lean:322:0: 'Borcea.otherBudget_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step6.lean:323:0: 'Borcea.gc_expression_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step6.lean:324:0: 'Borcea.gershgorin_affine_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step6.lean:325:0: 'Borcea.otherBudget_nonneg_step6' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step6.lean:326:0: 'Borcea.otherBudget_zero_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step6.lean:327:0: 'Borcea.degree_complex_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step6.lean:328:0: 'Borcea.gc_zero_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step6.lean:329:0: 'Borcea.gc_counterexample_budget_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step6.lean:330:0: 'Borcea.exists_normalizing_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step6.lean:331:0: 'Borcea.gc_expression_centre' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step6.lean:332:0: 'Borcea.normalized_exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step6.lean:333:0: 'Borcea.normalize_gc_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step6.lean:334:0: 'Borcea.normalized_counterexample_not_gcDegree' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step6.lean:335:0: 'Borcea.not_gcDegree_iff_normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [7358/7371] Replayed Borcea.Step7
+warning: Borcea/Step7.lean:37:48: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step7.lean:212:20: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step7.lean:294:46: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step7.lean:297:46: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step7.lean:310:22: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Borcea/Step7.lean:310:22: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Borcea/Step7.lean:330:33: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Borcea/Step7.lean:333:33: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Borcea/Step7.lean:330:33: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Borcea/Step7.lean:333:33: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Borcea/Step7.lean:467:37: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Borcea/Step7.lean:474:35: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Borcea/Step7.lean:467:37: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Borcea/Step7.lean:474:35: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+info: Borcea/Step7.lean:509:0: 'Borcea.minDistance7_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step7.lean:510:0: 'Borcea.minDistance7_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step7.lean:511:0: 'Borcea.norm_sub_centre_le7' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step7.lean:512:0: 'Borcea.minDistance7_lipschitz' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step7.lean:513:0: 'Borcea.minDistance7_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step7.lean:514:0: 'Borcea.otherBudget_continuous7' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step7.lean:515:0: 'Borcea.centreObjective7_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step7.lean:516:0: 'Borcea.otherBudget_coercive7' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step7.lean:517:0: 'Borcea.centreObjective7_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step7.lean:518:0: 'Borcea.exists_maximizing_centre7' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step7.lean:519:0: 'Borcea.maximizing_relaxed7' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step7.lean:520:0: 'Borcea.factorization_covers_critical7' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step7.lean:521:0: 'Borcea.objective_pos_iff_counterexample7' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step7.lean:522:0: 'Borcea.exists_relaxed_counterexample7' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step7.lean:523:0: 'Borcea.relaxedCentre_affine7' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step7.lean:524:0: 'Borcea.normalize_relaxed_counterexample7' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step7.lean:525:0: 'Borcea.not_gcDegree_iff_relaxed_normalized7' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step7.lean:526:0: 'Borcea.unitDirection_zero7' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step7.lean:527:0: 'Borcea.unitDirection_norm7' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step7.lean:528:0: 'Borcea.dot_self7' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step7.lean:529:0: 'Borcea.dot_real_mul7' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step7.lean:530:0: 'Borcea.dot_real_mul_right7' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step7.lean:531:0: 'Borcea.dot_sum7' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step7.lean:532:0: 'Borcea.unitDirection_scale7' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step7.lean:533:0: 'Borcea.dot_direction_self7' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step7.lean:534:0: 'Borcea.norm_sq_displaced7' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step7.lean:535:0: 'Borcea.directional_norm_upper7' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step7.lean:536:0: 'Borcea.zeroCount_nonneg7' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step7.lean:537:0: 'Borcea.directionError_nonneg7' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step7.lean:538:0: 'Borcea.budget_direction_upper7' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step7.lean:539:0: 'Borcea.relaxed_direction_bound7' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step7.lean:541:0: 'Borcea.relaxed_full_direction_balance7' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step7.lean:542:0: 'Borcea.not_gcDegree_iff_balanced_normalized7' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [7359/7371] Replayed Borcea.Step8
+warning: Borcea/Step8.lean:33:41: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step8.lean:37:42: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step8.lean:115:22: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step8.lean:143:24: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step8.lean:159:24: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step8.lean:175:33: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step8.lean:185:41: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step8.lean:225:12: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step8.lean:246:22: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: Borcea/Step8.lean:339:0: 'Borcea.allRoots8_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step8.lean:340:0: 'Borcea.allRoots8_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step8.lean:341:0: 'Borcea.allRoots8_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step8.lean:342:0: 'Borcea.allRoots8_norm_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step8.lean:343:0: 'Borcea.target_as_full_product8' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step8.lean:344:0: 'Borcea.target_penultimate_coeff8' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step8.lean:345:0: 'Borcea.critical_centroid_mul8' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step8.lean:346:0: 'Borcea.critical_centroid8' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step8.lean:347:0: 'Borcea.schurWeights_of_frame8' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step8.lean:348:0: 'Borcea.unitary_row_normSq8' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step8.lean:349:0: 'Borcea.unitary_col_normSq8' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step8.lean:350:0: 'Borcea.schurWeights_of_unitary8' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step8.lean:351:0: 'Borcea.schurWeights_translate8' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step8.lean:352:0: 'Borcea.schurWeights_row_norm8' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step8.lean:353:0: 'Borcea.schurWeights_norm_budget8' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step8.lean:354:0: 'Borcea.schurWeights_translated_budget8' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step8.lean:355:0: 'Borcea.realCentre8_cast' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step8.lean:356:0: 'Borcea.realCentre8_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step8.lean:357:0: 'Borcea.normalized_critical_budget8' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step8.lean:358:0: 'Borcea.reciprocal_norm_lt_one8' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step8.lean:359:0: 'Borcea.reciprocal_linear_identity8' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step8.lean:360:0: 'Borcea.reciprocal_re_bound8' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step8.lean:361:0: 'Borcea.reciprocal_sum_re_lower8' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step8.lean:362:0: 'Borcea.normalized_reciprocal_sum_lower8' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [7360/7371] Replayed Borcea.Step8B
+warning: Borcea/Step8B.lean:56:50: This simp argument is unused:
+  Matrix.one_apply
+
+Hint: Omit it from the simp argument list.
+  simp [Matrix.scalar_apply, Matrix.smul_apply, M̵a̵t̵r̵i̵x̵.̵o̵n̵e̵_̵a̵p̵p̵l̵y̵,̵ ̵h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Borcea/Step8B.lean:134:14: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: Borcea/Step8B.lean:210:0: 'Borcea.derivative_finset_linear8B' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step8B.lean:211:0: 'Borcea.adjugate_of_inverse8B' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step8B.lean:212:0: 'Borcea.adjugate_similarity8B' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step8B.lean:213:0: 'Borcea.scalar_as_smul8B' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step8B.lean:214:0: 'Borcea.charmatrix_similarity8B' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step8B.lean:215:0: 'Borcea.adjugate_zero_zero8B' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step8B.lean:216:0: 'Borcea.charmatrix_trailing8B' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step8B.lean:217:0: 'Borcea.charpoly_trailing8B' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step8B.lean:218:0: 'Borcea.adjugate_charmatrix_diagonal8B' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step8B.lean:219:0: 'Borcea.flat_cofactor_sum8B' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step8B.lean:220:0: 'Borcea.compression_charpoly8B' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step8B.lean:221:0: 'Borcea.target_compression_charpoly8B' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step8B.lean:222:0: 'Borcea.triangular_compression_factorization8B' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step8B.lean:223:0: 'Borcea.weights_and_factorization_of_triangular8B' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [7361/7371] Replayed Borcea.Step8C
+warning: Borcea/Step8C.lean:52:6: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Borcea/Step8C.lean:53:6: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Borcea/Step8C.lean:52:6: 'exact mul_eq_one_comm.mp hU' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Borcea/Step8C.lean:53:6: 'exact (Matrix.mul_eq_one_comm U U.conjTranspose).mp hU' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Borcea/Step8C.lean:115:26: This simp argument is unused:
+  Matrix.one_apply
+
+Hint: Omit it from the simp argument list.
+  simp [hU,̵ ̵M̵a̵t̵r̵i̵x̵.̵o̵n̵e̵_̵a̵p̵p̵l̵y̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Borcea/Step8C.lean:154:28: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: Borcea/Step8C.lean:328:0: 'Borcea.unitary_completion8C' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step8C.lean:329:0: 'Borcea.exists_unit_eigenvector8C' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step8C.lean:330:0: 'Borcea.first_column_zero8C' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step8C.lean:331:0: 'Borcea.lift_conjTranspose8C' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step8C.lean:332:0: 'Borcea.lift_mul8C' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step8C.lean:333:0: 'Borcea.lift_one8C' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step8C.lean:334:0: 'Borcea.lift_first_row8C' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step8C.lean:335:0: 'Borcea.lift_trailing8C' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step8C.lean:336:0: 'Borcea.lift_preserves_first_column8C' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step8C.lean:337:0: 'Borcea.lift_unitary_product8C' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step8C.lean:338:0: 'Borcea.lift_conjugation8C' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step8C.lean:339:0: 'Borcea.triangular_of_first_column8C' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step8C.lean:340:0: 'Borcea.exists_unitary_schur8C' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step8C.lean:341:0: 'Borcea.exists_flat_unitary8C' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step8C.lean:342:0: 'Borcea.exists_flat_triangular8C' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step8C.lean:343:0: 'Borcea.malamud_pereira8C' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step8C.lean:344:0: 'Borcea.exists_critical_norm_budget8C' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [7362/7371] Replayed Borcea.Step9
+warning: Borcea/Step9.lean:133:39: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step9.lean:179:43: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Borcea/Step9.lean:179:43: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Borcea/Step9.lean:190:29: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Borcea/Step9.lean:190:29: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+info: Borcea/Step9.lean:248:0: 'Borcea.endpointF_zero9' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step9.lean:249:0: 'Borcea.endpointF_continuous9' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step9.lean:250:0: 'Borcea.excluded_difference_ne9' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step9.lean:251:0: 'Borcea.target_eval_product9' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step9.lean:252:0: 'Borcea.target_eval_target9' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step9.lean:253:0: 'Borcea.derivative_eval_product9' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step9.lean:254:0: 'Borcea.derivative_at_centre_ne9' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step9.lean:255:0: 'Borcea.endpointF_mul_derivative9' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step9.lean:256:0: 'Borcea.endpointF_eq_ratio9' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step9.lean:257:0: 'Borcea.endpoint_primitive_deriv9' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step9.lean:258:0: 'Borcea.endpoint_integral9' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step9.lean:259:0: 'Borcea.endpoint_left9' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step9.lean:260:0: 'Borcea.moving_endpoint_identity9' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step9.lean:261:0: 'Borcea.endpointPi_nonneg9' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step9.lean:262:0: 'Borcea.endpointPi_eq_inv9' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step9.lean:263:0: 'Borcea.endpointJ_norm9' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step9.lean:264:0: 'Borcea.endpointJ_zero9' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step9.lean:265:0: 'Borcea.normalized_root_prod9' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step9.lean:266:0: 'Borcea.normalized_root_prod_exp9' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step9.lean:267:0: 'Borcea.normalized_endpoint_bound9' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step9.lean:268:0: 'Borcea.normalized_endpoint_data9' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [7363/7371] Replayed Borcea.Step10
+warning: Borcea/Step10.lean:45:21: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step10.lean:46:58: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step10.lean:55:21: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step10.lean:56:59: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step10.lean:103:11: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: Borcea/Step10.lean:255:0: 'Borcea.one_sub_slit10' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step10.lean:256:0: 'Borcea.one_sub_norm_lower10' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step10.lean:257:0: 'Borcea.logResidual_zero10' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step10.lean:258:0: 'Borcea.logResidual_hasDeriv10' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step10.lean:259:0: 'Borcea.logResidualD_hasDeriv10' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step10.lean:260:0: 'Borcea.logResidualD_bound10' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step10.lean:261:0: 'Borcea.logResidualDD_bound10' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step10.lean:262:0: 'Borcea.logResidual_bound10' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step10.lean:263:0: 'Borcea.arrayS_nonneg10' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step10.lean:264:0: 'Borcea.arrayB_norm10' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step10.lean:265:0: 'Borcea.factor_small10' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step10.lean:266:0: 'Borcea.arrayLog_exp10' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step10.lean:267:0: 'Borcea.arrayLog_expansion10' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step10.lean:268:0: 'Borcea.arrayR_bound10' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step10.lean:269:0: 'Borcea.arrayF_expansion10' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step10.lean:270:0: 'Borcea.arrayF_norm_envelope10' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step10.lean:271:0: 'Borcea.arrayF_linear_domination10' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step10.lean:272:0: 'Borcea.arrayF_gaussian_domination10' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step10.lean:273:0: 'Borcea.endpointF_as_array10' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step10.lean:274:0: 'Borcea.endpointF_log_expansion10' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [7364/7371] Replayed Borcea.Step11
+warning: Borcea/Step11.lean:64:12: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step11.lean:83:60: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Borcea/Step11.lean:83:60: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Borcea/Step11.lean:159:64: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Borcea/Step11.lean:159:45: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step11.lean:159:64: 'simp [Algebra.smul_def]' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Borcea/Step11.lean:218:80: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Borcea/Step11.lean:260:40: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Borcea/Step11.lean:218:80: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Borcea/Step11.lean:260:40: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Borcea/Step11.lean:343:89: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Borcea/Step11.lean:343:89: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Borcea/Step11.lean:384:63: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Borcea/Step11.lean:384:31: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step11.lean:386:52: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step11.lean:384:63: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Borcea/Step11.lean:407:46: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step11.lean:412:35: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step11.lean:505:34: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step11.lean:520:132: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step11.lean:669:17: This simp argument is unused:
+  Complex.sub_re
+
+Hint: Omit it from the simp argument list.
+  simp only [̵C̵o̵m̵p̵l̵e̵x̵.̵s̵u̵b̵_̵r̵e̵,̵ ̵C̵o̵m̵p̵l̵e̵x̵.̵m̵u̵l̵_̵r̵e̵,̵[̲C̲o̲m̲p̲l̲e̲x̲.̲m̲u̲l̲_̲r̲e̲,̲ Complex.neg_re, Complex.neg_im, Complex.ofReal_re,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Complex.ofReal_im, mul_zero, sub_zero, Complex.div_ofReal_re]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Borcea/Step11.lean:669:49: This simp argument is unused:
+  Complex.neg_re
+
+Hint: Omit it from the simp argument list.
+  simp only [Complex.sub_re, Complex.mul_re, C̵o̵m̵p̵l̵e̵x̵.̵n̵e̵g̵_̵r̵e̵,̵ ̵Complex.neg_im, Complex.ofReal_re,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Complex.ofReal_im, mul_zero, sub_zero, Complex.div_ofReal_re]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Borcea/Step11.lean:669:65: This simp argument is unused:
+  Complex.neg_im
+
+Hint: Omit it from the simp argument list.
+  simp only [Complex.sub_re, Complex.mul_re, Complex.neg_re, C̵o̵m̵p̵l̵e̵x̵.̵n̵e̵g̵_̵i̵m̵,̵Complex.ofReal_re,
+          Complex.ofReal_im, mul_zero, sub_zero, Complex.div_ofReal_re]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Borcea/Step11.lean:657:47: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Borcea/Step11.lean:679:27: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Borcea/Step11.lean:657:47: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Borcea/Step11.lean:679:27: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Borcea/Step11.lean:728:19: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Borcea/Step11.lean:727:53: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step11.lean:728:19: 'simp [Algebra.smul_def]' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Borcea/Step11.lean:782:21: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step11.lean:810:18: unused variable `hM`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Borcea/Step11.lean:844:76: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Borcea/Step11.lean:844:76: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Borcea/Step11.lean:1000:35: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Borcea/Step11.lean:1000:35: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+info: Borcea/Step11.lean:1079:0: 'Borcea.arrayF_continuous11' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step11.lean:1080:0: 'Borcea.scaled_arrayF_limit11' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step11.lean:1081:0: 'Borcea.linear_arrayF_limit11' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step11.lean:1082:0: 'Borcea.arrayF_negative_bound11' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step11.lean:1083:0: 'Borcea.scaled_cutoff_integral11' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step11.lean:1084:0: 'Borcea.linear_local_integral_limit11' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step11.lean:1085:0: 'Borcea.moving_endpoint_linear11' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step11.lean:1087:0: 'Borcea.gaussEnvelope_integrable11' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step11.lean:1088:0: 'Borcea.gaussEnvelope_nonneg11' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step11.lean:1089:0: 'Borcea.gauss_exponent_bound11' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step11.lean:1090:0: 'Borcea.gaussKernel_norm11' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step11.lean:1091:0: 'Borcea.gaussMoment_pointwise11' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step11.lean:1092:0: 'Borcea.gaussMoment_integrable11' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step11.lean:1093:0: 'Borcea.gaussMoment_bound11' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step11.lean:1094:0: 'Borcea.gaussKernel_deriv11' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step11.lean:1095:0: 'Borcea.gaussMoment_identities11' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step11.lean:1096:0: 'Borcea.gaussMoment_large_bound11' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step11.lean:1097:0: 'Borcea.gaussMoment_nonzero11' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step11.lean:1098:0: 'Borcea.gaussErrorEnvelope_integrable11' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step11.lean:1099:0: 'Borcea.gaussCutoff_pointwise11' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step11.lean:1100:0: 'Borcea.gaussCutoff_integral11' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step11.lean:1101:0: 'Borcea.gauss_local_approximation11' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step11.lean:1102:0: 'Borcea.gaussMoment_limit11' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step11.lean:1103:0: 'Borcea.gaussModel_bounded_impossible11' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step11.lean:1104:0: 'Borcea.gaussModel_divergence11' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step11.lean:1105:0: 'Borcea.moving_endpoint_gaussian11' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step11.lean:1106:0: 'Borcea.moving_endpoint_complete11' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [7365/7371] Replayed Borcea.Step12
+warning: Borcea/Step12.lean:39:52: This simp argument is unused:
+  mul_zero
+
+Hint: Omit it from the simp argument list.
+  simp only [Complex.sq_norm, Complex.normSq_apply, Complex.sub_re, Complex.sub_im,
+  ̵  ̵ ̵ ̵Complex.one_re,
+  ̲  ̲ ̲ ̲Complex.one_im, Complex.mul_re, Complex.mul_im,
+  ̵  ̵ ̵ ̵Complex.ofReal_re, Complex.ofReal_im, zero_mul,
+  ̲ m̵u̵l̵_̵z̵e̵r̵o̵,̵  ̲ ̲sub_zero, add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Borcea/Step12.lean:256:61: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Borcea/Step12.lean:256:61: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Borcea/Step12.lean:319:10: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step12.lean:375:41: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Borcea/Step12.lean:375:41: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Borcea/Step12.lean:565:31: unused variable `he`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Borcea/Step12.lean:609:5: unused variable `hL`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Borcea/Step12.lean:685:22: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step12.lean:736:65: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Borcea/Step12.lean:736:65: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Borcea/Step12.lean:757:5: unused variable `hh`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Borcea/Step12.lean:825:55: This simp argument is unused:
+  ← Finset.sum_neg_distrib
+
+Hint: Omit it from the simp argument list.
+  simp only [Finset.sum_add_distrib, ← Finset.mul_sum, ← F̵i̵n̵s̵e̵t̵.̵s̵u̵m̵_̵n̵e̵g̵_̵d̵i̵s̵t̵r̵i̵b̵,̵
+  ̵ ̵ ̵ ̵ ̵←̵ ̵Complex.re_sum] at hp
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Borcea/Step12.lean:826:4: This simp argument is unused:
+  ← Complex.re_sum
+
+Hint: Omit it from the simp argument list.
+  simp only [Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.sum_neg_distrib,̵
+  ̵ ̵ ̵ ̵ ̵←̵ ̵C̵o̵m̵p̵l̵e̵x̵.̵r̵e̵_̵s̵u̵m̵] at hp
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Borcea/Step12.lean:864:26: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Borcea/Step12.lean:864:26: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Borcea/Step12.lean:875:70: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step12.lean:891:28: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step12.lean:909:5: unused variable `hD`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Borcea/Step12.lean:909:18: unused variable `hP`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Borcea/Step12.lean:909:31: unused variable `hT`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Borcea/Step12.lean:909:44: unused variable `hV`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Borcea/Step12.lean:910:5: unused variable `hC`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Borcea/Step12.lean:930:29: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Borcea/Step12.lean:929:21: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step12.lean:929:90: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step12.lean:930:29: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Borcea/Step12.lean:941:59: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step12.lean:955:74: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Borcea/Step12.lean:955:74: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Borcea/Step12.lean:977:6: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Borcea/Step12.lean:977:6: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Borcea/Step12.lean:1054:18: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step12.lean:1234:62: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Borcea/Step12.lean:1266:46: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Borcea/Step12.lean:1271:65: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Borcea/Step12.lean:1289:30: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Borcea/Step12.lean:1229:25: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step12.lean:1229:43: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step12.lean:1231:25: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step12.lean:1231:43: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step12.lean:1266:23: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step12.lean:1234:62: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Borcea/Step12.lean:1266:46: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Borcea/Step12.lean:1271:65: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Borcea/Step12.lean:1289:30: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Borcea/Step12.lean:1427:51: unused variable `hm`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Borcea/Step12.lean:1555:81: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Borcea/Step12.lean:1545:39: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step12.lean:1558:24: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step12.lean:1555:81: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Borcea/Step12.lean:1577:41: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step12.lean:1609:21: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step12.lean:1692:51: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Borcea/Step12.lean:1702:99: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Borcea/Step12.lean:1690:49: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step12.lean:1692:51: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Borcea/Step12.lean:1702:99: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+info: Borcea/Step12.lean:1757:43: Try this:
+  ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+warning: Borcea/Step12.lean:1766:55: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Borcea/Step12.lean:1777:58: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Borcea/Step12.lean:1787:74: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Borcea/Step12.lean:1757:27: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step12.lean:1770:14: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step12.lean:1766:55: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Borcea/Step12.lean:1777:58: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Borcea/Step12.lean:1787:74: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Borcea/Step12.lean:1818:22: unused variable `hy'`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Borcea/Step12.lean:1824:24: This simp argument is unused:
+  star_star
+
+Hint: Omit it from the simp argument list.
+  simp only [̵s̵t̵a̵r̵_̵m̵u̵l̵,̵s̵t̵a̵r̵_̵s̵t̵a̵r̵,̵C̵o̵m̵p̵l̵e̵x̵.̵s̵t̵a̵r̵_̵d̵e̵f̵,̵C̵o̵m̵p̵l̵e̵x̵.̵c̵o̵n̵j̵_̵o̵f̵R̵e̵a̵l̵]̵[̲s̲t̲a̲r̲_̲m̲u̲l̲,̲ ̲C̲o̲m̲p̲l̲e̲x̲.̲s̲t̲a̲r̲_̲d̲e̲f̲,̲ ̲C̲o̲m̲p̲l̲e̲x̲.̲c̲o̲n̲j̲_̲o̲f̲R̲e̲a̲l̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Borcea/Step12.lean:1832:24: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Borcea/Step12.lean:1830:74: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step12.lean:1832:24: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Borcea/Step12.lean:1899:15: This simp argument is unused:
+  Complex.ofReal_zero
+
+Hint: Omit it from the simp argument list.
+  simp only [̵C̵o̵m̵p̵l̵e̵x̵.̵o̵f̵R̵e̵a̵l̵_̵z̵e̵r̵o̵,̵z̵e̵r̵o̵_̵s̵u̵b̵,̵n̵o̵r̵m̵_̵n̵e̵g̵]̵[̲z̲e̲r̲o̲_̲s̲u̲b̲,̲ ̲n̲o̲r̲m̲_̲n̲e̲g̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Borcea/Step12.lean:1921:70: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Borcea/Step12.lean:1936:42: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Borcea/Step12.lean:1921:70: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Borcea/Step12.lean:1936:42: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Borcea/Step12.lean:1998:74: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step12.lean:2003:26: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step12.lean:2059:73: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step12.lean:2069:44: unused variable `hB`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Borcea/Step12.lean:2094:62: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step12.lean:2136:20: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step12.lean:2141:30: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step12.lean:2155:10: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step12.lean:2240:6: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Borcea/Step12.lean:2240:90: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Borcea/Step12.lean:2248:6: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Borcea/Step12.lean:2248:90: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Borcea/Step12.lean:2250:64: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Borcea/Step12.lean:2208:62: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step12.lean:2239:47: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step12.lean:2247:47: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step12.lean:2240:6: 'field_simp [hden, show -1 + M ^ 2 ≠ 0 by simpa [sub_eq_add_neg, add_comm] using hden]' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Borcea/Step12.lean:2240:90: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Borcea/Step12.lean:2248:6: 'field_simp [hden, show -1 + M ^ 2 ≠ 0 by simpa [sub_eq_add_neg, add_comm] using hden]' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Borcea/Step12.lean:2248:90: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Borcea/Step12.lean:2250:64: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Borcea/Step12.lean:2273:22: unused variable `hK`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Borcea/Step12.lean:2288:55: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Borcea/Step12.lean:2299:46: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Borcea/Step12.lean:2305:72: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Borcea/Step12.lean:2288:55: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Borcea/Step12.lean:2299:46: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Borcea/Step12.lean:2305:72: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Borcea/Step12.lean:2454:23: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step12.lean:2457:23: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step12.lean:2460:23: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step12.lean:2543:50: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Borcea/Step12.lean:2543:50: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Borcea/Step12.lean:2578:45: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Borcea/Step12.lean:2578:45: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Borcea/Step12.lean:2580:74: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Borcea/Step12.lean:2580:74: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Borcea/Step12.lean:2594:42: This simp argument is unused:
+  one_div
+
+Hint: Omit it from the simp argument list.
+  simp ̵[̵o̵n̵e̵_̵d̵i̵v̵]̵
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Borcea/Step12.lean:2593:109: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Borcea/Step12.lean:2600:24: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step12.lean:2600:38: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step12.lean:2593:109: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Borcea/Step12.lean:2657:31: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Borcea/Step12.lean:2691:53: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step12.lean:2736:107: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step12.lean:2657:31: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Borcea/Step12.lean:2749:86: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Borcea/Step12.lean:2749:86: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Borcea/Step12.lean:2752:102: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Borcea/Step12.lean:2752:102: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Borcea/Step12.lean:2755:101: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Borcea/Step12.lean:2755:101: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Borcea/Step12.lean:2779:28: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Borcea/Step12.lean:2783:83: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Borcea/Step12.lean:2779:28: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Borcea/Step12.lean:2783:83: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Borcea/Step12.lean:2834:137: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Borcea/Step12.lean:2836:108: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Borcea/Step12.lean:2834:137: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Borcea/Step12.lean:2836:108: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Borcea/Step12.lean:2868:54: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Borcea/Step12.lean:2868:21: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step12.lean:2868:54: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Borcea/Step12.lean:2904:29: unused variable `hbH`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Borcea/Step12.lean:3058:106: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step12.lean:3064:112: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step12.lean:3115:24: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Borcea/Step12.lean:3115:24: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Borcea/Step12.lean:3160:40: This simp argument is unused:
+  Finset.mul_sum
+
+Hint: Omit it from the simp argument list.
+  simp only [← F̵i̵n̵s̵e̵t̵.̵s̵u̵m̵_̵m̵u̵l̵,̵p̵.̵c̵o̵l̵_̵s̵u̵m̵,̵F̵i̵n̵s̵e̵t̵.̵m̵u̵l̵_̵s̵u̵m̵]̵F̲i̲n̲s̲e̲t̲.̲s̲u̲m̲_̲m̲u̲l̲,̲ ̲p̲.̲c̲o̲l̲_̲s̲u̲m̲]̲ at hs
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Borcea/Step12.lean:3212:28: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Borcea/Step12.lean:3212:28: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Borcea/Step12.lean:3223:64: unused variable `ht`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+info: Borcea/Step12.lean:3587:0: 'Borcea.sqrt_deficit_exp12' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3588:0: 'Borcea.prod_exp_bound12' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3589:0: 'Borcea.segment_norm_sq12' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3590:0: 'Borcea.segment_exp_deficit12' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3591:0: 'Borcea.segment_product_decay12' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3592:0: 'Borcea.reciprocal_second_budget12' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3593:0: 'Borcea.imaginary_square_deficit12' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3594:0: 'Borcea.shifted_root_product12' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3595:0: 'Borcea.reciprocal_product_deficit12' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3596:0: 'Borcea.moving_product_losses12' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3597:0: 'Borcea.normalized_moving_losses12' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3598:0: 'Borcea.exp_ratio_minimum12' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3599:0: 'Borcea.exp_ratio_rigid12' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3600:0: 'Borcea.reciprocal_phase_identity12' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3601:0: 'Borcea.reciprocal_phase_bound12' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3602:0: 'Borcea.rootLogLoss_nonneg12' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3603:0: 'Borcea.reciprocalLogLoss_pos12' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3604:0: 'Borcea.rootLogLoss_scalar12' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3605:0: 'Borcea.log_loss_exact12' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3606:0: 'Borcea.stability_absorption12' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3607:0: 'Borcea.radial_abs_loss12' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3608:0: 'Borcea.radial_sum_loss12' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3609:0: 'Borcea.reciprocal_middle_decay12' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3610:0: 'Borcea.reciprocal_middle_tail12' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3611:0: 'Borcea.moving_radial_bound12' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3612:0: 'Borcea.centered_product_exp12' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3613:0: 'Borcea.centered_residual_bound12' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3614:0: 'Borcea.centered_quadratic_bound12' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3615:0: 'Borcea.exp_centered_error12' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3616:0: 'Borcea.centered_product_error12' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3617:0: 'Borcea.centered_factorization12' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3618:0: 'Borcea.centered_local_error12' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3620:0: 'Borcea.root_radial_quadratic12' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3621:0: 'Borcea.root_radial_square_sum12' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3622:0: 'Borcea.critical_max_norm12' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3623:0: 'Borcea.reciprocal_phase_from_radius12' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3624:0: 'Borcea.reciprocal_phase_quarter12' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3625:0: 'Borcea.centered_square_shift12' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3626:0: 'Borcea.centered_norm_shift12' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3627:0: 'Borcea.mean_centered_sum12' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3628:0: 'Borcea.centered_phase_sign12' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3629:0: 'Borcea.inverse_conjugate_error12' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3630:0: 'Borcea.inverse_radial_error12' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3631:0: 'Borcea.reciprocal_imaginary_error12' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3632:0: 'Borcea.small_power_absorb12' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3633:0: 'Borcea.centroid_power_absorb12' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3635:0: 'Borcea.centered_primitive_deriv12' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3636:0: 'Borcea.centered_integral_formula12' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3637:0: 'Borcea.centered_integral_one12' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3638:0: 'Borcea.product_derivative_zero12' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3639:0: 'Borcea.logarithmic_derivative_roots12' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3641:0: 'Borcea.centered_base_bound12' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3642:0: 'Borcea.centered_lam_bound12' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3643:0: 'Borcea.centeredError_continuous12' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3644:0: 'Borcea.centered_error_rewrite12' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3645:0: 'Borcea.centered_error_local_envelope12' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3646:0: 'Borcea.power_exp_envelope12' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3647:0: 'Borcea.centered_error_local_integrated12' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3648:0: 'Borcea.affineProduct_deriv12' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3649:0: 'Borcea.affineProductD_deriv12' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3650:0: 'Borcea.erase_sum_upper12' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3651:0: 'Borcea.finite_product_exp12' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3652:0: 'Borcea.centered_deleted_two12' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3653:0: 'Borcea.centered_single_square12' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3654:0: 'Borcea.centered_interp_second_bound12' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3655:0: 'Borcea.centered_far_product_difference12' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3656:0: 'Borcea.centered_error_far_envelope12' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3657:0: 'Borcea.centered_error_far_integrated12' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3658:0: 'Borcea.centered_error_full_integrated12' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3659:0: 'Borcea.centered_integral_second_order12' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3660:0: 'Borcea.log_norm_quadratic12' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3661:0: 'Borcea.log_norm_small12' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3662:0: 'Borcea.one_add_ne_zero_small12' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3663:0: 'Borcea.centered_normalized_factor12' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3664:0: 'Borcea.centered_log_lower12' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3665:0: 'Borcea.sum_abs_sq12' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3666:0: 'Borcea.root_inverse_radial12' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3667:0: 'Borcea.root_imag_inverse12' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3668:0: 'Borcea.centroid_imag_bound12' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3669:0: 'Borcea.scaled_imag_bound12' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3670:0: 'Borcea.critical_second_from_centered12' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3671:0: 'Borcea.stability_finite_contradiction12' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3673:0: 'Borcea.centered_second_primitive_deriv12' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3674:0: 'Borcea.centered_second_formula12' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3675:0: 'Borcea.centered_second_ratio_formula12' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3676:0: 'Borcea.log_norm_linear_error12' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3677:0: 'Borcea.relative_log_correction12' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3678:0: 'Borcea.centeredC_lower12' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3679:0: 'Borcea.centered_second_ratio_limit12' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3680:0: 'Borcea.Counterexample12.mRpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3681:0: 'Borcea.Counterexample12.mCne' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3682:0: 'Borcea.Counterexample12.hpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3683:0: 'Borcea.Counterexample12.kpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3684:0: 'Borcea.Counterexample12.qlt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3685:0: 'Borcea.Counterexample12.qne' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3686:0: 'Borcea.Counterexample12.qinv' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3687:0: 'Borcea.Counterexample12.qlin' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3688:0: 'Borcea.Counterexample12.wbudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3689:0: 'Borcea.Counterexample12.are' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3690:0: 'Borcea.Counterexample12.Sbound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3691:0: 'Borcea.Counterexample12.Ppos' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3692:0: 'Borcea.Counterexample12.rpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3693:0: 'Borcea.Counterexample12.rsum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3694:0: 'Borcea.Counterexample12.Jnorm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3695:0: 'Borcea.Counterexample12.Pi_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3696:0: 'Borcea.Counterexample12.rpow_le_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3697:0: 'Borcea.Counterexample12.Jupper' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3698:0: 'Borcea.Counterexample12.ynonzero_of_J' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3699:0: 'Borcea.Counterexample12.log_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3700:0: 'Borcea.Counterexample12.mean_q' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3701:0: 'Borcea.Counterexample12.mean_x' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3702:0: 'Borcea.Counterexample12.devsum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3703:0: 'Borcea.Counterexample12.Jrescale' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3704:0: 'Borcea.near_rigid_exclusion12' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3705:0: 'Borcea.Counterexample12.k_h' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3706:0: 'Borcea.Counterexample12.a_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3707:0: 'Borcea.Counterexample12.A_k' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3708:0: 'Borcea.Counterexample12.B_k' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3709:0: 'Borcea.Counterexample12.alpha_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3710:0: 'Borcea.Counterexample12.beta_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3711:0: 'Borcea.Counterexample12.mean_end_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3712:0: 'Borcea.Counterexample12.second_mean_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3713:0: 'Borcea.Counterexample12.imagSq_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3714:0: 'Borcea.Counterexample12.beta_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3715:0: 'Borcea.Counterexample12.beta_imag' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3716:0: 'Borcea.counterexample_inv_m_limit12' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3717:0: 'Borcea.counterexample_r_limit12' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3718:0: 'Borcea.counterexample_a_limit12' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3719:0: 'Borcea.counterexample_k_limit12' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3720:0: 'Borcea.counterexample_middle_tail_limit12' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3721:0: 'Borcea.counterexample_moving_lower12' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3722:0: 'Borcea.counterexample_radial_limits12' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3723:0: 'Borcea.Counterexample12.root_direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3724:0: 'Borcea.Counterexample12.root_centroid_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3725:0: 'Borcea.Counterexample12.schur_tail_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3726:0: 'Borcea.Counterexample12.reciprocal_centroid_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3727:0: 'Borcea.Counterexample12.product_square_envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3728:0: 'Borcea.counterexample_alpha_rigid12' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3729:0: 'Borcea.counterexample_zero_tail_limit12' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3730:0: 'Borcea.counterexample_J_zero_limit12' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3731:0: 'Borcea.counterexample_log_losses_limit12' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3732:0: 'Borcea.Counterexample12.variance_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3733:0: 'Borcea.Counterexample12.q_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3734:0: 'Borcea.Counterexample12.root_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3735:0: 'Borcea.Counterexample12.fzero_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3736:0: 'Borcea.counterexample_rigid_sequence_impossible12' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3737:0: 'Borcea.bounded_scale_convergent_means_impossible12' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3738:0: 'Borcea.bounded_scale_exclusion12' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step12.lean:3739:0: 'Borcea.bounded_scale_normalized_exclusion12' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [7366/7371] Replayed Borcea.Step13
+warning: Borcea/Step13.lean:33:78: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Borcea/Step13.lean:33:78: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Borcea/Step13.lean:41:80: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Borcea/Step13.lean:42:44: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step13.lean:41:80: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Borcea/Step13.lean:46:71: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step13.lean:73:65: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Borcea/Step13.lean:76:65: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Borcea/Step13.lean:73:65: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Borcea/Step13.lean:76:65: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Borcea/Step13.lean:123:61: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step13.lean:231:64: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Borcea/Step13.lean:237:50: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Borcea/Step13.lean:208:146: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step13.lean:231:64: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Borcea/Step13.lean:237:50: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Borcea/Step13.lean:252:58: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step13.lean:256:23: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step13.lean:257:64: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step13.lean:414:46: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Borcea/Step13.lean:426:62: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Borcea/Step13.lean:414:23: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step13.lean:418:12: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step13.lean:414:46: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Borcea/Step13.lean:426:62: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Borcea/Step13.lean:467:24: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step13.lean:496:24: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step13.lean:574:142: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step13.lean:613:5: unused variable `hm`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+info: Borcea/Step13.lean:648:0: 'Borcea.Counterexample12.kCne13' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step13.lean:649:0: 'Borcea.Counterexample12.hCne13' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step13.lean:650:0: 'Borcea.Counterexample12.weight_nonneg13' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step13.lean:651:0: 'Borcea.Counterexample12.weight_sum13' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step13.lean:652:0: 'Borcea.Counterexample12.shift_eq13' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step13.lean:653:0: 'Borcea.Counterexample12.shift_norm13' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step13.lean:654:0: 'Borcea.Counterexample12.shift_le13' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step13.lean:655:0: 'Borcea.Counterexample12.deficit_nonneg13' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step13.lean:656:0: 'Borcea.Counterexample12.shift_sum13' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step13.lean:657:0: 'Borcea.Counterexample12.deficit_sum13' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step13.lean:658:0: 'Borcea.Counterexample12.mean_disk13' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step13.lean:659:0: 'Borcea.Counterexample12.mean_bound13' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step13.lean:660:0: 'Borcea.Counterexample12.q_norm_sum13' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step13.lean:661:0: 'Borcea.Counterexample12.second_budget13' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step13.lean:662:0: 'Borcea.Counterexample12.small_weight_q13' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step13.lean:663:0: 'Borcea.Counterexample12.large_q_weight13' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step13.lean:664:0: 'Borcea.Counterexample12.shift_quadratic_deficit13' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step13.lean:665:0: 'Borcea.Counterexample12.second_error13' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step13.lean:666:0: 'Borcea.log_one_add_linear13' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step13.lean:667:0: 'Borcea.log_one_add_slope13' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step13.lean:668:0: 'Borcea.Counterexample12.factor_tail13' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step13.lean:669:0: 'Borcea.Counterexample12.product_tail13' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step13.lean:670:0: 'Borcea.Counterexample12.pi_small13' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step13.lean:671:0: 'Borcea.intermediate_tail_integral13' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step13.lean:672:0: 'Borcea.intermediate_exp_inv13' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step13.lean:673:0: 'Borcea.intermediate_tail_limit13' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step13.lean:674:0: 'Borcea.intermediate_J_limit13' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step13.lean:675:0: 'Borcea.intermediate_moment_limits13' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step13.lean:676:0: 'Borcea.intermediate_convergent_moments_impossible13' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step13.lean:677:0: 'Borcea.intermediate_scale_exclusion13' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step13.lean:678:0: 'Borcea.intermediate_scale_normalized_exclusion13' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [7367/7371] Replayed Borcea.Step14
+warning: Borcea/Step14.lean:70:23: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step14.lean:98:52: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step14.lean:129:13: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step14.lean:259:74: unused variable `hC`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Borcea/Step14.lean:320:51: unused variable `ht`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Borcea/Step14.lean:380:24: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Borcea/Step14.lean:380:24: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Borcea/Step14.lean:595:19: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Borcea/Step14.lean:595:19: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Borcea/Step14.lean:616:25: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Borcea/Step14.lean:616:25: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Borcea/Step14.lean:829:64: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step14.lean:923:24: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Borcea/Step14.lean:923:24: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+info: Borcea/Step14.lean:982:42: Try this:
+  ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+info: Borcea/Step14.lean:1002:73: Try this:
+  ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+info: Borcea/Step14.lean:1011:26: Try this:
+  ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+info: Borcea/Step14.lean:1015:42: Try this:
+  ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+info: Borcea/Step14.lean:1018:115: Try this:
+  ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+warning: Borcea/Step14.lean:979:33: This simp argument is unused:
+  F
+
+Hint: Omit it from the simp argument list.
+  simp [F̵,̵R, ̲Function.comp_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Borcea/Step14.lean:979:37: This simp argument is unused:
+  Function.comp_apply
+
+Hint: Omit it from the simp argument list.
+  s̵i̵m̵p̵ ̵[̵F̵,̵R̵,̵F̵u̵n̵c̵t̵i̵o̵n̵.̵c̵o̵m̵p̵_̵a̵p̵p̵l̵y̵]̵s̲i̲m̲p̲ ̲[̲F̲,̲ ̲R̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Borcea/Step14.lean:988:52: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Borcea/Step14.lean:997:48: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Borcea/Step14.lean:979:22: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step14.lean:979:58: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step14.lean:982:22: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step14.lean:997:25: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step14.lean:1011:22: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step14.lean:1018:99: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step14.lean:988:52: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Borcea/Step14.lean:997:48: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Borcea/Step14.lean:1035:67: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Borcea/Step14.lean:1035:67: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Borcea/Step14.lean:1084:80: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step14.lean:1143:28: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Borcea/Step14.lean:1150:35: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Borcea/Step14.lean:1127:61: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step14.lean:1143:28: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Borcea/Step14.lean:1150:35: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+info: Borcea/Step14.lean:1244:48: Try this:
+  ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+warning: Borcea/Step14.lean:1305:41: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Borcea/Step14.lean:1305:41: 'nlinarith only [h]' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Borcea/Step14.lean:1436:195: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step14.lean:1465:57: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step14.lean:1508:57: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step14.lean:1552:111: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Borcea/Step14.lean:1552:111: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Borcea/Step14.lean:1636:58: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step14.lean:1665:180: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step14.lean:1673:54: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step14.lean:1724:38: This simp argument is unused:
+  Complex.star_def
+
+Hint: Omit it from the simp argument list.
+  simp [̵s̵t̵a̵r̵_̵a̵d̵d̵,̵s̵t̵a̵r̵_̵m̵u̵l̵,̵s̵t̵a̵r̵_̵d̵i̵v̵₀̵,̵C̵o̵m̵p̵l̵e̵x̵.̵s̵t̵a̵r̵_̵d̵e̵f̵]̵[̲s̲t̲a̲r̲_̲a̲d̲d̲,̲ ̲s̲t̲a̲r̲_̲m̲u̲l̲,̲ ̲s̲t̲a̲r̲_̲d̲i̲v̲₀̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Borcea/Step14.lean:1742:117: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Borcea/Step14.lean:1705:59: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step14.lean:1720:57: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step14.lean:1724:56: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step14.lean:1724:68: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step14.lean:1734:21: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step14.lean:1741:2: 'change _ ≤ N * (5 / N + 800 * d.a ^ 2 + d.a * ‖d.Llinear14‖ / 2)' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Borcea/Step14.lean:1742:117: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Borcea/Step14.lean:1779:134: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Borcea/Step14.lean:1779:134: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Borcea/Step14.lean:1966:77: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Borcea/Step14.lean:1972:91: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Borcea/Step14.lean:1980:87: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Borcea/Step14.lean:1986:114: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Borcea/Step14.lean:1972:23: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step14.lean:1986:23: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step14.lean:1989:23: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step14.lean:2012:22: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step14.lean:2012:47: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step14.lean:2035:69: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step14.lean:1966:77: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Borcea/Step14.lean:1972:91: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Borcea/Step14.lean:1980:87: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Borcea/Step14.lean:1986:114: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Borcea/Step14.lean:2078:23: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step14.lean:2078:84: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step14.lean:2098:95: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step14.lean:2105:48: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Borcea/Step14.lean:2105:23: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step14.lean:2105:48: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Borcea/Step14.lean:2151:85: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Borcea/Step14.lean:2162:71: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Borcea/Step14.lean:2177:30: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Borcea/Step14.lean:2181:84: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Borcea/Step14.lean:2151:23: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step14.lean:2166:23: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step14.lean:2181:23: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step14.lean:2151:85: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Borcea/Step14.lean:2162:71: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Borcea/Step14.lean:2177:30: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Borcea/Step14.lean:2181:84: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Borcea/Step14.lean:2225:60: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: Borcea/Step14.lean:2373:0: 'Borcea.small_log_lower14' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step14.lean:2374:0: 'Borcea.small_radial_loss14' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step14.lean:2375:0: 'Borcea.small_radius_sqrt_loss14' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step14.lean:2376:0: 'Borcea.small_shift_log14' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step14.lean:2377:0: 'Borcea.small_shift_norm14' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step14.lean:2378:0: 'Borcea.Counterexample12.scale_nonneg14' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step14.lean:2379:0: 'Borcea.Counterexample12.centre_gap14' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step14.lean:2380:0: 'Borcea.Counterexample12.critDist_lower14' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step14.lean:2381:0: 'Borcea.Counterexample12.critDist_pos14' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step14.lean:2382:0: 'Borcea.Counterexample12.target_derivative_product14' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step14.lean:2383:0: 'Borcea.Counterexample12.translated_product14' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step14.lean:2384:0: 'Borcea.Counterexample12.rootDist_pos14' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step14.lean:2385:0: 'Borcea.Counterexample12.translated_log_product14' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step14.lean:2386:0: 'Borcea.Counterexample12.translated_log_lower14' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step14.lean:2387:0: 'Borcea.Counterexample12.direction_re_bound14' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step14.lean:2388:0: 'Borcea.Counterexample12.logLoss_point14' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step14.lean:2389:0: 'Borcea.Counterexample12.logLoss_nonneg14' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step14.lean:2390:0: 'Borcea.Counterexample12.logLoss_sum14' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step14.lean:2391:0: 'Borcea.Counterexample12.scale_lower14' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step14.lean:2392:0: 'Borcea.Counterexample12.sqrtLoss_bound14' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step14.lean:2393:0: 'Borcea.Counterexample12.rootDist_sum14' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step14.lean:2394:0: 'Borcea.Counterexample12.radial_weighted14' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step14.lean:2395:0: 'Borcea.Counterexample12.logLoss_close14' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step14.lean:2396:0: 'Borcea.Counterexample12.closeCount_bound14' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step14.lean:2397:0: 'Borcea.angular_row_identity14' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step14.lean:2398:0: 'Borcea.radial_angle_young14' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step14.lean:2399:0: 'Borcea.unweighted_angle14' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step14.lean:2400:0: 'Borcea.weighted_cauchy14' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step14.lean:2401:0: 'Borcea.unit14_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step14.lean:2402:0: 'Borcea.unit14_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step14.lean:2403:0: 'Borcea.Counterexample12.z14_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step14.lean:2404:0: 'Borcea.Counterexample12.z14_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step14.lean:2405:0: 'Borcea.Counterexample12.r14_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step14.lean:2406:0: 'Borcea.Counterexample12.r14_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step14.lean:2407:0: 'Borcea.Counterexample12.r14_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step14.lean:2408:0: 'Borcea.Counterexample12.radialError_sum14' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step14.lean:2409:0: 'Borcea.Counterexample12.delta_nonneg14' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step14.lean:2410:0: 'Borcea.Counterexample12.row_radial_sum14' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step14.lean:2411:0: 'Borcea.Counterexample12.row_radial_le14' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step14.lean:2412:0: 'Borcea.Counterexample12.critical_radial_bounds14' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step14.lean:2413:0: 'Borcea.Counterexample12.angle_le14' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step14.lean:2414:0: 'Borcea.Counterexample12.angular_identity14' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step14.lean:2415:0: 'Borcea.Counterexample12.angular_weighted_bound14' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step14.lean:2416:0: 'Borcea.Counterexample12.angular_square_bound14' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step14.lean:2417:0: 'Borcea.Counterexample12.angular_cross_bound14' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step14.lean:2418:0: 'Borcea.Counterexample12.angular_L1_bound14' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step14.lean:2419:0: 'Borcea.Counterexample12.radial_coupling14' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step14.lean:2420:0: 'Borcea.Counterexample12.radial_L1_bound14' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step14.lean:2421:0: 'Borcea.Counterexample12.original_radial_L1_bound14' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step14.lean:2422:0: 'Borcea.Counterexample12.small_scale_diverges14' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step14.lean:2423:0: 'Borcea.log_distance_compare14' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step14.lean:2424:0: 'Borcea.norm_distance_lower14' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step14.lean:2425:0: 'Borcea.Counterexample12.value_prod14' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step14.lean:2426:0: 'Borcea.Counterexample12.derivValue_prod14' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step14.lean:2427:0: 'Borcea.Counterexample12.crit_radius14' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step14.lean:2428:0: 'Borcea.Counterexample12.derivValue_ne14' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step14.lean:2429:0: 'Borcea.Counterexample12.value_zero14' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step14.lean:2430:0: 'Borcea.Counterexample12.value_deriv14' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step14.lean:2431:0: 'Borcea.Counterexample12.derivativeValue_hasDeriv14' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step14.lean:2432:0: 'Borcea.Counterexample12.G_deriv_zero14' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step14.lean:2433:0: 'Borcea.Counterexample12.G_diff14' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step14.lean:2434:0: 'Borcea.Counterexample12.derivative_ratio14' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step14.lean:2435:0: 'Borcea.Counterexample12.dir_log_upper14' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step14.lean:2436:0: 'Borcea.Counterexample12.log_direction_coupling14' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step14.lean:2437:0: 'Borcea.Counterexample12.G_growth14' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step14.lean:2438:0: 'Borcea.norm_one_sub_exp14' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step14.lean:2439:0: 'Borcea.Counterexample12.L_sum14' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step14.lean:2440:0: 'Borcea.Counterexample12.derivative_ratio_decay14' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step14.lean:2441:0: 'Borcea.Counterexample12.G_slope_bound14' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step14.lean:2442:0: 'Borcea.conjugate_direction14' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step14.lean:2443:0: 'Borcea.Counterexample12.G_cauchy_slope14' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step14.lean:2444:0: 'Borcea.Counterexample12.L_expansion14' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step14.lean:2445:0: 'Borcea.Counterexample12.L_zero_bound14' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step14.lean:2446:0: 'Borcea.Counterexample12.Llinear_limit14' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step14.lean:2448:0: 'Borcea.Counterexample12.direction_shift_error14' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step14.lean:2449:0: 'Borcea.Counterexample12.direction_shift_sum14' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step14.lean:2450:0: 'Borcea.Counterexample12.original_direction_defect14' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step14.lean:2451:0: 'Borcea.Counterexample12.direction_square_diff14' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step14.lean:2452:0: 'Borcea.Counterexample12.direction_L1_shift14' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step14.lean:2453:0: 'Borcea.Counterexample12.direction_square_transport14' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step14.lean:2454:0: 'Borcea.Counterexample12.inverse_direction_error14' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step14.lean:2455:0: 'Borcea.Counterexample12.inverse_square_moment14' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step14.lean:2456:0: 'Borcea.direction_re_identity14' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step14.lean:2457:0: 'Borcea.Counterexample12.direction_first_moment14' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step14.lean:2458:0: 'Borcea.Counterexample12.translated_centroid_error14' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step14.lean:2459:0: 'Borcea.Counterexample12.L_zero_first_error14' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step14.lean:2460:0: 'Borcea.Counterexample12.L_zero_scaled_limit14' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step14.lean:2461:0: 'Borcea.contraction_zero14' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step14.lean:2462:0: 'Borcea.near_identity_inverse14' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step14.lean:2463:0: 'Borcea.exp_increment14' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step14.lean:2464:0: 'Borcea.local_period_zeros14' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step14.lean:2465:0: 'Borcea.finset_hasDerivAt_sum14' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step14.lean:2466:0: 'Borcea.Counterexample12.phase_zero14' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step14.lean:2467:0: 'Borcea.Counterexample12.phase_deriv14' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step14.lean:2468:0: 'Borcea.Counterexample12.phase_exp14' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step14.lean:2469:0: 'Borcea.Counterexample12.Lprime_deriv14' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step14.lean:2470:0: 'Borcea.Counterexample12.Lprime_bound14' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step14.lean:2471:0: 'Borcea.Counterexample12.near_target_period14' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step14.lean:2472:0: 'Borcea.Counterexample12.local_count_lower14' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step14.lean:2473:0: 'Borcea.small_scale_exclusion14' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step14.lean:2474:0: 'Borcea.small_scale_normalized_exclusion14' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [7368/7371] Replayed Borcea.Step15
+warning: Borcea/Step15.lean:43:24: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Borcea/Step15.lean:43:24: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Borcea/Step15.lean:51:4: This simp argument is unused:
+  Polynomial.eval_one
+
+Hint: Omit it from the simp argument list.
+  simp only [Polynomial.derivative_X_sub_C, Polynomial.eval_add, Polynomial.eval_mul,
+      Polynomial.eval_o̵n̵e̵,̵ ̵P̵o̵l̵y̵n̵o̵m̵i̵a̵l̵.̵e̵v̵a̵l̵_̵sub, Polynomial.eval_X, Polynomial.eval_C,
+  ̵  ̵ ̵ ̵Polynomial.eval_prod, one_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Borcea/Step15.lean:71:52: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Borcea/Step15.lean:71:52: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Borcea/Step15.lean:84:37: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step15.lean:101:46: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step15.lean:414:102: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step15.lean:416:102: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step15.lean:426:23: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step15.lean:426:37: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step15.lean:455:29: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Borcea/Step15.lean:470:31: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Borcea/Step15.lean:475:29: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Borcea/Step15.lean:477:29: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Borcea/Step15.lean:458:25: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step15.lean:455:29: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Borcea/Step15.lean:470:31: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Borcea/Step15.lean:475:29: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Borcea/Step15.lean:477:29: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Borcea/Step15.lean:486:100: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step15.lean:496:38: unused variable `hC`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Borcea/Step15.lean:654:28: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Borcea/Step15.lean:654:28: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Borcea/Step15.lean:802:39: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Borcea/Step15.lean:802:39: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Borcea/Step15.lean:1337:12: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Borcea/Step15.lean:1337:41: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Borcea/Step15.lean:1337:12: 'rw [Finset.sum_range_succ']' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Borcea/Step15.lean:1337:41: 'simp [substochIter15, add_comm]' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Borcea/Step15.lean:1464:16: This simp argument is unused:
+  norm_div
+
+Hint: Omit it from the simp argument list.
+  simp [b,̵n̵o̵r̵m̵_̵d̵i̵v̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Borcea/Step15.lean:1473:49: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step15.lean:1561:16: unused variable `hi`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Borcea/Step15.lean:1692:45: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step15.lean:1767:26: This simp argument is unused:
+  hpj
+
+Hint: Omit it from the simp argument list.
+  simp [̵A̵,̵f̵,̵m̵i̵x̵e̵d̵R̵o̵w̵s̵1̵5̵,̵h̵p̵j̵,̵h̵p̵l̵,̵h̵j̵l̵,̵N̵e̵.̵s̵y̵m̵m̵ ̵h̵p̵j̵,̵N̵e̵.̵s̵y̵m̵m̵ ̵h̵p̵l̵,̵N̵e̵.̵s̵y̵m̵m̵[̲A̲,̲ ̲f̲,̲ ̲m̲i̲x̲e̲d̲R̲o̲w̲s̲1̲5̲,̲ ̲h̲p̲l̲,̲ ̲h̲j̲l̲,̲ ̲N̲e̲.̲s̲y̲m̲m̲ ̲h̲p̲j̲,̲ ̲N̲e̲.̲s̲y̲m̲m̲ ̲h̲p̲l̲,̲ ̲N̲e̲.̲s̲y̲m̲m̲ hjl]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Borcea/Step15.lean:1767:34: This simp argument is unused:
+  hjl
+
+Hint: Omit it from the simp argument list.
+  simp [̵A̵,̵f̵,̵m̵i̵x̵e̵d̵R̵o̵w̵s̵1̵5̵,̵h̵p̵j̵,̵h̵p̵l̵,̵h̵j̵l̵,̵N̵e̵.̵s̵y̵m̵m̵ ̵h̵p̵j̵,̵N̵e̵.̵s̵y̵m̵m̵ ̵h̵p̵l̵,̵N̵e̵.̵s̵y̵m̵m̵[̲A̲,̲ ̲f̲,̲ ̲m̲i̲x̲e̲d̲R̲o̲w̲s̲1̲5̲,̲ ̲h̲p̲j̲,̲ ̲h̲p̲l̲,̲ ̲N̲e̲.̲s̲y̲m̲m̲ ̲h̲p̲j̲,̲ ̲N̲e̲.̲s̲y̲m̲m̲ ̲h̲p̲l̲,̲ ̲N̲e̲.̲s̲y̲m̲m̲ hjl]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Borcea/Step15.lean:1767:75: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step15.lean:2067:65: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step15.lean:2097:40: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Borcea/Step15.lean:2105:40: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Borcea/Step15.lean:2090:27: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step15.lean:2097:40: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Borcea/Step15.lean:2105:40: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Borcea/Step15.lean:2111:5: unused variable `hR`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Borcea/Step15.lean:2140:30: This simp argument is unused:
+  localP215
+
+Hint: Omit it from the simp argument list.
+  simp [localP21̵5̵,̵l̵o̵c̵a̵l̵P̵2̵D15]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Borcea/Step15.lean:2140:56: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Borcea/Step15.lean:2140:20: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step15.lean:2140:56: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Borcea/Step15.lean:2145:30: This simp argument is unused:
+  localQ015
+
+Hint: Omit it from the simp argument list.
+  simp ̵[̵l̵o̵c̵a̵l̵Q̵0̵1̵5̵]̵
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Borcea/Step15.lean:2145:45: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Borcea/Step15.lean:2145:20: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step15.lean:2145:45: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Borcea/Step15.lean:2164:36: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step15.lean:2179:53: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step15.lean:2229:45: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Borcea/Step15.lean:2241:41: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step15.lean:2229:45: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Borcea/Step15.lean:2246:31: unused variable `hL`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Borcea/Step15.lean:2353:73: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Borcea/Step15.lean:2358:40: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Borcea/Step15.lean:2359:38: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step15.lean:2362:36: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step15.lean:2353:73: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Borcea/Step15.lean:2358:40: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Borcea/Step15.lean:2436:37: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Borcea/Step15.lean:2436:46: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Borcea/Step15.lean:2436:37: 'exact?' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Borcea/Step15.lean:2436:46: 'simp only [Fintype.card_coe]' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Borcea/Step15.lean:2460:59: This simp argument is unused:
+  Ne.symm hi
+
+Hint: Omit it from the simp argument list.
+  simp [Polynomial.coeff_C_mul, ̲Polynomial.coeff_X_pow,h̵i̵,̵N̵e̵.̵s̵y̵m̵m̵ hi]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Borcea/Step15.lean:2485:59: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Borcea/Step15.lean:2485:97: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Borcea/Step15.lean:2484:58: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step15.lean:2485:59: 'exact (Polynomial.eval_zero P).symm' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Borcea/Step15.lean:2485:97: 'exact?' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+info: Borcea/Step15.lean:2511:158: Try this:
+  exact
+        splits_iff_card_roots.mp hs
+warning: Borcea/Step15.lean:2508:79: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Borcea/Step15.lean:2508:110: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Borcea/Step15.lean:2514:12: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Borcea/Step15.lean:2515:12: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Borcea/Step15.lean:2508:79: 'exact IsAlgClosed.splits _ _' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Borcea/Step15.lean:2508:110: 'exact?' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Borcea/Step15.lean:2514:12: 'simpa [hP.leadingCoeff] using hs.eq_prod_roots' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Borcea/Step15.lean:2515:12: 'exact?' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Borcea/Step15.lean:2541:83: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step15.lean:2602:46: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Borcea/Step15.lean:2602:46: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Borcea/Step15.lean:2607:42: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step15.lean:2838:48: This simp argument is unused:
+  Classical.not_imp
+
+Hint: Omit it from the simp argument list.
+  simp only [̵F̵i̵l̵t̵e̵r̵.̵n̵o̵t̵_̵e̵v̵e̵n̵t̵u̵a̵l̵l̵y̵,̵n̵o̵t̵_̵f̵o̵r̵a̵l̵l̵,̵C̵l̵a̵s̵s̵i̵c̵a̵l̵.̵n̵o̵t̵_̵i̵m̵p̵,̵n̵o̵t̵_̵l̵t̵]̵[̲F̲i̲l̲t̲e̲r̲.̲n̲o̲t̲_̲e̲v̲e̲n̲t̲u̲a̲l̲l̲y̲,̲ ̲n̲o̲t̲_̲f̲o̲r̲a̲l̲l̲,̲ ̲n̲o̲t̲_̲l̲t̲]̲ at hbad
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Borcea/Step15.lean:2867:21: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step15.lean:3027:24: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Borcea/Step15.lean:3027:24: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Borcea/Step15.lean:3047:30: This simp argument is unused:
+  macroLocalF15
+
+Hint: Omit it from the simp argument list.
+  simp [macroLocalF̵1̵5̵,̵m̵a̵c̵r̵o̵L̵o̵c̵a̵l̵D15]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Borcea/Step15.lean:3047:20: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step15.lean:3047:59: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step15.lean:3126:6: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: Borcea/Step15.lean:3140:5: unused variable `hR`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Borcea/Step15.lean:3148:48: This simp argument is unused:
+  Classical.not_imp
+
+Hint: Omit it from the simp argument list.
+  simp only [̵F̵i̵l̵t̵e̵r̵.̵n̵o̵t̵_̵e̵v̵e̵n̵t̵u̵a̵l̵l̵y̵,̵n̵o̵t̵_̵f̵o̵r̵a̵l̵l̵,̵C̵l̵a̵s̵s̵i̵c̵a̵l̵.̵n̵o̵t̵_̵i̵m̵p̵,̵n̵o̵t̵_̵l̵e̵]̵[̲F̲i̲l̲t̲e̲r̲.̲n̲o̲t̲_̲e̲v̲e̲n̲t̲u̲a̲l̲l̲y̲,̲ ̲n̲o̲t̲_̲f̲o̲r̲a̲l̲l̲,̲ ̲n̲o̲t̲_̲l̲e̲]̲ at hbad
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Borcea/Step15.lean:3311:18: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step15.lean:3383:42: This simp argument is unused:
+  Polynomial.coeff_C_mul
+
+Hint: Omit it from the simp argument list.
+  simp [̵P̵,̵P̵o̵l̵y̵n̵o̵m̵i̵a̵l̵.̵c̵o̵e̵f̵f̵_̵C̵_̵m̵u̵l̵,̵P̵o̵l̵y̵n̵o̵m̵i̵a̵l̵.̵c̵o̵e̵f̵f̵_̵X̵_̵p̵o̵w̵,̵P̵o̵l̵y̵n̵o̵m̵i̵a̵l̵.̵c̵o̵e̵f̵f̵_̵X̵,̵P̵o̵l̵y̵n̵o̵m̵i̵a̵l̵.̵c̵o̵e̵f̵f̵_̵C̵]̵[̲P̲,̲ ̲P̲o̲l̲y̲n̲o̲m̲i̲a̲l̲.̲c̲o̲e̲f̲f̲_̲X̲_̲p̲o̲w̲,̲ ̲P̲o̲l̲y̲n̲o̲m̲i̲a̲l̲.̲c̲o̲e̲f̲f̲_̲X̲,̲
+  ̲ ̲ ̲ ̲ ̲P̲o̲l̲y̲n̲o̲m̲i̲a̲l̲.̲c̲o̲e̲f̲f̲_̲C̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Borcea/Step15.lean:3383:88: This simp argument is unused:
+  Polynomial.coeff_X
+
+Hint: Omit it from the simp argument list.
+  simp [̵P̵,̵P̵o̵l̵y̵n̵o̵m̵i̵a̵l̵.̵c̵o̵e̵f̵f̵_̵C̵_̵m̵u̵l̵,̵P̵o̵l̵y̵n̵o̵m̵i̵a̵l̵.̵c̵o̵e̵f̵f̵_̵X̵_̵p̵o̵w̵,̵P̵o̵l̵y̵n̵o̵m̵i̵a̵l̵.̵c̵o̵e̵f̵f̵_̵X̵,̵P̵o̵l̵y̵n̵o̵m̵i̵a̵l̵.̵c̵o̵e̵f̵f̵_̵C̵]̵[̲P̲,̲ ̲P̲o̲l̲y̲n̲o̲m̲i̲a̲l̲.̲c̲o̲e̲f̲f̲_̲C̲_̲m̲u̲l̲,̲ ̲P̲o̲l̲y̲n̲o̲m̲i̲a̲l̲.̲c̲o̲e̲f̲f̲_̲X̲_̲p̲o̲w̲,̲
+  ̲ ̲ ̲ ̲ ̲P̲o̲l̲y̲n̲o̲m̲i̲a̲l̲.̲c̲o̲e̲f̲f̲_̲C̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Borcea/Step15.lean:3383:107: This simp argument is unused:
+  Polynomial.coeff_C
+
+Hint: Omit it from the simp argument list.
+  simp [̵P̵,̵P̵o̵l̵y̵n̵o̵m̵i̵a̵l̵.̵c̵o̵e̵f̵f̵_̵C̵_̵m̵u̵l̵,̵P̵o̵l̵y̵n̵o̵m̵i̵a̵l̵.̵c̵o̵e̵f̵f̵_̵X̵_̵p̵o̵w̵,̵P̵o̵l̵y̵n̵o̵m̵i̵a̵l̵.̵c̵o̵e̵f̵f̵_̵X̵,̵P̵o̵l̵y̵n̵o̵m̵i̵a̵l̵.̵c̵o̵e̵f̵f̵_̵C̵]̵[̲P̲,̲ ̲P̲o̲l̲y̲n̲o̲m̲i̲a̲l̲.̲c̲o̲e̲f̲f̲_̲C̲_̲m̲u̲l̲,̲ ̲P̲o̲l̲y̲n̲o̲m̲i̲a̲l̲.̲c̲o̲e̲f̲f̲_̲X̲_̲p̲o̲w̲,̲
+  ̲ ̲ ̲ ̲ ̲P̲o̲l̲y̲n̲o̲m̲i̲a̲l̲.̲c̲o̲e̲f̲f̲_̲X̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Borcea/Step15.lean:3395:54: This simp argument is unused:
+  Polynomial.coeff_C_mul
+
+Hint: Omit it from the simp argument list.
+  simp [̵P̵,̵P̵o̵l̵y̵n̵o̵m̵i̵a̵l̵.̵c̵o̵e̵f̵f̵_̵a̵d̵d̵,̵P̵o̵l̵y̵n̵o̵m̵i̵a̵l̵.̵c̵o̵e̵f̵f̵_̵s̵u̵b̵,̵P̵o̵l̵y̵n̵o̵m̵i̵a̵l̵.̵c̵o̵e̵f̵f̵_̵C̵_̵m̵u̵l̵,̵P̵o̵l̵y̵n̵o̵m̵i̵a̵l̵.̵c̵o̵e̵f̵f̵_̵X̵_̵p̵o̵w̵,̵P̵o̵l̵y̵n̵o̵m̵i̵a̵l̵.̵c̵o̵e̵f̵f̵_̵X̵,̵P̵o̵l̵y̵n̵o̵m̵i̵a̵l̵.̵c̵o̵e̵f̵f̵_̵C̵]̵[̲P̲,̲ ̲P̲o̲l̲y̲n̲o̲m̲i̲a̲l̲.̲c̲o̲e̲f̲f̲_̲a̲d̲d̲,̲ ̲P̲o̲l̲y̲n̲o̲m̲i̲a̲l̲.̲c̲o̲e̲f̲f̲_̲s̲u̲b̲,̲ ̲P̲o̲l̲y̲n̲o̲m̲i̲a̲l̲.̲c̲o̲e̲f̲f̲_̲X̲_̲p̲o̲w̲,̲ ̲P̲o̲l̲y̲n̲o̲m̲i̲a̲l̲.̲c̲o̲e̲f̲f̲_̲X̲,̲
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲P̲o̲l̲y̲n̲o̲m̲i̲a̲l̲.̲c̲o̲e̲f̲f̲_̲C̲]̲ at hp1
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Borcea/Step15.lean:3395:100: This simp argument is unused:
+  Polynomial.coeff_X
+
+Hint: Omit it from the simp argument list.
+  simp [̵P̵,̵P̵o̵l̵y̵n̵o̵m̵i̵a̵l̵.̵c̵o̵e̵f̵f̵_̵a̵d̵d̵,̵P̵o̵l̵y̵n̵o̵m̵i̵a̵l̵.̵c̵o̵e̵f̵f̵_̵s̵u̵b̵,̵P̵o̵l̵y̵n̵o̵m̵i̵a̵l̵.̵c̵o̵e̵f̵f̵_̵C̵_̵m̵u̵l̵,̵P̵o̵l̵y̵n̵o̵m̵i̵a̵l̵.̵c̵o̵e̵f̵f̵_̵X̵_̵p̵o̵w̵,̵P̵o̵l̵y̵n̵o̵m̵i̵a̵l̵.̵c̵o̵e̵f̵f̵_̵X̵,̵P̵o̵l̵y̵n̵o̵m̵i̵a̵l̵.̵c̵o̵e̵f̵f̵_̵C̵]̵[̲P̲,̲ ̲P̲o̲l̲y̲n̲o̲m̲i̲a̲l̲.̲c̲o̲e̲f̲f̲_̲a̲d̲d̲,̲ ̲P̲o̲l̲y̲n̲o̲m̲i̲a̲l̲.̲c̲o̲e̲f̲f̲_̲s̲u̲b̲,̲ ̲P̲o̲l̲y̲n̲o̲m̲i̲a̲l̲.̲c̲o̲e̲f̲f̲_̲C̲_̲m̲u̲l̲,̲
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲P̲o̲l̲y̲n̲o̲m̲i̲a̲l̲.̲c̲o̲e̲f̲f̲_̲X̲_̲p̲o̲w̲,̲ ̲P̲o̲l̲y̲n̲o̲m̲i̲a̲l̲.̲c̲o̲e̲f̲f̲_̲C̲]̲ at hp1
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Borcea/Step15.lean:3476:35: This simp argument is unused:
+  Polynomial.eval_prod
+
+Hint: Omit it from the simp argument list.
+  simp only [̵P̵o̵l̵y̵n̵o̵m̵i̵a̵l̵.̵e̵v̵a̵l̵_̵m̵u̵l̵,̵P̵o̵l̵y̵n̵o̵m̵i̵a̵l̵.̵e̵v̵a̵l̵_̵p̵r̵o̵d̵,̵P̵o̵l̵y̵n̵o̵m̵i̵a̵l̵.̵e̵v̵a̵l̵_̵s̵u̵b̵,̵P̵o̵l̵y̵n̵o̵m̵i̵a̵l̵.̵e̵v̵a̵l̵_̵X̵,̵P̵o̵l̵y̵n̵o̵m̵i̵a̵l̵.̵e̵v̵a̵l̵_̵C̵,̵F̵i̵n̵.̵p̵r̵o̵d̵_̵u̵n̵i̵v̵_̵o̵n̵e̵]̵[̲P̲o̲l̲y̲n̲o̲m̲i̲a̲l̲.̲e̲v̲a̲l̲_̲m̲u̲l̲,̲ ̲P̲o̲l̲y̲n̲o̲m̲i̲a̲l̲.̲e̲v̲a̲l̲_̲s̲u̲b̲,̲ ̲P̲o̲l̲y̲n̲o̲m̲i̲a̲l̲.̲e̲v̲a̲l̲_̲X̲,̲ ̲P̲o̲l̲y̲n̲o̲m̲i̲a̲l̲.̲e̲v̲a̲l̲_̲C̲,̲
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲F̲i̲n̲.̲p̲r̲o̲d̲_̲u̲n̲i̲v̲_̲o̲n̲e̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Borcea/Step15.lean:3573:32: This simp argument is unused:
+  F
+
+Hint: Omit it from the simp argument list.
+  simp [̵F̵,̵F̵D̵,̵Q̵,̵Q̵D̵]̵[̲F̲D̲,̲ ̲Q̲,̲ ̲Q̲D̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Borcea/Step15.lean:3573:37: This simp argument is unused:
+  Q
+
+Hint: Omit it from the simp argument list.
+  simp [̵F̵,̵F̵D̵,̵Q̵,̵Q̵D̵]̵[̲F̲,̲ ̲F̲D̲,̲ ̲Q̲D̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Borcea/Step15.lean:3613:8: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Borcea/Step15.lean:3478:15: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step15.lean:3478:27: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step15.lean:3490:25: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step15.lean:3503:59: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step15.lean:3571:59: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step15.lean:3573:22: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step15.lean:3573:43: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step15.lean:3590:29: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step15.lean:3652:51: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step15.lean:3670:62: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step15.lean:3671:74: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Borcea/Step15.lean:3613:8: 'convert hh using 1 <;> simp only [F] <;> ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Borcea/Step15.lean:3700:66: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Borcea/Step15.lean:3700:111: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Borcea/Step15.lean:3700:66: 'exact P.natDegree_derivative_lt (by omega)' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Borcea/Step15.lean:3700:111: 'exact?' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+info: Borcea/Step15.lean:3838:0: 'Borcea.Counterexample12.root_budget15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3839:0: 'Borcea.Counterexample12.root_bound15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3840:0: 'Borcea.log_derivative_other15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3841:0: 'Borcea.critical_of_reciprocal15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3842:0: 'Borcea.Counterexample12.centre_identity15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3843:0: 'Borcea.Counterexample12.centre_gap_exact15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3844:0: 'Borcea.Counterexample12.farF_deriv15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3845:0: 'Borcea.Counterexample12.farF_critical15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3846:0: 'Borcea.Counterexample12.far_criterion15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3847:0: 'Borcea.Counterexample12.h_upper15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3848:0: 'Borcea.Counterexample12.k_lower15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3849:0: 'Borcea.nonnegative_subseq15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3850:0: 'Borcea.macro_k_ge_one15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3851:0: 'Borcea.counterexample_macro_subseq15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3852:0: 'Borcea.counterexample_of_failure15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3853:0: 'Borcea.unbounded_sequence15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3854:0: 'Borcea.eventuallyGC_of_macro15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3855:0: 'Borcea.eventuallyBorcea_of_macro15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3856:0: 'Borcea.quadratic_schur_inside15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3857:0: 'Borcea.quadratic_schur_outside15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3858:0: 'Borcea.quadratic_boundary_identity15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3859:0: 'Borcea.quadratic_boundary_exclusion15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3860:0: 'Borcea.sparsify_linear_form15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3861:0: 'Borcea.permanent_row_expansion15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3862:0: 'Borcea.permanent_concentrate_row15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3863:0: 'Borcea.permanent_sparsify15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3864:0: 'Borcea.local_linear15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3865:0: 'Borcea.local_quadratic15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3866:0: 'Borcea.local_quadratic_product15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3867:0: 'Borcea.local_quadratic_bound15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3869:0: 'Borcea.mem_moved15' depends on axioms: [propext, Quot.sound]
+info: Borcea/Step15.lean:3870:0: 'Borcea.moved_image15' depends on axioms: [propext, Quot.sound]
+info: Borcea/Step15.lean:3871:0: 'Borcea.moved_empty15' depends on axioms: [propext, Quot.sound]
+info: Borcea/Step15.lean:3872:0: 'Borcea.permWeight_ne15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3873:0: 'Borcea.sparse_intersection15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3874:0: 'Borcea.sparse_minimal_dichotomy15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3875:0: 'Borcea.sparse_cycle_bijection15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3876:0: 'Borcea.sparse_cycle_factor15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3877:0: 'Borcea.sparse_perm_weight_lt15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3878:0: 'Borcea.permanent_sparse_nonzero15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3879:0: 'Borcea.permanent_strict_nonzero15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3880:0: 'Borcea.permanent_similarity15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3881:0: 'Borcea.permanent_weighted_nonzero15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3882:0: 'Borcea.reaches_replace_pivot15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3883:0: 'Borcea.substoch_nonneg15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3884:0: 'Borcea.substoch_step_le15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3885:0: 'Borcea.substoch_antitone15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3886:0: 'Borcea.substoch_le_one15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3887:0: 'Borcea.substoch_deficit15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3888:0: 'Borcea.permanent_reachable_nonzero15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3889:0: 'Borcea.replaceOffdiag_expansion15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3890:0: 'Borcea.replaceOffdiag_nonzero15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3891:0: 'Borcea.zero_weighted_row_phase15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3892:0: 'Borcea.permanent_phase_concentrate15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3893:0: 'Borcea.mixed_diag15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3894:0: 'Borcea.mixed_budget15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3895:0: 'Borcea.mixed_concentrate15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3896:0: 'Borcea.mixed_star_reaches15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3897:0: 'Borcea.mixed_star_zero15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3898:0: 'Borcea.concentrated_perm_step15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3899:0: 'Borcea.concentrated_permanent_two_terms15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3900:0: 'Borcea.pair_cycle_permanent15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3901:0: 'Borcea.triple_cycle_permanent15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3902:0: 'Borcea.mixed_pair_zero15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3903:0: 'Borcea.mixed_triple_zero15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3904:0: 'Borcea.permanent_dense_nonzero_fin15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3905:0: 'Borcea.permanent_diagPlusOnes_nonzero15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3906:0: 'Borcea.circle_integral_one_pole15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3907:0: 'Borcea.circle_integral_finset_sum15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3908:0: 'Borcea.pole_continuousOn_sphere15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3909:0: 'Borcea.circle_integral_resolvent15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3910:0: 'Borcea.resolvent_continuousOn_sphere15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3911:0: 'Borcea.circle_moment_difference15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3912:0: 'Borcea.circleMoment_zero15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3913:0: 'Borcea.circle_count_difference15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3914:0: 'Borcea.logderivative_perturbation15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3915:0: 'Borcea.quadratic_coeff_from_moments15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3916:0: 'Borcea.localP2_deriv15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3917:0: 'Borcea.localQ0_deriv15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3918:0: 'Borcea.localQ0_identity15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3919:0: 'Borcea.farCorrection_deriv15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3920:0: 'Borcea.local_two_equation15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3921:0: 'Borcea.macro_far_denominator15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3922:0: 'Borcea.farCorrection_bounds15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3923:0: 'Borcea.localP2_bounds15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3924:0: 'Borcea.local_two_error_bounds15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3925:0: 'Borcea.small_far_reciprocal15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3927:0: 'Borcea.perm_fix_count15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3928:0: 'Borcea.permanent_subset_expansion15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3929:0: 'Borcea.compl_card15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3930:0: 'Borcea.factorialMoment_sum15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3931:0: 'Borcea.factorialMoment_monomial15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3932:0: 'Borcea.factorialMoment_sub_derivative15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3933:0: 'Borcea.permanent_factorialMoment15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3934:0: 'Borcea.monic_factor15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3935:0: 'Borcea.local_permanent_zero15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3936:0: 'Borcea.local_permanent_root15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3937:0: 'Borcea.Counterexample12.macroY_budget15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3938:0: 'Borcea.Counterexample12.macroB_identity15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3939:0: 'Borcea.Counterexample12.macroY_identity15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3940:0: 'Borcea.Counterexample12.macro_target15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3941:0: 'Borcea.Counterexample12.macro_excluded15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3942:0: 'Borcea.Counterexample12.macro_factor15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3943:0: 'Borcea.embeddingImage_mem15' depends on axioms: [propext, Quot.sound]
+info: Borcea/Step15.lean:3944:0: 'Borcea.sum_embedding_split15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3945:0: 'Borcea.prod_embedding_split15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3946:0: 'Borcea.card_embedding_compl15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3947:0: 'Borcea.extend_embedding15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3948:0: 'Borcea.macro_selected_Y_limit15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3949:0: 'Borcea.localSelection_zero15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3950:0: 'Borcea.localSelection_bound15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3951:0: 'Borcea.localSelection_extend15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3952:0: 'Borcea.macro_extract15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3953:0: 'Borcea.resolvent_deriv15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3954:0: 'Borcea.far_resolvent_uniform15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3955:0: 'Borcea.macro_far_limits15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3956:0: 'Borcea.log_derivative_fin15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3957:0: 'Borcea.macroLocal_hasDeriv15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3958:0: 'Borcea.macroLocal_factor15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3959:0: 'Borcea.macroLocal_nonzero15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3960:0: 'Borcea.macroLocal_logderivative15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3961:0: 'Borcea.target_eval_limits15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3962:0: 'Borcea.compact_circle_uniform15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3963:0: 'Borcea.macro_local_moving_limit15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3964:0: 'Borcea.positive_radius_avoiding15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3965:0: 'Borcea.macro_strict_root_exclusion15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3966:0: 'Borcea.rational_factor_log15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3967:0: 'Borcea.localQ0_factors15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3968:0: 'Borcea.quadratic_root_bound15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3969:0: 'Borcea.macro_two_finite_exclusion15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3970:0: 'Borcea.monic_add_derivative15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3971:0: 'Borcea.local_Q_factors15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3972:0: 'Borcea.macro_two_limit_exclusion15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3973:0: 'Borcea.macro_local_exclusion15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3974:0: 'Borcea.macro_scale_exclusion15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3975:0: 'Borcea.eventuallyGC15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3976:0: 'Borcea.eventuallyBorcea15' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step15.lean:3977:0: 'Borcea.large_degree_borcea15' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [7369/7371] Replayed Borcea.Step16
+warning: Borcea/Step16.lean:55:41: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Borcea/Step16.lean:55:72: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Borcea/Step16.lean:55:41: 'exact IsAlgClosed.splits _ _' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Borcea/Step16.lean:55:72: 'exact?' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Borcea/Step16.lean:237:44: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: Borcea/Step16.lean:421:0: 'Borcea.complex_roots_card16' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step16.lean:422:0: 'Borcea.roots_nonempty16' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step16.lean:423:0: 'Borcea.polynomial_ne_zero16' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step16.lean:424:0: 'Borcea.derivative_pos_degree16' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step16.lean:425:0: 'Borcea.mem_rootSet16_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step16.lean:426:0: 'Borcea.rootSet16_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step16.lean:427:0: 'Borcea.enumerate_roots16' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step16.lean:428:0: 'Borcea.polynomial_labelled16' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step16.lean:429:0: 'Borcea.critical_transport16' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step16.lean:430:0: 'Borcea.multiset_budget_nonneg16' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step16.lean:431:0: 'Borcea.rootMean_nonneg16' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step16.lean:432:0: 'Borcea.rootMean_bddBelow16' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step16.lean:433:0: 'Borcea.sigmaOne_nonneg16' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step16.lean:434:0: 'Borcea.sigmaOne_eq_minimizer16' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step16.lean:435:0: 'Borcea.sigmaOne_attained16' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step16.lean:436:0: 'Borcea.rootDistances_bddBelow16' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step16.lean:437:0: 'Borcea.rootDistance_le16' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step16.lean:438:0: 'Borcea.rootDistance_nonneg16' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step16.lean:439:0: 'Borcea.rootDistance_attained16' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step16.lean:440:0: 'Borcea.directedHausdorff_attained16' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step16.lean:441:0: 'Borcea.criticalHausdorff_nonneg16' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step16.lean:442:0: 'Borcea.polynomial_borceaAt16' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step16.lean:443:0: 'Borcea.large_degree_polynomial_gc16' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step16.lean:444:0: 'Borcea.large_degree_polynomial_pointwise16' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step16.lean:445:0: 'Borcea.hausdorff_of_pointwise16' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step16.lean:446:0: 'Borcea.large_degree_first_variance16' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step16.lean:447:0: 'Borcea.large_degree_hausdorff_borcea16' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Borcea/Step16.lean:448:0: 'Borcea.large_degree_zero_variance16' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [7370/7371] Built Borcea (21s)
+Build completed successfully (7371 jobs).
