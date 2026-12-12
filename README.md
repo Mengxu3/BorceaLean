@@ -500,17 +500,7 @@ Historical releases will be preserved for reproducibility and citation.
 - **Ao Shen** — [GitHub (@Leo579172)](https://github.com/Leo579172)
 - **Mengxu Yuan** — [GitHub (@Mengxu3)](https://github.com/Mengxu3)
 
-## 14. Citation
-
-When referring to the all-degree project and its formalization under the current authorship, please cite:
-
-> Hristo Sendov, Ao Shen and Mengxu Yuan, *BorceaLean: A Lean 4 Formalization of Borcea's First Variance Conjecture*, version 3.0.0, 2026. https://github.com/Mengxu3/BorceaLean/releases/tag/v3.0.0
-
-When referring specifically to the original large-degree proof or the stronger Gershgorin-type localization theorem, please cite:
-
-> Mengxu Yuan, *BorceaLean: Large-Degree First Variance and Critical-Point Localization Theorems*, version 2.0.0, 2026. https://github.com/Mengxu3/BorceaLean/releases/tag/v2.0.0
-
-## 15. References
+## 14. References
 
 - J. Borcea, *Maximal and inextensible polynomials and the geometry of the spectra of normal operators*.
 - D. Khavinson, R. Pereira, M. Putinar, E. B. Saff, and S. Shimorin, [Borcea's variance conjectures on the critical points of polynomials](https://arxiv.org/abs/1010.5167).
