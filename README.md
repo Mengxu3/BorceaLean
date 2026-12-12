@@ -1,52 +1,85 @@
 # BorceaLean
 
-A Lean 4 formalization of Borcea's first variance conjecture
-for sufficiently large degrees, together with a stronger
-inequality locating critical points of complex polynomials.
+**[Ao Shen](https://github.com/Leo579172) and [Mengxu Yuan](https://github.com/Mengxu3)**
+
+A Lean 4 formalization of Borcea's first variance conjecture for complex polynomials of arbitrary degree, including a classification of equality cases, together with a stronger Gershgorin-type critical-point localization theorem for sufficiently large degrees.
+
+**Verification status:** The v2.0.0 large-degree results have been verified on macOS and Linux ARM64. The v3.0.0 all-degree proof package includes formal verification records; independent full-source replay and further mathematical review are in progress.
 
 ## 1. Mathematical Results
 
-Let $f$ be a complex polynomial of degree $n \geq 2$,
-with zeros $z_1,\ldots,z_n$ and critical points
-$w_1,\ldots,w_{n-1}$, counted with algebraic multiplicity.
+Let $f$ be a complex polynomial of degree $n\geq 2$, with zeros $z_1,\ldots,z_n$ and critical points $w_1,\ldots,w_{n-1}$, counted with algebraic multiplicity.
 
 The first variance of $f$ is defined by
 
 $$
-\sigma_1(f)=\min_{c\in\mathbb{C}}
-\frac{1}{n}\sum_{i=1}^{n}|z_i-c|.
+\sigma_1(f)=\min_{c\in\mathbb{C}}\frac{1}{n}\sum_{i=1}^{n}|z_i-c|.
 $$
 
-The directed Hausdorff distance from the zeros of $f$
-to its critical points is
+The directed Hausdorff distance from the zeros of $f$ to its critical points is
 
 $$
-h(f,f')=\max_{1\leq i\leq n}
-\min_{1\leq j\leq n-1}|z_i-w_j|.
+h(f,f')=\max_{1\leq i\leq n}\min_{1\leq j\leq n-1}|z_i-w_j|.
 $$
 
-### Theorem 1. Borcea's First Variance Conjecture for Large Degrees
+### Theorem A. Borcea's First Variance Conjecture
 
-There exists an absolute integer $N\geq 2$ such that
-every complex polynomial $f$ of degree $n\geq N$
-satisfies
+For every complex polynomial $f$ of degree $n\geq 2$,
 
 $$
 \boxed{h(f,f')\leq \sigma_1(f).}
 $$
 
-### Theorem 2. A Stronger Critical-Point Localization Theorem
+Equivalently, for every zero $a$ of $f$, there exists a critical point $w$ of $f$ such that
 
-There exists an absolute integer $N\geq 2$ such that,
-for every complex polynomial $f$ of degree $n\geq N$,
-every target zero $z_i$, and every reference centre
-$c\in\mathbb{C}$, there exists a critical point $w$
-of $f$ satisfying
+$$
+|w-a|\leq \frac{1}{n}\sum_{i=1}^{n}|z_i-c|
+$$
+
+for every $c\in\mathbb{C}$.
+
+The statement includes repeated roots, nonmonic polynomials, and polynomials of arbitrary degree.
+
+### Theorem B. Classification of Equality Cases
+
+Let $a$ be a zero of $f$ and suppose that $\sigma_1(f)>0$.
+
+Then
+
+$$
+\min_{f'(w)=0}|w-a|=\sigma_1(f)
+$$
+
+if and only if one of the following conditions holds:
+
+1. The zeros of $f$ are the vertices of a regular $n$-gon.
+2. The zero $a$ is simple and all the remaining $n-1$ zeros coincide.
+
+Equivalently, up to multiplication by a nonzero constant, the extremal polynomials have one of the forms
+
+$$
+f(z)=(z-b)^n-d,\qquad d\neq 0,
+$$
+
+or
+
+$$
+f(z)=(z-a)(z-b)^{n-1},\qquad a\neq b.
+$$
+
+For $n=2$, the two descriptions coincide. When $\sigma_1(f)=0$, all zeros coincide and equality holds at the common zero.
+
+Theorems A and B are the principal results of v3.0.0, whose independent full replay is in progress.
+
+### Theorem C. A Stronger Critical-Point Localization Theorem
+
+There exists an absolute integer $N\geq 2$ such that, for every complex polynomial $f$ of degree $n\geq N$, every target zero $z_i$, and every reference centre $c\in\mathbb{C}$, there exists a critical point $w$ of $f$ satisfying
 
 $$
 \boxed{
 \left|w-\frac{(n-1)z_i+c}{n}\right|
-\leq \frac{1}{n}\sum_{j\neq i}|z_j-c|.
+\leq
+\frac{1}{n}\sum_{j\neq i}|z_j-c|.
 }
 $$
 
@@ -64,86 +97,225 @@ $$
 
 contains at least one critical point of $f$.
 
-This Gershgorin-type localization theorem implies
-Theorem 1 by the triangle inequality.
+This Gershgorin-type localization theorem implies Theorem A for sufficiently large degrees by the triangle inequality.
 
-Both theorems have been formally verified in Lean 4.
-No explicit degree threshold is obtained.
+The degree threshold is existential; no explicit numerical value is asserted.
 
-## 2. Formalization
+Theorem C is established in the v2.0.0 formalization and is retained as an independent strengthening of the first variance inequality. Its extension to arbitrary degrees remains a subject of ongoing research.
 
-The formal development includes:
+## 2. Consequences
 
-- Affine normalization of hypothetical counterexamples.
+For $1\leq r<\infty$, define
+
+$$
+\sigma_r(f)=
+\min_{c\in\mathbb{C}}
+\left(\frac{1}{n}\sum_{i=1}^{n}|z_i-c|^r\right)^{1/r},
+$$
+
+and define
+
+$$
+\sigma_\infty(f)=\min_{c\in\mathbb{C}}\max_{1\leq i\leq n}|z_i-c|.
+$$
+
+By the monotonicity of power means,
+
+$$
+\sigma_1(f)\leq \sigma_r(f)\leq \sigma_\infty(f).
+$$
+
+Consequently, Theorem A implies the family of directed first-to-critical-root variance inequalities:
+
+$$
+\boxed{h(f,f')\leq \sigma_r(f),\qquad 1\leq r\leq\infty.}
+$$
+
+In particular, it implies Sendov's conjecture.
+
+These consequences follow mathematically from Theorem A; they are not presented here as separately audited Lean declarations.
+
+## 3. Releases
+
+| Version | Mathematical results | Verification status |
+|---|---|---|
+| [v3.0.0](https://github.com/Mengxu3/BorceaLean/releases/tag/v3.0.0) | All-degree first variance inequality and complete equality classification | Supplied formal verification records; independent full replay in progress |
+| [v2.0.0](https://github.com/Mengxu3/BorceaLean/releases/tag/v2.0.0) | Large-degree first variance inequality and stronger Gershgorin-type localization theorem | Verified on macOS and Linux ARM64 |
+
+### v3.0.0 — All-Degree Proof
+
+Released on December 12, 2026.
+
+This release contains:
+
+- The mathematical manuscript.
+- Complete Lean 4 proof sources.
+- Exact computational certificates.
+- Independent mathematical definitions and theorem statements.
+- Verification scripts and axiom audit records.
+- A paper-to-Lean proof map.
+
+The complete original proof package is available as the **BorceaLean_v3.0.0.zip** attachment on the release page. Use this attachment rather than GitHub's automatically generated source archives, since the release tag predates the addition of the v3.0.0 source directory to the main branch.
+
+**[Download v3.0.0](https://github.com/Mengxu3/BorceaLean/releases/tag/v3.0.0)**
+
+### v2.0.0 — Large-Degree Theorems
+
+This release contains the original formalization of the sufficiently large degree results, including the stronger Gershgorin-type localization theorem.
+
+The original source code, release archive, SHA-256 checksum, and verification records are preserved.
+
+**[Download v2.0.0](https://github.com/Mengxu3/BorceaLean/releases/tag/v2.0.0)**
+
+## 4. Mathematical Manuscript
+
+**Critical Points and the First Variance of Polynomial Zeros**
+
+The all-degree proof combines analytic arguments with rigorous computer-assisted verification.
+
+- [Mathematical manuscript (PDF)](BorceaLean_v3.0.0/manuscript/borcea-first-variance.pdf)
+- [LaTeX source](BorceaLean_v3.0.0/manuscript/main.tex)
+- [Paper-to-Lean proof map](BorceaLean_v3.0.0/manuscript/PROOF_MAP.md)
+- [Independent reading guide](BorceaLean_v3.0.0/docs/READ_STATEMENTS.md)
+- [Lean module index](BorceaLean_v3.0.0/docs/MODULES.md)
+
+The manuscript is being prepared for further mathematical review and publication.
+
+## 5. Proof Architecture
+
+The two formal developments include:
+
+- Affine normalization and geometric median arguments.
 - Matrix compression and differentiators.
-- Unitary Schur decomposition and root-majorization estimates.
-- Reciprocal integrals with moving endpoints.
+- Unitary Schur decomposition.
+- Malamud–Pereira root-majorization estimates.
+- Reciprocal products and complex integral identities.
 - Complex logarithmic expansions and asymptotic estimates.
-- Compactness arguments excluding four asymptotic scales.
-- Permanent identities and nonvanishing theorems.
-- Local polynomial limits and critical-point localization.
-- Intrinsic definitions of first variance and directed
-  Hausdorff distance using Mathlib's complex polynomials.
+- Phase and modulus estimates for derivative products.
+- Permanent identities and nonvanishing arguments.
+- Critical-point localization.
+- Exact interval and integer arithmetic.
+- Certified finite-dimensional exclusion arguments.
+- Classification of extremal configurations.
 
-The formalization follows the main mathematical architecture
-of the accompanying manuscript. Some arguments are reorganized
-or replaced by alternative proofs suitable for formal verification.
+The all-degree proof combines several complementary analytic and computational arguments.
 
-In particular, the required permanent nonvanishing result
-is proved directly within the formal development, rather
-than introduced as an external axiom.
-
-## 3. Main Lean Theorems
-
-The principal results are:
-
-| Lean theorem | Mathematical statement |
+| Degree range | Principal method |
 |---|---|
-| `Borcea.eventuallyGC15` | Large-degree critical-point localization |
-| `Borcea.eventuallyBorcea15` | Large-degree first variance bound |
-| `Borcea.large_degree_borcea15` | Expanded pointwise first variance bound |
-| `Borcea.large_degree_polynomial_gc16` | Localization theorem for arbitrary complex polynomials |
+| 2–3 | Direct analytic arguments |
+| 4 | Geometric reduction and certified finite verification |
+| 5–6 | Reciprocal estimates and signed quadrature |
+| 7–31 | Phase estimates, radius bounds, and certified exclusion |
+| 32 and above | Uniform analytic estimates and finite arithmetic certificates |
+
+The computational certificates are designed to be checked within the Lean formalization. The external search procedures used to generate these certificates are not required to be trusted.
+
+## 6. Main Lean Statements
+
+The public mathematical definitions and theorem statements are separated from the proof development.
+
+### All-Degree Results — v3.0.0
+
+The principal Lean propositions are defined in [Borcea/MainStatements.lean](BorceaLean_v3.0.0/Borcea/MainStatements.lean).
+
+```lean
+def FirstVariance : Prop :=
+  ∀ p : Polynomial ℂ,
+    2 ≤ p.natDegree →
+    criticalHausdorff p ≤ sigmaOne p
+```
+
+An explicit formulation, independent of the project's variance and Hausdorff distance definitions, is:
+
+```lean
+def FirstVarianceExplicit : Prop :=
+  ∀ (p : Polynomial ℂ), 2 ≤ p.natDegree →
+    ∀ a : ℂ, p.eval a = 0 →
+      ∃ w : ℂ, p.derivative.eval w = 0 ∧
+        ∀ c : ℂ,
+          ‖w - a‖ ≤
+            (p.roots.map (fun z => ‖z - c‖)).sum /
+              (p.natDegree : ℝ)
+```
+
+The principal proof declarations are available in [Borcea/Proofs.lean](BorceaLean_v3.0.0/Borcea/Proofs.lean).
+
+| Lean theorem | Mathematical result |
+|---|---|
+| `Borcea.borcea_first_variance` | First variance inequality in all degrees |
+| `Borcea.borcea_first_variance_explicit` | Explicit pointwise formulation |
+| `Borcea.equality_at_root` | Complete equality classification |
+
+### Large-Degree Results — v2.0.0
+
+| Lean theorem | Mathematical result |
+|---|---|
+| `Borcea.eventuallyGC15` | Large-degree Gershgorin-type localization |
+| `Borcea.eventuallyBorcea15` | Large-degree first variance inequality |
+| `Borcea.large_degree_borcea15` | Expanded pointwise inequality |
+| `Borcea.large_degree_polynomial_gc16` | Stronger localization theorem for arbitrary complex polynomials of sufficiently large degree |
 | `Borcea.large_degree_polynomial_pointwise16` | Pointwise polynomial formulation |
 | `Borcea.large_degree_first_variance16` | Intrinsic first variance theorem |
 | `Borcea.large_degree_hausdorff_borcea16` | Directed Hausdorff distance formulation |
-| `Borcea.large_degree_zero_variance16` | Zero-variance degenerate case |
+| `Borcea.large_degree_zero_variance16` | Zero-variance case |
 
-The final intrinsic formulation of Borcea's first variance
-theorem is:
+In particular, Theorem C is formalized as:
 
 ```lean
-theorem large_degree_first_variance16 :
+theorem large_degree_polynomial_gc16 :
     ∃ N : ℕ, 2 ≤ N ∧
       ∀ p : Polynomial ℂ, N ≤ p.natDegree →
-        criticalHausdorff16 p ≤ sigmaOne16 p
+        ∀ a c : ℂ, p.eval a = 0 →
+          ∃ w : ℂ, p.derivative.eval w = 0 ∧
+            ‖(p.natDegree : ℂ) * w -
+              ((p.natDegree - 1 : ℕ) : ℂ) * a - c‖ ≤
+              ((p.roots.erase a).map
+                (fun z => ‖z - c‖)).sum
 ```
 
-The definitions use root multisets to retain algebraic
-multiplicities and root sets to measure distances.
+See [Borcea/Step16.lean](BorceaLean_v2.0.0/Borcea/Step16.lean).
 
-Repeated roots and nonmonic polynomials are included.
+The definitions use root multisets to retain algebraic multiplicities and root sets to measure distances.
 
-## 4. Verification
+## 7. Formal Verification
+
+Both versions use Lean 4.24.0 with Mathlib pinned to commit:
+
+```text
+f897ebcf72cd16f89ab4577d0c826cd14afaafc7
+```
+
+### v3.0.0
+
+| Item | Count or status |
+|---|---|
+| Lean source files | 1,055 |
+| Project modules in the replay | 1,051 |
+| Lean source lines | Approximately 263,000 |
+| Audited distribution files | 1,077 |
+| Manuscript | 63 pages |
+| Independent statement isolation check | Passed |
+| SHA-256 integrity check | Passed |
+| Project dependency check | Passed |
+| Independent macOS ARM64 replay | In progress |
+| Independent Linux ARM64 replay | In progress |
+
+The supplied verification records report successful checks of the three principal theorems using only the standard Lean axioms. See the [v3.0.0 verification report](BorceaLean_v3.0.0/verification/VERIFICATION.md) for the precise scope of these checks.
+
+### v2.0.0
 
 | Item | Status |
 |---|---|
-| Release | v2.0.0 |
-| Lean version | 4.24.0 |
-| Formal development | Step1–16 |
+| Formal development | Through Step16 |
 | Axiom audit records | 650 |
 | Final theorem audits | 8/8 passed |
 | Compilation errors | 0 |
-| sorryAx dependencies in audited theorems | 0 |
-| Additional axioms in audited theorems | 0 |
+| `sorryAx` dependencies in audited theorems | 0 |
+| Additional mathematical axioms | 0 |
 | macOS ARM64 | Verified |
-| Ubuntu Linux ARM64 | Verified |
+| Linux ARM64 | Verified |
 
-Mathlib is pinned to commit:
-
-`f897ebcf72cd16f89ab4577d0c826cd14afaafc7`
-
-All eight final theorems depend only on the standard
-Lean axioms:
+The verification records for both releases report that the audited final theorems depend only on the standard foundational axioms:
 
 ```text
 propext
@@ -151,36 +323,104 @@ Classical.choice
 Quot.sound
 ```
 
-The verification logs are included in the proof artifact.
+The independent full replay of v3.0.0 is ongoing.
 
-## 5. Repository Structure
+## 8. Repository Structure
 
 ```text
-BorceaLean_v2.0.0/
-├── Borcea/
-│   ├── Core.lean
-│   ├── Targets.lean
-│   ├── Step2.lean
-│   ├── ...
-│   ├── Step15.lean
-│   └── Step16.lean
-├── Borcea.lean
-├── FinalAudit16.lean
-├── lakefile.lean
-├── lake-manifest.json
-├── lean-toolchain
-├── README.md
-└── Verification logs
+BorceaLean/
+├── BorceaLean_v2.0.0/
+│   ├── Borcea/
+│   │   ├── Core.lean
+│   │   ├── Targets.lean
+│   │   ├── Step2.lean
+│   │   ├── ...
+│   │   ├── Step15.lean
+│   │   └── Step16.lean
+│   ├── Borcea.lean
+│   ├── FinalAudit16.lean
+│   ├── lakefile.lean
+│   ├── lake-manifest.json
+│   └── lean-toolchain
+│
+├── BorceaLean_v3.0.0/
+│   ├── Borcea/
+│   │   ├── MainDefinitions.lean
+│   │   ├── MainStatements.lean
+│   │   ├── Proofs.lean
+│   │   └── ...
+│   ├── docs/
+│   ├── manuscript/
+│   ├── scripts/
+│   ├── verification/
+│   ├── Borcea.lean
+│   ├── VerifyAll.lean
+│   ├── VerifyMainDefinitions.lean
+│   ├── VerifyManuscript.lean
+│   ├── SHA256SUMS
+│   ├── lakefile.lean
+│   ├── lake-manifest.json
+│   └── lean-toolchain
+│
+└── README.md
 ```
 
-## 6. Reproducing the Verification
+The two formal developments are maintained separately to preserve the original large-degree proof and the subsequent all-degree proof.
 
-Install Lean through Elan, then clone the repository:
+## 9. Reproducing the Verification
+
+### Prerequisites
+
+- Lean installed through [Elan](https://github.com/leanprover/elan).
+- Git.
+- Python 3.10 or later.
+- Sufficient disk space and memory for Mathlib and the computational certificates.
+
+Clone the repository:
 
 ```bash
 git clone https://github.com/Mengxu3/BorceaLean.git
 cd BorceaLean
-git checkout v2.0.0
+```
+
+### Verify v3.0.0
+
+```bash
+cd BorceaLean_v3.0.0
+
+lake exe cache get
+lake env python3 scripts/check_statement_isolation.py
+lake env python3 -u scripts/verify.py --jobs 2 --resume .replay
+```
+
+The final command performs a complete project replay and the associated Lean checks.
+
+The verification is computationally substantial. The `--resume` option allows the same command to be restarted after an interruption. Resume only from a locally generated replay directory. To reduce peak memory usage, replace `--jobs 2` with `--jobs 1`.
+
+For ordinary Lake builds and direct theorem checks:
+
+```bash
+lake build Borcea
+lake env lean VerifyMainDefinitions.lean
+lake env lean VerifyManuscript.lean
+lake env lean VerifyAll.lean
+```
+
+To check the distribution manifest and certificate statistics:
+
+```bash
+python3 scripts/verify.py --manifest
+python3 scripts/test_dependency_checks.py
+python3 scripts/count_certificates.py
+```
+
+The original release archive also contains a complete copy of the proof package.
+
+### Verify v2.0.0
+
+From the repository root:
+
+```bash
 cd BorceaLean_v2.0.0
 
 lake exe cache get
@@ -188,45 +428,78 @@ lake build
 lake env lean FinalAudit16.lean
 ```
 
-The pinned toolchain and dependency configuration ensure
-that the same Lean and Mathlib versions are used.
+Alternatively, the original source can be obtained directly from the [v2.0.0 release](https://github.com/Mengxu3/BorceaLean/releases/tag/v2.0.0).
 
-## 7. Scope and Current Status
+## 10. Research History and Contributions
 
-The formalization establishes Borcea's first variance
-conjecture and the stronger critical-point localization
-theorem for sufficiently large degrees.
+The project developed in two principal stages.
 
-The degree threshold is existential, and no explicit
-numerical value is currently obtained.
+**Stage I — Large-Degree Results**
 
-The conjecture for arbitrary degrees remains an open
-problem addressed by ongoing research.
+Mengxu Yuan developed the initial sufficiently large degree proof of Borcea's first variance conjecture through a stronger Gershgorin-type critical-point localization theorem, together with its Lean 4 formalization.
 
-The formalization does not claim to verify every
-additional result in the accompanying manuscript.
+This development is preserved in v2.0.0.
 
-## 8. Release
+**Stage II — All-Degree Results**
 
-[BorceaLean v2.0.0](../../releases/tag/v2.0.0)
+Ao Shen subsequently developed the computer-assisted proof covering arbitrary degrees and the complete classification of equality cases, together with the corresponding Lean formalization.
 
-The release includes the complete source archive and
-its SHA-256 checksum for reproducibility.
+The all-degree development builds in part upon the earlier formalized mathematical infrastructure.
 
-## 9. Author
+Mengxu Yuan contributed the preceding large-degree development, independent verification, repository integration, and public release of the proof artifacts.
 
-**Mengxu Yuan**
+The two developments are maintained together in this repository while preserving their individual mathematical scope and version histories.
 
-Department of Mathematics  
-Western University  
-London, Ontario, Canada
+## 11. AI Assistance
 
-- [Personal website](https://mengxu3.github.io/)
-- [ORCID](https://orcid.org/0009-0002-5166-183X)
+AI models, including OpenAI models, were used extensively in the mathematical research, development of proof arguments, search for computational certificates, Lean formalization, verification infrastructure, and manuscript preparation.
 
-## 10. Manuscript
+The mathematical claims are expressed as explicit Lean propositions, with the corresponding formal proofs and computational certificates included in the repository.
 
-The accompanying mathematical manuscript is currently
-being prepared for publication.
+The formal verification is intended to establish the stated mathematical results independently of the correctness of AI-generated reasoning or external certificate-search procedures.
 
-A reference to the preprint will be added when available.
+The authors are responsible for the final mathematical statements, interpretation, and presentation of the research.
+
+Further independent verification and human mathematical review are ongoing.
+
+## 12. Current Status and Future Work
+
+The repository contains formal proof developments for:
+
+- Borcea's first variance conjecture in arbitrary degree.
+- Complete classification of equality cases.
+- A stronger Gershgorin-type localization theorem for sufficiently large degrees.
+
+Ongoing work includes:
+
+- Completion of independent full-source verification of v3.0.0 on macOS and Linux.
+- Integration of the stronger large-degree localization theorem into the unified formal development.
+- Further mathematical review and simplification of the proofs.
+- Preparation of a revised manuscript for publication.
+- Investigation of the stronger localization inequality in arbitrary degrees.
+
+Historical releases will be preserved for reproducibility and citation.
+
+## 13. Authors
+
+- **Ao Shen** — [GitHub (@Leo579172)](https://github.com/Leo579172)
+- **Mengxu Yuan** — [GitHub (@Mengxu3)](https://github.com/Mengxu3)
+
+## 14. Citation
+
+When referring to the all-degree proof and its formalization, please cite:
+
+> Ao Shen and Mengxu Yuan, *BorceaLean: A Lean 4 Formalization of Borcea's First Variance Conjecture*, version 3.0.0, 2026. https://github.com/Mengxu3/BorceaLean/releases/tag/v3.0.0
+
+When referring specifically to the original large-degree proof or the stronger Gershgorin-type localization theorem, please cite:
+
+> Mengxu Yuan, *BorceaLean: Large-Degree First Variance and Critical-Point Localization Theorems*, version 2.0.0, 2026. https://github.com/Mengxu3/BorceaLean/releases/tag/v2.0.0
+
+## 15. References
+
+- J. Borcea, *Maximal and inextensible polynomials and the geometry of the spectra of normal operators*.
+- D. Khavinson, R. Pereira, M. Putinar, E. B. Saff, and S. Shimorin, [Borcea's variance conjectures on the critical points of polynomials](https://arxiv.org/abs/1010.5167).
+- R. Pereira, *Differentiators and the geometry of polynomials*.
+- Q. I. Rahman and G. Schmeisser, *Analytic Theory of Polynomials*.
+
+Further references are included in the [mathematical manuscript](BorceaLean_v3.0.0/manuscript/borcea-first-variance.pdf).
