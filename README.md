@@ -4,7 +4,7 @@
 
 A Lean 4 formalization of Borcea's first variance conjecture for complex polynomials of arbitrary degree, including a classification of equality cases, together with a stronger Gershgorin-type critical-point localization theorem for sufficiently large degrees.
 
-**Verification status:** On December 12, 2026, an independent full-source replay of v3.0.0 on macOS ARM64 successfully verified all 1,051 project modules and passed the final theorem and transitive axiom audits. The independent Linux ARM64 replay is in progress. The v2.0.0 large-degree results were previously verified on both platforms. Further human mathematical review is ongoing.
+**Verification status:** On December 12, 2026, independent full-source replays of v3.0.0 on macOS ARM64 and a Linux server each successfully verified all 1,051 project modules and passed the final theorem and transitive axiom audits. The v2.0.0 large-degree results were previously verified on both platforms. Further human mathematical review is ongoing.
 
 ## 1. Mathematical Results
 
@@ -69,7 +69,7 @@ $$
 
 For $n=2$, the two descriptions coincide. When $\sigma_1(f)=0$, all zeros coincide and equality holds at the common zero.
 
-Theorems A and B are the principal results of v3.0.0 and have passed independent full-source Lean verification on macOS ARM64.
+Theorems A and B are the principal results of v3.0.0 and have passed independent full-source Lean verification on both macOS ARM64 and Linux.
 
 ### Theorem C. A Stronger Critical-Point Localization Theorem
 
@@ -139,7 +139,7 @@ These consequences follow mathematically from Theorem A; they are not presented 
 
 | Version | Mathematical results | Verification status |
 |---|---|---|
-| [v3.0.0](https://github.com/Mengxu3/BorceaLean/releases/tag/v3.0.0) | All-degree first variance inequality and complete equality classification | Independent macOS ARM64 replay passed; Linux ARM64 replay in progress |
+| [v3.0.0](https://github.com/Mengxu3/BorceaLean/releases/tag/v3.0.0) | All-degree first variance inequality and complete equality classification | Independent macOS ARM64 and Linux replays passed |
 | [v2.0.0](https://github.com/Mengxu3/BorceaLean/releases/tag/v2.0.0) | Large-degree first variance inequality and stronger Gershgorin-type localization theorem | Verified on macOS and Linux ARM64 |
 
 ### v3.0.0 — All-Degree Proof
@@ -302,7 +302,7 @@ f897ebcf72cd16f89ab4577d0c826cd14afaafc7
 | Declarations in audited dependency graph | 270,302 |
 | Theorem entries (including auxiliaries) | 138,414 |
 | `sorryAx` or additional mathematical axioms in audited dependency graph | None |
-| Independent Linux ARM64 replay | In progress |
+| Independent Linux server replay | Passed (December 12, 2026) |
 
 The supplied verification records report successful checks of the three principal theorems using only the standard Lean axioms. See the [v3.0.0 verification report](BorceaLean_v3.0.0/verification/VERIFICATION.md) for the precise scope of these checks.
 
@@ -327,7 +327,7 @@ Classical.choice
 Quot.sound
 ```
 
-The independent macOS ARM64 replay completed successfully on December 12, 2026, using Lean 4.24.0. Its final output was:
+The independent macOS ARM64 and Linux replays completed successfully on December 12, 2026, using Lean 4.24.0. Both reported:
 
 ```text
 PASS 1051 modules, 270302 declarations, 138414 theorem entries (including auxiliaries)
@@ -335,7 +335,7 @@ Axioms in the full dependency graph [propext, Quot.sound, Classical.choice]
 PASS source build and axiom audit for the all-degree theorem
 ```
 
-The three principal theorem declarations and the geometric equality characterization `Borcea.first_variance_eq_iff_roots` were audited. Independent Linux ARM64 verification and human mathematical review remain ongoing.
+The three principal theorem declarations and the geometric equality characterization `Borcea.first_variance_eq_iff_roots` were audited. Both independent replays reported the same declaration and theorem counts and the same allowed axioms. Human mathematical review remains ongoing.
 
 ## 8. Repository Structure
 
@@ -472,7 +472,7 @@ The formal verification is intended to establish the stated mathematical results
 
 The authors are responsible for the final mathematical statements, interpretation, and presentation of the research.
 
-Further independent verification and human mathematical review are ongoing.
+Independent macOS and Linux replays have passed. Further external replication and human mathematical review are encouraged.
 
 ## 12. Current Status and Future Work
 
@@ -484,7 +484,7 @@ The repository contains formal proof developments for:
 
 Ongoing work includes:
 
-- Completion of independent full-source verification of v3.0.0 on Linux (macOS replay passed on December 12, 2026).
+- Further external replication of v3.0.0 (independent macOS and Linux replays passed on December 12, 2026).
 - Integration of the stronger large-degree localization theorem into the unified formal development.
 - Further mathematical review and simplification of the proofs.
 - Preparation of a revised manuscript for publication.
