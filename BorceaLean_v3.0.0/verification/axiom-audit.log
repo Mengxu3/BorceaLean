@@ -1,0 +1,6 @@
+PASS 1051 modules, 270302 declarations, 138414 theorem entries (including auxiliaries)
+Axioms in the full dependency graph [propext, Quot.sound, Classical.choice]
+'Borcea.borcea_first_variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Borcea.borcea_first_variance_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Borcea.equality_at_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Borcea.first_variance_eq_iff_roots' depends on axioms: [propext, Classical.choice, Quot.sound]

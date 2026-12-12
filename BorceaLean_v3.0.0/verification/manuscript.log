@@ -1,0 +1,35 @@
+def Borcea.FirstVariance : Prop :=
+∀ (p : Polynomial ℂ), 2 ≤ p.natDegree → Borcea.criticalHausdorff p ≤ Borcea.sigmaOne p
+def Borcea.FirstVarianceExplicit : Prop :=
+∀ (p : Polynomial ℂ),
+  2 ≤ p.natDegree →
+    ∀ (a : ℂ),
+      Polynomial.eval a p = 0 →
+        ∃ w,
+          Polynomial.eval w (Polynomial.derivative p) = 0 ∧
+            ∀ (c : ℂ), ‖w - a‖ ≤ (Multiset.map (fun z => ‖z - c‖) p.roots).sum / ↑p.natDegree
+def Borcea.EqualityAtRoot : Prop :=
+∀ (p : Polynomial ℂ),
+  2 ≤ p.natDegree →
+    ∀ (a : ℂ),
+      Polynomial.eval a p = 0 →
+        (Borcea.rootDistance (Polynomial.derivative p) a = Borcea.sigmaOne p ↔
+          (∃ b c, p = Polynomial.C p.leadingCoeff * ((Polynomial.X - Polynomial.C b) ^ p.natDegree - Polynomial.C c)) ∨
+            ∃ d,
+              p =
+                Polynomial.C p.leadingCoeff *
+                  ((Polynomial.X - Polynomial.C a) * (Polynomial.X - Polynomial.C d) ^ (p.natDegree - 1)))
+VerifyManuscript.lean:19:11: warning: `Lean.ConstantInfo.isTheorem` has been deprecated: May be inaccurate for theorems imported under the module system, use `Lean.getOriginalConstKind?` instead
+PASS — Borcea.borcea_first_variance proves Borcea.FirstVariance
+PASS — Borcea.borcea_first_variance_explicit proves Borcea.FirstVarianceExplicit
+PASS — Borcea.equality_at_root proves Borcea.EqualityAtRoot
+Transitive axioms [propext, Quot.sound, Classical.choice]
+Borcea.first_variance_explicit (p : Polynomial ℂ) (hp : 2 ≤ p.natDegree) {a : ℂ} (ha : Polynomial.eval a p = 0) :
+  ∃ w,
+    Polynomial.eval w (Polynomial.derivative p) = 0 ∧
+      ∀ (c : ℂ), ‖w - a‖ ≤ (Multiset.map (fun z => ‖z - c‖) p.roots).sum / ↑p.natDegree
+Borcea.first_variance_eq_iff_roots (p : Polynomial ℂ) (hp : 2 ≤ p.natDegree) {a : ℂ} (ha : Polynomial.eval a p = 0)
+  (hpos : 0 < Borcea.sigmaOne p) :
+  Borcea.rootDistance (Polynomial.derivative p) a = Borcea.sigmaOne p ↔
+    (∃ b, a ≠ b ∧ p.roots = Multiset.map (fun u => b + (a - b) * u) (Polynomial.nthRoots p.natDegree 1)) ∨
+      Polynomial.rootMultiplicity a p = 1 ∧ ∃ d, d ≠ a ∧ p.roots = {a} + Multiset.replicate (p.natDegree - 1) d

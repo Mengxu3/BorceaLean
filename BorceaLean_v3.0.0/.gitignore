@@ -1,0 +1,16 @@
+.lake/
+.replay/
+__pycache__/
+*.pyc
+*.olean
+*.ilean
+*.olean.*
+*.aux
+*.fdb_latexmk
+*.fls
+*.out
+*.toc
+*.synctex.gz
+manuscript/*.log
+*.swp
+.DS_Store

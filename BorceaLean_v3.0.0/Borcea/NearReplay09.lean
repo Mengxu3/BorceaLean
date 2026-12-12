@@ -1,0 +1,32 @@
+import Borcea.NearPlan
+
+/-! Kernel-checked certificates on the entire compact rectangle. -/
+namespace Borcea.Near
+set_option maxRecDepth 8000
+set_option maxHeartbeats 3000000
+
+theorem cert108 : Certified 15812 19750 1875 2500 :=
+  .leaf 90 30 162160479 [⟨30,0,216301,12215,11956⟩,⟨32,8,258587,25000,0⟩] (by decide +kernel)
+theorem cert109 : Certified 11875 13843 2500 3125 :=
+  .leaf 90 30 170175555 [⟨30,0,216301,9397,8862⟩,⟨25,21,290358,25000,0⟩] (by decide +kernel)
+theorem cert110 : Certified 11875 13843 3125 3750 :=
+  .leaf 90 30 185955371 [⟨30,0,216301,7671,6691⟩,⟨28,17,281801,13393,12857⟩,⟨31,11,266474,25000,0⟩] (by decide +kernel)
+theorem cert111 : Certified 13843 15812 2500 3125 :=
+  .leaf 90 30 207378273 [⟨30,0,216301,11535,11103⟩,⟨32,8,258587,25000,0⟩] (by decide +kernel)
+theorem cert112 : Certified 13843 15812 3125 3750 :=
+  .leaf 90 30 226607653 [⟨30,0,216301,9073,8261⟩,⟨28,17,281801,25000,0⟩] (by decide +kernel)
+theorem cert113 : Certified 11875 13843 3750 4375 :=
+  .leaf 90 30 205078827 [⟨30,0,216301,6289,4517⟩,⟨31,11,266474,6870,5296⟩,⟨31,11,266474,7935,6619⟩,⟨25,21,290358,11525,10662⟩,⟨28,17,281801,25000,0⟩] (by decide +kernel)
+theorem cert114 : Certified 11875 13843 4375 5000 :=
+  .leaf 90 30 315723901 [⟨30,0,216301,7766,5942⟩,⟨25,21,290358,11767,10651⟩,⟨28,17,281801,25000,0⟩] (by decide +kernel)
+theorem cert115 : Certified 13843 15812 3750 4375 :=
+  .leaf 90 30 249547647 [⟨30,0,216301,7140,5642⟩,⟨28,17,281801,10229,9246⟩,⟨28,17,281801,25000,0⟩] (by decide +kernel)
+theorem cert116 : Certified 13843 15812 4375 5000 :=
+  .leaf 90 30 365953375 [⟨30,0,216301,7927,6151⟩,⟨25,21,290358,13730,12787⟩,⟨32,8,258587,25000,0⟩] (by decide +kernel)
+theorem cert117 : Certified 15812 19750 2500 3125 :=
+  .leaf 90 30 188962613 [⟨30,0,216301,9906,9400⟩,⟨31,11,266474,25000,0⟩] (by decide +kernel)
+theorem cert118 : Certified 15812 19750 3125 3750 :=
+  .leaf 90 30 214016832 [⟨30,0,216301,7401,6380⟩,⟨28,17,281801,14710,14223⟩,⟨32,8,258587,25000,0⟩] (by decide +kernel)
+theorem cert119 : Certified 15812 17781 3750 4375 :=
+  .leaf 90 30 290816934 [⟨30,0,216301,7674,6304⟩,⟨28,17,281801,14320,13635⟩,⟨32,8,258587,25000,0⟩] (by decide +kernel)
+end Borcea.Near

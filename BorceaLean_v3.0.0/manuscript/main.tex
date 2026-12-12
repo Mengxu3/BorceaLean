@@ -1,0 +1,4496 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,top=.97in,bottom=.97in,left=1.02in,right=1.02in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,xcolor}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{183550}
+\definecolor{jade}{HTML}{006B64}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=jade,urlcolor=jade,
+ pdftitle={Critical points and the first variance of polynomial zeros},
+ pdfauthor={Project 0},pdfdisplaydoctitle=true}
+\DeclareFontShape{OMX}{cmex}{m}{n}{<->cmex10}{}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem*{theorema}{Theorem A}
+\newtheorem*{theoremb}{Theorem B}
+\setcounter{tocdepth}{1}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{3em}
+\allowdisplaybreaks[1]
+\raggedbottom
+\pagestyle{myheadings}
+\markright{\normalfont\small\sffamily\color{ink}Critical points and first variance\quad\textcolor{jade}{$\cdot$}\quad Project 0}
+\newcommand{\EE}{\mathbb E}
+\renewcommand{\labelitemi}{\(\bullet\)}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\small\bfseries\color{jade}PROJECT 0\hfill 12 DECEMBER 2026}\par
+\vspace{.6em}\hrule height .75pt\vspace{1.4em}
+\noindent{\LARGE\color{ink}\bfseries Critical points and the first variance\\[4pt]of polynomial zeros\par}
+\vspace{.65em}
+\noindent{\large A computer-assisted proof in Lean 4\par}
+\vspace{1.2em}
+\noindent\textbf{Abstract.}
+We prove Borcea's first variance inequality and classify equality at
+a specified zero. Assuming that every critical point is at least the first variance
+from a chosen zero lets us treat the inequality and equality in one
+argument. For quartics a projection on an angle bisector
+reduces the calculation to two real radii. In degrees five through
+thirty-one we use the phase of the derivative and integrate with signed
+weights, correcting the error on each monomial. In higher degrees we
+use a comparison uniform in the degree. The finite inequalities are
+checked with integer arithmetic by the Lean kernel.
+
+\medskip
+\noindent Let $p$ have complex coefficients and degree $n\ge2$. List the
+zeros $b_1,\ldots,b_n$ of $p$ and the zeros $\zeta_1,\ldots,\zeta_{n-1}$
+of $p'$ with multiplicities. For each zero $a$ of $p$, set
+\[
+ d_a=\min_j|a-\zeta_j|,\qquad
+ \sigma_1(p)=\min_{c\in\mathbb C}\frac1n\sum_{i=1}^n|b_i-c|.
+\]
+Any minimizing $c$ is a \emph{geometric median}.
+
+\begin{theorema}[First variance inequality]
+Every zero $a$ of $p$ satisfies
+$\boxed{\,d_a\le\sigma_1(p)\,}$.
+\end{theorema}
+\begin{theoremb}[Equality at a specified zero]
+If $\sigma_1(p)>0$, equality holds at $a$ exactly when one of the
+following descriptions applies.
+\begin{enumerate}
+\item The roots are the vertices of a regular $n$-gon, with $a$ any vertex.
+\item The root $a$ is simple and all $n-1$ other roots coincide.
+\end{enumerate}
+For $n=2$ these agree. If $\sigma_1(p)=0$, all roots coincide and
+both sides vanish.
+\end{theoremb}
+
+\noindent For example, $z^n-1$ has equality at each vertex, whereas
+$z^{n-1}(z-1)$ has equality only at $1$ when $n>2$. In the latter
+case $0$ is a median and the critical point $(n-1)/n$ witnesses equality.
+
+\vfill
+\noindent{\footnotesize
+\textbf{Keywords.} Zeros of polynomials, critical points, geometric median, first variance, formal proof.\\
+\textbf{MSC 2020.} 30C15, 26C10.\\
+\textbf{Contributions.} Prepared for Leo Ao Shen's Project 0. OpenAI models assisted with the
+mathematical arguments, the search for certificates, the Lean formalization and the writing.
+Section~\ref{sec:finish} describes the scope of the formal verification.\par}
+\clearpage
+\tableofcontents
+\medskip
+\noindent\textbf{How to read this proof.}
+Section~\ref{sec:start} gives the two basic comparisons. Sections~\ref{sec:ninetenths}
+and \ref{sec:newouter} exclude the configurations in which the reciprocal
+mean or the selected radius is large. For the remaining configurations
+compare \eqref{eq:goal} with \eqref{eq:parts}. The first formula
+projects the primitive onto a line. The second subtracts a multiple of
+the primitive from an integral with a known boundary value. Both need
+an upper bound for the same endpoint product.
+
+\medskip
+\noindent\textbf{Notation in median coordinates.}
+The auxiliary letters in each estimate are local to the section where they are introduced.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Symbol & Meaning after normalizing $\sigma_1(p)=1$\\
+\midrule
+$n,\ m=n-1$ & Numbers of zeros and critical points, with multiplicities\\
+$b_i,\ a$ & All zeros and the selected simple zero, rotated to $a>0$\\
+$\zeta_j,\ d_a$ & Critical points and their least distance to $a$\\
+$q_j=1/(a-\zeta_j)$ & Reciprocals of critical displacements\\
+$\mu=l+iI$ & Mean of the $q_j$, with $I\ge0$ by reflection\\
+$R=d_a|\mu|$ & Size of the mean after scaling the least distance to one\\
+$P=\prod_j|q_j|$ & Factor converting $|p(z)|$ to the size of the primitive\\
+$L(y)=p'(a-y)/p'(a)$ & Derivative normalized to start at one\\
+\bottomrule
+\end{tabular}
+\end{center}
+Sections~\ref{sec:ninetenths} and \ref{sec:small} also use coordinates
+centered at the selected root. These changes are indicated explicitly.
+The median is at zero throughout Sections~\ref{sec:newouter}--\ref{sec:finish}.
+\clearpage
+\section{Background and proof plan}\label{sec:start}
+
+The directed distance from the zero set of $p$ to that of $p'$ is
+$\max_{p(a)=0}d_a$. Reversing the two sets defines a different problem.
+Theorem A gives the $r=1$ case of Conjecture~1 of Khavinson, Pereira,
+Putinar, Saff and Shimorin \cite{variance}. With their convention, the
+other radii are
+\[
+ \sigma_r(p)=\min_c\left(\frac1n\sum_i|b_i-c|^r\right)^{1/r}
+ \quad(1\le r<\infty),\qquad
+ \sigma_\infty(p)=\min_c\max_i|b_i-c|.
+\]
+All these minima exist. Each objective is continuous, and outside a disk
+of radius $T$ it is at least $T-\max_i|b_i|$. A sufficiently large closed
+disk therefore contains a minimum. At $r=2$ expansion of the squares
+gives the centroid. At $r=1$ a minimizing point need not be unique.
+
+If $p$ has all its roots in the unit disk, then $\sigma_\infty(p)\le1$.
+The resulting critical point bound is Sendov's assertion. Tao's account
+\cite{digest} emphasizes two ideas we use here, integrating the derivative
+and measuring the displacements of critical points by their reciprocals.
+The average budget at $r=1$ permits a root of modulus $n$ after
+normalization. Such an isolated root is present in the second equality case.
+
+\begin{corollary}\label{cor:all}
+For $1\le r\le\infty$ we have $\max_{p(a)=0}d_a\le\sigma_r(p)$.
+For $r>1$ and positive variance, equality holds exactly for a regular
+polygon.
+\end{corollary}
+\begin{proof}
+For a fixed center, convexity of $t^r$ on $t\ge0$ compares the mean
+distance to its $r$th power mean. The comparison with the maximum
+is immediate. Minimize and apply Theorem A. If equality holds with
+$r>1$, a minimizer of the larger mean minimizes the first mean as well.
+All its distances are equal, by strict convexity or by equality of the
+mean and maximum. In the second case of Theorem B, with other root $b$,
+the triangle inequality gives
+\[
+ |a-c|+(n-1)|b-c|\ge |a-b|+(n-2)|b-c|.
+\]
+When $n>2$ the unique median is $b$ and the distances differ. In the
+regular case the center is a median, since averaging all rotations of
+any center cannot increase a convex, rotation-invariant objective.
+All distances from the center are the circumradius, which also equals
+$d_a$. This proves the converse.
+\end{proof}
+
+\subsection{One hypothesis for both the bound and its equality cases}
+We assume $d_a\ge\sigma_1(p)$ and determine all possibilities.
+If $\sigma_1=0$, the sum at a minimizing center shows that all roots
+equal that center. Differentiating a pure power settles this case.
+Suppose $\sigma_1>0$. A repeated root has $d_a=0$, so the selection
+must be simple. Divide by the leading coefficient. If all critical
+points equal $b$, integration of $p'(z)=n(z-b)^{n-1}$ gives
+$p(z)=(z-b)^n-C$ with $C\ne0$. This is exactly a regular polygon.
+If all roots other than $a$ coincide, the triangle inequality above
+and direct differentiation give equality. We can therefore seek a
+contradiction assuming that both lists contain at least two distinct
+sites, where the first list here consists of the $n-1$ other roots.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Range & Argument & Section\\
+\midrule
+$n=2,3$ & Direct comparison & \ref{sec:small}\\
+$n=4$ & Large mean and two reciprocal radii & \ref{sec:ninetenths}--\ref{sec:small}\\
+$n=5,6$ & Large mean and signed quadrature & \ref{sec:small}, \ref{sec:endpoint}--\ref{sec:primitive-check}\\
+$n\ge7$, $R\ge .9$ & Comparison near the regular polygon & \ref{sec:ninetenths}\\
+$n\ge7$, $a\ge a_0(n)$ & Ordered critical distances & \ref{sec:newouter}\\
+\midrule
+\multicolumn{3}{@{}l}{\emph{For the remaining selections with $n\ge7$, $R<.9$ and $a<a_0(n)$}}\\
+$7\le n\le31$ & Integrate a real projection & \ref{sec:endpoint}--\ref{sec:primitive-check}\\
+$n\ge32$, $0<a\le .36$ & Scale the segment by $a$ & \ref{sec:smallradius}\\
+$n\ge32$, $.36\le a\le 2$ & Compare intervals of degrees & \ref{sec:central}\\
+$n\ge32$, $2\le a\le m/6$ & Scale the exponent by $m/a$ & \ref{sec:ext}\\
+\bottomrule
+\end{tabular}
+\end{center}
+Theorem~\ref{th:ranks7} specifies $a_0(n)$. Every decimal used as a
+bound in the proof denotes an exact rational number. The table
+indicates the role of the intervals. Using closed children in a finite
+subdivision covers points on both sides of a cut as well as the cut itself.
+
+\subsection{Normalization and the median}\label{sec:normal}
+Write a similarity as $z=c+\rho u t$, where $\rho>0$ and $|u|=1$.
+The chain rule shows that the roots and critical points in the $t$ plane
+are obtained by applying the inverse similarity to the two lists.
+The mean distances and the least critical distance are divided by $\rho$.
+Take a median for $c$ and $\rho=\sigma_1(p)$. Rotate to make the new
+selected root $a$ nonnegative and make $p$ monic again. Thus
+\[
+ \sum_i |b_i|=n,\quad 0\le a\le n,\quad d_a\ge1,\quad
+ q_j=(a-\zeta_j)^{-1},\quad 0<|q_j|\le1.
+\]
+Use $\EE$ for the arithmetic mean over the $m=n-1$ critical copies.
+Set $\mu=\EE q=l+iI$ and $P=\prod_j |q_j|$. Complex conjugation preserves
+all the distances, so we can take $I\ge0$.
+
+The median condition is equivalent to the existence of $u_i$ with
+$b_i=|b_i|u_i$, $|u_i|\le1$ and $\sum_i u_i=0$. To see this, let
+$k$ count zero copies and $s$ be the sum of $b_i/|b_i|$ over nonzero
+copies. For a unit $v$ the right derivative at zero of
+$\sum_i|b_i-tv|$ equals $k-\Re(\overline v s)$. Indeed, each zero
+contributes one and each nonzero term may be differentiated by
+squaring first. Nonnegativity in every direction is equivalent to
+$|s|\le k$ and is sufficient for a minimum by convexity on each ray.
+When $k>0$, assign $-s/k$ to each zero copy. When $k=0$ the sum is
+already zero.
+
+\subsection{Compression and symmetric means}
+We include the matrix argument behind the two moment estimates.
+For the differentiator construction and its relation to Schoenberg's
+inequality see Pereira \cite{pereira}. We use the Hermitian inner
+product $v^*w=\sum_i\overline{v_i}w_i$. Compressing a linear map to a
+subspace means restricting the input to that subspace and projecting
+the output orthogonally back to it.
+
+\begin{lemma}[Compression]\label{lem:compression}
+For any monic polynomial of degree $n$ and every real convex function
+$F$ on the complex plane,
+\begin{equation}\label{eq:cx}
+ \EE F(\zeta)\le n^{-1}\sum_i F(b_i),\qquad
+ \EE\zeta=n^{-1}\sum_i b_i.
+\end{equation}
+If $\sum_i b_i=0$, then
+$\sum_j|\zeta_j|^2\le (n-2)\sum_i|b_i|^2/n$.
+\end{lemma}
+\begin{proof}
+Take $D=\operatorname{diag}(b_i)$ and $e=(1,\ldots,1)^t/\sqrt n$.
+In an orthonormal basis starting with $e$, deleting the first row
+and column of $zI-D$ gives $zI$ minus the compression to $e^\perp$.
+Its determinant is the first diagonal cofactor. By the cofactor formula
+for the inverse, for $z$ outside the roots this determinant equals
+\[
+ p(z)e^*(zI-D)^{-1}e
+ =\frac{p(z)}n\sum_i(z-b_i)^{-1}=p'(z)/n.
+\]
+Both sides are polynomials, so this holds at the roots too.
+
+We may choose an orthonormal basis of $e^\perp$ making the compression
+upper triangular. Indeed, take a unit eigenvector, which exists over
+$\mathbb C$ by the fundamental theorem of algebra, extend it to an
+orthonormal basis, and repeat on the lower right block. This induction
+is the unitary triangularization theorem and does not require
+diagonalizability. If $U$ consists of the resulting $m$ columns,
+then the diagonal entries are the eigenvalues with their algebraic
+multiplicities. In some order they equal
+$\zeta_j=\sum_i |U_{ij}|^2 b_i$.
+The weights sum to one in each column. Since $UU^*=I-ee^*$, each
+row sum is $m/n$. Apply the finite convexity inequality to each
+column and then sum. Linear functions give equality, including the two
+real coordinates of the centroid.
+
+For the last assertion consider the entire matrix of $D$ in the
+basis $(e,U)$. Its sum of squared entry moduli is
+$\sum_i|b_i|^2$, since multiplication by a unitary matrix preserves
+each column norm on the left and each row norm on the right.
+The first column and row have squared norms $\|De\|^2$ and $\|D^*e\|^2$,
+both equal to $\sum_i|b_i|^2/n$. Their intersection is the zero entry
+$e^*De$. Deleting both and keeping only squared diagonal entries can
+therefore leave at most the stated amount.
+\end{proof}
+
+\begin{lemma}\label{lem:esym}
+Suppose $m\ge2$, $\sum_i x_i=0$ and $\sum_i|x_i|^2\le mt$.
+Let $e_j(x)$ be the sum of all products of $j$ different members of
+the list, with different indices distinguished even when values agree.
+For $1\le j\le m$,
+\[
+ \left|\frac{e_j(x)}{\binom mj}\right|
+ \le \left(\frac{j-1}{m-1}t\right)^{j/2}.
+\]
+\end{lemma}
+\begin{proof}
+For $j=1$ this is centering. Start with the monic polynomial on the
+list and differentiate $m-j$ times, each time dividing by the current
+degree. The leading coefficient stays one. If the current degree is
+$r$, the coefficient of order $k$ from the top is multiplied by
+$(r-k)/r$ upon differentiation and normalization. Since
+$\binom{r-1}{k}=\binom rk(r-k)/r$, the normalized coefficient
+$(-1)^ke_k/\binom rk$ is preserved for $k<r$.
+The root centroid stays zero. By Lemma~\ref{lem:compression}, the
+mean square is multiplied at each step by at most $(r-2)/(r-1)$.
+The product of these factors is $(j-1)/(m-1)$. The modulus of
+the final constant term is the product of the $j$ remaining root
+moduli. Apply arithmetic--geometric mean to their squares.
+\end{proof}
+
+\subsection{Bounds in median coordinates}
+Lemma~\ref{lem:compression} gives $\EE|\zeta|\le1$ by taking
+$F(z)=|z|$. The identity $1-aq=-\zeta q$ gives
+\begin{equation}\label{eq:box}
+ |1-a\mu|\le\EE|1-aq|=\EE(|\zeta|\,|q|)\le1,\qquad
+ a(l^2+I^2)\le2l\quad(a>0).
+\end{equation}
+For the last inequality square the first and cancel $a$.
+The two factorizations of $p'(a)$, followed by arithmetic--geometric
+mean for the $m$ distances to the remaining roots, give
+\begin{equation}\label{eq:aa}
+ n\le|p'(a)|=n/P=\prod_{b_i\ne a}|a-b_i|
+ \le\left(\frac{n+(n-2)a}{m}\right)^m .
+\end{equation}
+Indeed the sum of those distances is at most $ma+n-a$. For $n\ge3$
+the choice $a=0$ would give $n\le(1+1/m)^m<\mathrm e<3$. For $n=2$
+we use the direct computation of Section~\ref{sec:small}.
+
+\subsection{The primitive}
+For an endpoint $0\le z<a$ define
+\[
+ L(y)=p'(a-y)/p'(a)=\prod_j(1-yq_j).
+\]
+Since $p(a)=0$, for every real $\beta$ we have
+\begin{equation}\label{eq:goal}
+ n\int_0^{a-z}\Re(e^{i\beta}L(y))\,dy
+ \le n\left|\int_0^{a-z}L(y)\,dy\right|=P|p(z)|.
+\end{equation}
+At $z=0$, AM--GM gives $P|p(0)|\le\min\{1,a((n-a)/m)^m\}$.
+The translation $z$ lets us trade some of this upper bound for a
+shorter integration interval over which cancellation is easier to control.
+
+\begin{lemma}\label{lem:deriv}
+On $0\le y\le a$, $0\le k\le m$,
+\[
+ |L^{(k)}(y)|\le\frac{m!}{(m-k)!},\qquad
+ |L(y)|\le(1-2ly+y^2)^{m/2}.
+\]
+\end{lemma}
+\begin{proof}
+By convexity and \eqref{eq:box}, $\mathbb E|1-yq|\le1$. Differentiating
+the product deletes $k$ factors and contributes at most $k!$ times
+the elementary symmetric sum of order $m-k$ of the moduli. At fixed
+sum of nonnegative variables that sum is maximized when they are
+equal. Indeed averaging two variables cannot decrease it, since the
+coefficient of their product is nonnegative. Choose a maximizer with
+least sum of squares to force equality of all variables. This proves the
+first inequality. For the second apply AM--GM to the squared moduli
+and use $\mathbb E|q|^2\le1$.
+\end{proof}
+
+\subsection{Coincidence on a disk}
+We recall the disk case of the Grace--Walsh--Szeg\H{o} coincidence
+theorem. A polynomial is multi-affine if its degree in each separate
+variable is at most one. Its diagonal is obtained by setting all
+variables equal.
+\begin{lemma}\label{lem:gws}
+A symmetric multi-affine polynomial at arguments in $|z|\le r$
+takes the same value at some diagonal point in that disk.
+\end{lemma}
+\begin{proof}
+Subtract the proposed value. If the diagonal $f$ has no zero there,
+fixing one argument at $w$ in the disk replaces $f$ by
+$f(z)+(w-z)f'(z)/k$ with $k$ free arguments before fixing, by
+symmetry and affinity. For fixed $|z|\le r$ the average
+$f'(z)/(k f(z))$ of $1/(z-\xi)$ over the roots $\xi$, completed
+by zeros for missing degrees, belongs to the convex region
+$|zv-1|>r|v|$ in $v$. Indeed squaring gives a disk or a half-plane
+when $r>0$, and every finite root has $|\xi|>r$. This region
+excludes $1/(z-w)$ if $z\ne w$. At $z=w$ the value is unchanged.
+Hence the new diagonal remains zero-free. Fixing all slots would
+contradict the proposed value. For $r=0$ the assertion is immediate.
+\end{proof}
+The degree of the diagonal can drop. Padding the list with zeros in
+this proof accounts for that possibility.
+For the general coincidence theorem in its classical full-degree
+form see \cite[Theorem 3.4.1b]{rahman}. The preceding proof suffices
+for all closed disks needed here, after translating their centers.
+\section{When the critical reciprocals have a large mean}\label{sec:ninetenths}
+
+Translate the selected simple root to the origin. In this section $b_1,\ldots,b_m$
+are the remaining roots and $\zeta_1,\ldots,\zeta_m$ are the translated
+critical points, listed with multiplicities. Put
+\[
+ d=\min_j|\zeta_j|,\qquad Q_j=d/\zeta_j,\qquad
+ U=\frac1m\sum_j Q_j,\qquad R=|U|.
+\]
+Simplicity gives $d>0$. Since $|Q_j|\le1$, we have $R\le1$.
+The logarithmic derivative of $p'$ gives $p''(0)/p'(0)=-\sum_j1/\zeta_j$.
+Writing $p(z)=z g(z)$ gives the same quotient as $2g'(0)/g(0)$, whence
+\[
+ U=\frac{2d}{m}\sum_{i=1}^m\frac1{b_i}.
+\]
+A rotation multiplies $U$ by a unit scalar, and a dilation by a positive
+real number leaves it unchanged. In the median coordinates of
+Section~\ref{sec:normal} we have $U=-d\mu$.
+
+\begin{theorem}\label{th:ninetenths}
+If $n\ge7$ and $R\ge9/10$, then $d\le\sigma_1(p)$.
+Equality under this hypothesis occurs exactly for the regular $n$-gon.
+The same conclusion holds if the hypothesis on $R$ is replaced by
+$\sigma_1(p)|\sum_j1/\zeta_j|/m\ge9/10$.
+\end{theorem}
+
+For the last assertion it suffices to consider $d\ge\sigma_1(p)$, when
+the new hypothesis implies the original one. We will prove that every
+center has mean distance strictly greater than $d$ if $9/10\le R<1$.
+The key is to find two concentric disks. The larger contains no root.
+In the smaller, the product of the distances already gives a strict
+bound for their mean. To exclude centers beyond the smaller disk we
+will use either a tangent inequality on its boundary or two reciprocal
+moments computed at its center.
+
+\subsection{A polynomial at an offset center}
+
+Rescale the variable so that $d=1$ and multiply the polynomial by
+a nonzero constant to make $p'(0)=1$. Then $p'(z)=\prod_j(1-Q_jz)$ since the zeros of this product
+are precisely the critical points and the value at zero is one.
+Throughout this section $P$ denotes a polynomial, and $l$ a shift.
+Set
+\[
+ X=1-Uz,\qquad P(X)=-nU p((1-X)/U),\qquad
+ \epsilon_j=Q_j/U-1 .
+\]
+The change is invertible since $R\ge9/10$. We have
+\[
+ P(1)=0,\qquad P'(X)=n\prod_j\big(X+(X-1)\epsilon_j\big).
+\]
+Denote the $n$ roots of $P$ by $X_i$. Distances in this plane are
+$R$ times the distances in the plane with $d=1$. Our target mean
+distance is therefore $R$. Put
+\[
+ \lambda=1-R^2,\qquad s=\frac{\lambda}{R^2},\qquad
+ t=\frac1m\sum_j|\epsilon_j|^2,\qquad
+ \Xi=\sum_j(1-|Q_j|^2).
+\]
+Since $\sum_j\epsilon_j=0$, expanding the squares yields
+\[
+ 1-\Xi/m=R^2(1+t),\qquad 0\le t\le s\le 19/81.
+\]
+If $R=1$, then $t=0$ and $P=X^n-1$. The mean distance of these
+roots from zero is one. Averaging any prospective center over the
+rotations preserving the polygon gives zero, so convexity shows that
+zero minimizes the mean distance. Conversely a regular polygon gives
+$R=1$ because all critical points are at its center. Henceforth
+$0<\lambda\le .19$.
+
+Let $A$ be the leading coefficient of $P$ and write $P(0)=-C$.
+We have $A=\prod_j(1+\epsilon_j)$. Integrating $P'$ from $0$ to $1$
+and applying the arithmetic-geometric mean inequality to
+$|Q_j|^2$ give
+\begin{equation}\label{nm:C}
+ C=1+\sum_{j=2}^m\frac{(-1)^j e_j(\epsilon)}{\binom mj},
+ \qquad
+ D:=R^n|A|=R\prod_j|Q_j|\le R\big(R^2(1+t)\big)^{m/2}\le R .
+\end{equation}
+Indeed $e_j(\epsilon)$ is the coefficient of $w^j$ in
+$\prod_i(1+w\epsilon_i)$, and $e_1(\epsilon)=0$.
+The integral of $nX^{m-j}(1-X)^j$ on $[0,1]$ is
+$n(m-j)!j!/(m+1)!=1/\binom mj$, by $j$ integrations by parts.
+
+Choose a real $0\le l<1$ such that $t\le l/(1-l)$.
+The mean square of the $m$ factors in $P'(X)/n$ is
+$|X|^2+t|1-X|^2$ because their cross terms sum to zero. Thus
+\begin{equation}\label{nm:shift}
+ (|P'(X)|/n)^{2/m}
+ \le |X|^2+t|1-X|^2
+ \le |X|^2+\frac{l}{1-l}|1-X|^2
+ =l+\frac{|X-l|^2}{1-l}.
+\end{equation}
+For $x\ge0$ put
+\[
+ J_m(l,x)=\left(l+\frac{x^2}{1-l}\right)^{m/2},\qquad
+ I_m(l,x)=(m+1)\int_0^x J_m(l,v)\,dv .
+\]
+Integration along the segment from $l$ to $z$ gives
+$|P(z)-P(l)|\le I_m(l,|z-l|)$, in particular
+$|P(l)|\ge |C|-I_m(l,l)$. Our two radii $0<r<p_0$ will satisfy
+\begin{equation}\label{nm:radii}
+ I_m(l,p_0)<|P(l)|,\qquad I_m(l,r)+D<|P(l)|.
+\end{equation}
+By the first inequality $|X_i-l|>p_0$ for every $i$.
+By the second, for $|z-l|\le r$ we have
+\[
+  \prod_i|X_i-z|=\frac{|P(z)|}{|A|}>\frac D{|A|}=R^n.
+\]
+This proves the desired strict bound on the mean in that disk.
+
+\subsection{Controlling the constant coefficient}
+
+Write $\kappa=1/R-1$. Since $|1+\epsilon_j|=|Q_j|/R\le1/R$, the real
+parts $u_j=\Re\epsilon_j$ are at most $\kappa$. They sum to zero,
+so each is at least $-(m-1)\kappa$. Summing
+$(\kappa-u_j)(u_j+(m-1)\kappa)\ge0$ shows that
+$m^{-1}\sum u_j^2\le(m-1)\kappa^2$. Also $m^{-1}\sum u_j^2\le t$.
+Using $2e_2=-\sum\epsilon_j^2$ gives
+\[
+ \frac{\Re e_2}{\binom m2}
+ =\frac{t-2m^{-1}\sum_j u_j^2}{m-1}
+ \ge\max\left\{-\frac{t}{m-1},\frac{t}{m-1}-2\kappa^2\right\}.
+\]
+For all higher terms, Lemma~\ref{lem:esym} gives the single estimate
+\begin{equation}\label{nm:coeftail}
+ \sum_{j=3}^m\frac{|e_j(\epsilon)|}{\binom mj}
+ \le E_m(t):=\sum_{j=3}^m\left(\frac{j-1}{m-1}t\right)^{j/2}.
+\end{equation}
+We retain the actual mean square $t$ in this estimate. This permits
+the use of $D\le R$ directly.
+
+For $m\ge6$ the following bounds suffice.
+\begin{equation}\label{nm:E}
+ \begin{aligned}
+ E_m(t)&\le .343t,\qquad
+ E_m(t)\le \left(.145+\frac{1}{m-1}\right)t,\\
+ E_m(t)&\le .025\qquad\text{if }\Xi\ge1/2 .
+ \end{aligned}
+\end{equation}
+Here are details of the small rational comparisons.
+For $t\le T$ the right side of \eqref{nm:coeftail} is bounded by
+$t$ times the sum of the square roots of
+$((j-1)/(m-1))^jT^{j-2}$. For each radicand $v$ use
+$(1+\lfloor\sqrt{\lfloor10^{10}v\rfloor}\rfloor)/10^5$ as an
+upper bound, which can be verified by squaring the numerator.
+The table gives the sums of these numerators.
+The second value $T_m=(38m-100)/(162m)$ is an upper bound for $t$
+if $\Xi\ge1/2$, by $R^2(1+t)\le1-1/(2m)$ and $R^2\ge.81$.
+\[
+\begin{array}{c|rrrrrr}
+ m&6&7&8&9&10&11\\\hline
+ T=19/81&32705&25159&19362&15064&11911&9594\\
+ T=T_m&18393&15118&12362&10164&8444&\text{--}
+\end{array}
+\]
+For $6\le m\le10$ the first row divided by $10^5$ gives both linear
+bounds, and the second divided by $10^5$ and multiplied by $T_m$ gives
+the last one. For $m\ge11$ the first nine terms, $3\le j\le11$,
+sum to at most $.096t$ by the last column, since increasing $m$
+decreases each summand. The rest sum to at most
+$t\sum_{j=12}^\infty 2^{-(j-2)}=t/512$ because $t\le19/81<1/4$.
+Thus $E_m(t)\le .1t$ for these $m$, which implies all three bounds.
+
+Taking real parts in \eqref{nm:C} gives
+$|C|\ge1+t/(m-1)-2\kappa^2-E_m(t)$. Since
+$2\kappa^2/\lambda=2(1-R)/(R^2(1+R))\le.13$ and $t\le\lambda/.81$,
+we obtain
+\begin{equation}\label{nm:base}
+ |C|\ge 1-.56\lambda,\qquad |C|-D>.19\lambda .
+\end{equation}
+In fact $.13+.343/.81<.56$, and using $1-R\ge\lambda/2$ in the
+second bound gives the coefficient $.5-.13-.145/.81>.19$.
+For $\Xi\ge1/2$ we also have
+\begin{equation}\label{nm:loss}
+ |C|\ge 1-2/81-.025,
+\end{equation}
+using $\kappa\le1/9$ in the same estimate.
+
+\subsection{Integral estimates for the two disks}
+For $L,a\ge0$ define
+\[
+ H_m(L,a)=(m+1)\int_0^1(L+ay^2)^{m/2}\,dy,
+ \qquad I_m(l,x)=xH_m\left(l,\frac{x^2}{1-l}\right).
+\]
+The identity on the right follows by scaling. Differentiating
+$y(L+ay^2)^{m/2}$ and integrating gives
+\begin{equation}\label{nm:rec}
+ H_m(L,a)=(L+a)^{m/2}+\frac{m}{m-1}L H_{m-2}(L,a)\qquad(m\ge2).
+\end{equation}
+Indeed the derivative is $(m+1)(L+ay^2)^{m/2}-mL(L+ay^2)^{(m-2)/2}$.
+This recurrence evaluates all even indices starting with $H_0=1$.
+For an odd index and an arbitrary $v>0$ the inequality
+$2v\sqrt b\le v^2+b$, applied to $b=L+ay^2$, gives
+\begin{equation}\label{nm:odd}
+ H_m(L,a)\le\frac{m+1}{2v}\left(
+   \frac{v^2 H_{m-1}(L,a)}m+\frac{H_{m+1}(L,a)}{m+2}\right).
+\end{equation}
+Here and below a power with exponent zero in a polynomial is one.
+
+For $0<l\le.19$ and $m\ge6$ we will use
+\begin{equation}\label{nm:inner}
+ I_m(l,l)<.062l,\qquad I_m(l,\sqrt l/2)<.076l .
+\end{equation}
+In both integrals the base in $J_m$ is at most
+$.19(1+25/81)<1/4$, so increasing $m$ by one multiplies the
+integrand including its leading factor by at most $(8/7)/2$.
+It suffices to use $m=6$. The respective ratios after division by $l$
+are bounded above by
+\[
+ (.19)^3 H_6(1,19/81),\qquad
+ \tfrac12(.436)(.19)^2 H_6(1,25/81),
+\]
+since $l/(1-l)\le19/81$ and $\sqrt l<.436$. Substitution in
+$H_6(1,a)=7(1+a+3a^2/5+a^3/7)$ proves \eqref{nm:inner}.
+
+\subsection{The tangent estimate for $\Xi\le1/2$}
+
+We first give a general criterion used again in Section~\ref{sec:small}.
+Let $\gamma$ be the centroid of the $X_i$. It equals the centroid of
+the critical points $Y_j=\epsilon_j/(1+\epsilon_j)$ by comparison
+of the top two coefficients. Since
+$|Q_j|^2/(1+\epsilon_j)=R^2(1+\overline{\epsilon_j})$,
+\begin{equation}\label{nm:centroid}
+ \gamma-\lambda=-\frac1m\sum_j\frac{1-|Q_j|^2}{1+\epsilon_j}.
+\end{equation}
+For $y>0$ put $h(y)=y-1-\log y$ and $k(y)=(y-1)^2/y$.
+Both are nonnegative. The function
+$k(y)-2h(y)=1/y-y+2\log y$ has derivative $-(y-1)^2/y^2$.
+For $0<y\le1$ we have
+\begin{equation}\label{nm:logcost}
+ 0\le k(y)-2h(y)\le\frac{(1-y)^3}{3y}+\frac{(1-y)^4}{6y^2}.
+\end{equation}
+The lower bound follows by comparison with $y=1$.
+For the upper bound subtract the middle expression from the right side.
+The difference vanishes at $1$ and has derivative
+$-(y-1)^4/(3y^3)$.
+
+\begin{lemma}[Tangent criterion]\label{nm:tangent}
+Suppose \eqref{nm:radii} holds and $|\gamma-l|\le c<r$.
+Assume $|P'(z)/P(z)|/n\le H$ on $|z-l|=r$. If
+\[
+ 0<d_0\le\min\{1,(p_0-r)/R\},\qquad
+ k(d_0)-2h(d_0)<L\le (r-c)/R-RH ,
+\]
+then every center has mean distance from the $X_i$ strictly greater than $R$.
+\end{lemma}
+\begin{proof}
+Only centers outside the smaller disk remain. Write such a center as
+$z+uRe$ where $z=l+re$, $|e|=1$, and $u>0$. Suppose its mean distance
+is at most $R$. Its distance from $\gamma$ is then at most $R$ by the
+triangle inequality, so $r+uR-c\le R$ and $u<1$. Set
+\[
+ d_i=|z-X_i|/R,\qquad
+ v_i=\frac{\Re(\bar e(z-X_i))}{|z-X_i|}.
+\]
+The larger disk gives $d_i\ge d_0$. Averaging over the $n$ roots gives
+\[
+ \EE d_i v_i=\frac{\Re(\bar e(z-\gamma))}{R}\ge\frac{r-c}{R},
+ \qquad
+ \EE(v_i/d_i)=\frac{R}{n}\Re\!\left(e\frac{P'(z)}{P(z)}\right)\ge-RH .
+\]
+Project $z-X_i+uRe$ on the unit vector $(z-X_i)/|z-X_i|$
+and divide by $R$. This bounds the normalized distance below by
+$d_i+uv_i$. Since $2v_i=d_iv_i+v_i/d_i-k(d_i)v_i$ and $v_i\le1$,
+\[
+ \frac1{nR}\sum_i|z+uRe-X_i|
+ \ge \EE(d_i+uv_i)
+ \ge 1+\EE\log d_i+
+       \EE\big[h(d_i)+u(L-k(d_i))/2\big].
+\]
+Each bracket is affine in $u$. It is nonnegative at $0$, and at
+$1$ it is positive because $k(d_i)-2h(d_i)\le k(d_0)-2h(d_0)<L$.
+Finally $\EE\log d_i>0$ by the product bound in the smaller disk.
+This contradicts the assumption.
+\end{proof}
+
+\paragraph{Choice of radii.}
+Now assume $\Xi\le1/2$. Take $l=\lambda$, $x=\sqrt\lambda$,
+$r=x/2$ and $p_0=1-1.30\lambda$. Then $0<r<p_0$ and
+$t\le s=l/(1-l)$. We have
+$p_0^2/(1-\lambda)\le1-1.57\lambda$ since
+$.03\lambda-.12\lambda^2\ge0$. Hence
+\[
+ I_m(\lambda,p_0)\le p_0 H_m(\lambda,1-1.57\lambda)\le p_0.
+\]
+For the second inequality the $H_m$ factor is convex in $\lambda$,
+being an integral of convex powers of nonnegative affine functions.
+It equals one at zero. At $\lambda=.19$ we have $L=.19$, $a=.7017$,
+and \eqref{nm:rec} gives $H_6<.964$ and $H_8<.85$. Formula
+\eqref{nm:odd} with $v=1$ gives $H_7<1$.
+Induction from $m=8$ uses $.8917^4+(8/7)(.19)<1$ in \eqref{nm:rec}.
+Now \eqref{nm:base} and \eqref{nm:inner} give
+\[
+ |P(l)|\ge1-.622\lambda>p_0,
+ \qquad |P(l)|-D>(.19-.062)\lambda>I_m(l,r).
+\]
+This proves \eqref{nm:radii}.
+
+\paragraph{Checking the tangent criterion.}
+Every $|Q_j|^2\ge1-\Xi\ge1/2$. Using
+$\Xi/m\le\lambda$ and $m\ge6$ in \eqref{nm:centroid} gives
+\[
+ |\gamma-\lambda|\le R\sqrt2\,\Xi/m
+ \le c:=R\sqrt2\min(x^2,1/12).
+\]
+On $|z-l|=r$, we have $|P(z)|\ge1-.698\lambda$. Thus
+\eqref{nm:shift} gives
+\[
+ \frac1n\left|\frac{P'(z)}{P(z)}\right|
+ \le\frac{(1+1/(4R^2))^3 x^6}{1-.698\lambda}<3x^6,
+\]
+since the base $\lambda(1+1/(4R^2))$ is less than $1/4$
+and $m/2\ge3$. Take
+\[
+ H=3x^6,\qquad L=x/2-\sqrt2\min(x^2,1/12)-3x^6,
+ \qquad d_0=1-x/2-1.05x^2 .
+\]
+We have $L\le(r-c)/R-RH$ and $0<d_0\le1$. Also $1/R\ge1+x^2/2$
+by squaring, and
+\[
+ (p_0-r)(1+x^2/2)-d_0=x^2(1/4-x/4-.65x^2)\ge0
+ \qquad(0<x\le.436).
+\]
+To check the remaining strict inequality, divide the right side of
+\eqref{nm:logcost} at $y=d_0$ by $x$. The quotient increases because
+$(1-d_0)/x=1/2+1.05x$ increases and $d_0$ decreases.
+For this quotient it therefore suffices to substitute the right endpoints.
+\[
+\begin{array}{c|ccc}
+ x &(0,.33]&[.33,.39]&[.39,.436]\\\hline
+ \text{upper bound for }\sqrt2\min(x,1/(12x))&.42&.36&.304\\
+ \text{upper bound for }(k(d_0)-2h(d_0))/x&.037&.076&.130\\
+ \text{lower bound for }L/x&.068&.112&.148
+\end{array}
+\]
+For the first row use $\min(x,1/(12x))\le1/\sqrt{12}$ in the first
+column and $1/(12x)$ at the left endpoints in the other two.
+For the last row subtract the first row and $3x^5$ at the right
+endpoint from $1/2$. In particular $L>0$, which also gives $c<r$.
+Lemma~\ref{nm:tangent} completes this case.
+
+\subsection{Two reciprocal moments for $\Xi\ge1/2$}
+
+If the deficit $\Xi$ is at least $1/2$, we can decrease the shift $l$.
+This makes $P'(l)$ and $P''(l)$ small enough to control the first two
+reciprocal moments of the roots about $l$. The following inequality
+explains why those two moments suffice. Throughout this subsection take
+$b=.97$, $c=.2$, and use the row corresponding to $m$.
+\begin{equation}\label{nm:parameters}
+\begin{array}{c|ccc}
+m&K&Z_0&A_0\\\hline
+6\text{--}9&.93&.76&1.092\\
+10\text{--}15&.91&.81&1.104\\
+\ge16&.894&.88&1.12
+\end{array}
+\end{equation}
+
+\begin{lemma}\label{nm:two}
+If $0<|W|\le1$ and $Z_0\le Z\le1.5$, then
+\begin{equation}\label{nm:dual}
+ \frac{|1-ZW|}{|W|}\ge A_0-bZ\Re W-cZ^2\Re(W^2).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put $h=Z\Re W$ and $q=Z^2|W|^2$. Since $Z^2\Re(W^2)=2h^2-q$,
+we seek the lower bound $A_0$ for
+\[
+ Z\sqrt{1+(1-2h)/q}+bh+c(2h^2-q),\qquad
+ 0<q,\qquad h^2\le q\le Z^2.
+\]
+For fixed $h,Z$, this decreases with $q$ if $1-2h\ge0$. Otherwise
+$1+(1-2h)/q$ is a nonnegative concave function of $q$ on the stated
+interval, and taking its square root preserves concavity. The minimum
+in that case is attained at an endpoint.
+
+At $q=h^2>0$ the expression is $Z|1-h|/|h|+bh+ch^2$, so use
+$Z=\max(Z_0,|h|)$. If $|h|\ge Z_0$, this gives at least
+$1-.03|h|+.2|h|^2$, which increases for $|h|\ge.75$ and exceeds
+$A_0$ at $|h|=Z_0$ in each row. If $|h|\le Z_0$ it suffices to verify
+the two cubic inequalities
+\[
+ Z_0(1-h)+|h|(bh+ch^2-A_0)>0
+ \qquad(-Z_0\le h\le0\ \text{or}\ 0\le h\le Z_0).
+\]
+At $q=Z^2$ the expression is $\sqrt{1+Z^2-2h}+bh+c(2h^2-Z^2)$,
+concave in $Z^2$ at fixed $h$. Its lower endpoint is $Z=|h|$
+if $|h|\ge Z_0$, already covered, and $Z=Z_0$ otherwise. Thus the
+only additional tests are at $Z=Z_0,1.5$. Setting
+$u=\sqrt{1+Z^2-2h}$, they become
+\[
+ u+bh+c(2h^2-Z^2)-A_0>0,\qquad
+ h=\frac{1+Z^2-u^2}{2},\quad |1-Z|\le u\le1+Z .
+\]
+
+For completeness we give the short rational check of these four
+polynomials in each row. For a polynomial $f$ of degree at most four,
+expand
+\begin{equation}\label{nm:bernstein}
+ (S+T)^4 f\!\left(\frac{aS+dT}{S+T}\right)
+ =\sum_{j=0}^4 B_j S^{4-j}T^j.
+\end{equation}
+If all five coefficients are strictly positive, so is $f$ on $[a,d]$.
+Indeed take $S=d-x$, $T=x-a$ for $a\le x\le d$, $a<d$.
+This is the Bernstein basis test, with the positive binomial factors
+absorbed into the coefficients. It applies also to cubics.
+For the cubic use $x=|h|$ on $[0,Z_0]$ with the appropriate sign of
+$h$. For the quartic use $x=u$ on the displayed interval.
+Use endpoints in multiples of $.001$. If the test fails, split at
+$\lfloor 1000(a+d)/2\rfloor/1000$ and test both closed subintervals.
+The counts of intervals passing the test, stopping at the first
+success on each branch, are
+\[
+\begin{array}{c|rr|rr|r}
+ Z_0 & h\le0 & h\ge0 & Z=Z_0 & Z=1.5 & \text{maximum depth}\\\hline
+ .76 &1&1&3&2&2\\
+ .81 &1&4&4&3&3\\
+ .88 &1&4&4&3&3
+\end{array}
+\]
+These entries can be obtained using just the expansion of
+$(aS+dT)^i(S+T)^{4-i}$ for each monomial $x^i$. The calculation is
+also proved in \texttt{BoxCheck.lean}.
+\end{proof}
+
+\paragraph{Choice of radii.}
+Suppose now that $\Xi\ge1/2$. Put
+\[
+ h_m=1-\frac1{2m},\qquad l=1-\frac{R^2}{h_m},\qquad
+ L_m=1-\frac{.81}{h_m}.
+\]
+The inequality $R^2(1+t)\le h_m$ gives $R\le\sqrt{h_m}$,
+$0\le l\le L_m\le.19$ and $t\le l/(1-l)$. By \eqref{nm:C},
+$D\le R h_m^{m/2}$. Further, \eqref{nm:loss} and \eqref{nm:inner}
+give the uniform bound
+\begin{equation}\label{nm:highcenter}
+ |P(l)|\ge1-2/81-.025-.062\cdot .19>.934.
+\end{equation}
+Here $I_m(0,0)=0$ covers $l=0$. Take
+$p_0=KR$, $k=KZ_0$, $r=kR$. For $v\ge0$ we have
+\[
+ I_m(l,vR)=vR H_m(l,v^2h_m)\le vR H_m(L_m,v^2h_m).
+\]
+To prove \eqref{nm:radii} it suffices to show
+\begin{equation}\label{nm:radiuspair}
+ \begin{aligned}
+ K H_m(L_m,K^2h_m)&<.934,\\
+ \sqrt{h_m}\left[kH_m(L_m,k^2 h_m)+h_m^{m/2}\right]&<.934 .
+ \end{aligned}
+\end{equation}
+
+For $6\le m\le15$ use \eqref{nm:rec} for even indices.
+For odd indices use \eqref{nm:odd} with $v=.9$ in the first line
+and $v=.8$ in the second. Replace $\sqrt{h_m}$ by $.96$ for $m=6$
+and $.99$ otherwise, valid by squaring. Also
+$h_m^{m/2}\le\exp(-1/4)<.78$ since $1-x\le e^{-x}$ and
+$1+1/4+(1/4)^2/2+(1/4)^3/6>1/.78$.
+The resulting rational upper bounds rounded up to multiples of
+$10^{-4}$ are given in those units below.
+\[
+\begin{array}{c|rrrrrrrrrr}
+m&6&7&8&9&10&11&12&13&14&15\\\hline
+\text{first}&8294&8738&8966&9327&7859&7995&8064&8183&8254&8365\\
+\text{second}&9205&9263&8989&8800&8974&8806&8649&8522&8406&8311
+\end{array}
+\]
+
+For $m\ge16$, abbreviate $h=h_m$, $L=L_m$.
+Since $31/32\le h<1$ and $1/h\ge 2-h$, we have
+$.16\le L\le.19-.81(1-h)$. Write $A=L+K^2h$ and $B=L+k^2h$.
+Insertion of $K=.894$, $k=.894\cdot .88$ yields
+\[
+ A\le1-.8/m,\qquad 3/4\le B\le.81(1-.8/m).
+\]
+For the upper bounds use
+$L+v^2 h\le.19+v^2-(.81+v^2)(1-h)$ with $v=K,k$.
+The lower bound uses $.16+k^2(31/32)>3/4$.
+Consequently
+\[
+ A^{m/2}\le e^{-.4}<.671,\qquad
+ B^{m/2}\le .81^8\cdot .671<1/8 ,
+\]
+where $\sum_{j=0}^4 .4^j/j!>1/.671$.
+
+For either $a=K^2h$ or $a=k^2h$, all $H_j(L,a)$ are bounded by two.
+Indeed $L+a\le1$ handles indices zero and one, and \eqref{nm:rec}
+bounds each subsequent term by $1+2(.19)\cdot2<2$ using induction.
+For $j\ge12$ the coefficient of $H_{j-2}$ in \eqref{nm:rec}
+is at most $(12/11)(.19)<.21$. Thus for $a=K^2h$ we have
+$H_{m-2}\le1+.21\cdot2=1.42$, giving
+$K H_m\le.894(.671+.21\cdot1.42)<.93$.
+For $a=k^2h$, use $B\ge3/4$ to step down by two in the exponent index.
+This gives successively
+\[
+ \begin{aligned}
+ H_{m-4}&\le (4/3)^2/8+.21\cdot2<.65,\\
+ H_{m-2}&\le (4/3)/8+.21\cdot.65<.304,\\
+ k H_m+h_m^{m/2}&\le k(1/8+.21\cdot.304)+.78<.93 .
+ \end{aligned}
+\]
+This proves \eqref{nm:radiuspair} and hence \eqref{nm:radii}.
+
+\paragraph{Excluding centers beyond the smaller disk.}
+Suppose that the mean distance of the $X_i$ from a center $z$ is at
+most $R$. The mean distance of the $Y_j$ from $z$ is at most $R$
+by Lemma~\ref{lem:compression} applied to the convex function
+$w\mapsto |w-z|$. Since $(1+\epsilon_j)Y_j=\epsilon_j$,
+$\sum\epsilon_j=0$ and $|1+\epsilon_j|\le1/R$, this gives
+\[
+ |z|=\left|\frac1m\sum_j(1+\epsilon_j)(z-Y_j)\right|
+      \le\frac1{mR}\sum_j|z-Y_j|\le1.
+\]
+Write $z=l+Zp_0e$ with $|e|=1$ and $Z>0$, possible by exclusion of
+the smaller disk. Then $Z>Z_0$ and
+$Zp_0\le1+l\le1.19$. Since $p_0=KR\ge.894\cdot .9$,
+we have $Z<1.5$. Define
+\[
+ W_i=\frac{p_0e}{X_i-l}.
+\]
+The larger disk gives $0<|W_i|<1$ for each $i$, and
+$|1-ZW_i|/|W_i|=|X_i-z|/p_0$. We now estimate the two moments on
+the right side of \eqref{nm:dual}.
+
+Let $L=L_m$ if $m<16$ and $L=.19$ otherwise, so $l\le L$.
+Logarithmic differentiation and its derivative give
+\[
+ \sum_i\frac1{X_i-l}=-\frac{P'(l)}{P(l)},\qquad
+ \sum_i\frac1{(X_i-l)^2}
+ =\left(\frac{P'(l)}{P(l)}\right)^2-\frac{P''(l)}{P(l)} .
+\]
+By the mean-square calculation in \eqref{nm:shift}, the sum of the
+squared moduli of the $m$ factors of $P'(l)/n$ is at most $mL$.
+Deleting one factor leaves a product of modulus at most
+$(mL/(m-1))^{(m-1)/2}$ by the arithmetic-geometric mean inequality.
+In $P''(l)/n$ each such product has coefficient
+$1+\epsilon_j$ of modulus at most $1/R\le1/.9$.
+Using $|P(l)|>.93$ and averaging over the $n$ roots gives
+\[
+ \begin{aligned}
+ |\EE W_i|&\le p_0 H_1^*,&
+ H_1^*&=L^{m/2}/.93,\\
+ |\EE W_i^2|&\le p_0^2 H_2^*,&
+ H_2^*&=(m+1)(H_1^*)^2+
+ \frac{m}{.837}\left(\frac{mL}{m-1}\right)^{(m-1)/2}.
+ \end{aligned}
+\]
+The next table bounds $1+L,H_1^*,H_2^*$ respectively by $D_0,F_1,F_2$.
+The last column is a bound for the first summand of $H_2^*$.
+\[
+\begin{array}{c|rrrr}
+m&D_0&F_1&F_2&\delta\\\hline
+6\text{--}9&1.15&.0017&.0525&.00003\\
+10\text{--}15&1.19&.0001&.004&.000001\\
+\ge16&1.19&.00001&.0002&.0000001
+\end{array}
+\]
+For $6\le m\le15$ substitute $L=(38m-100)/(200m-100)$ and check
+the rational inequalities
+\[
+ L^m\le(.93 F_1)^2,\quad
+ (m+1)L^m\le .93^2\delta,\quad
+ m^2\left(\frac{mL}{m-1}\right)^{m-1}
+ \le \big(.837(F_2-\delta)\big)^2 .
+\]
+For $m\ge16$ replace $mL/(m-1)$ by $.21$, since
+$(16/15)\cdot.19<.21$. It suffices to check the three inequalities
+at $m=16$ with this replacement. Indeed the ratios of consecutive
+left sides are bounded by $.19$, $(18/17)\cdot.19$ and
+$(17/16)^2\cdot.21$, respectively.
+
+Finally, average \eqref{nm:dual}, using $Zp_0\le D_0$ and the two
+moment bounds. We obtain
+\[
+ \frac{\EE|X_i-z|}{p_0}
+ \ge A_0-bD_0F_1-cD_0^2F_2>1/K .
+\]
+The last inequality follows by substitution from the two tables,
+with a gap exceeding $.0009$ in each row. Since $p_0=KR$, this
+contradicts the proposed mean distance. The two cases for $\Xi$
+complete the proof of Theorem~\ref{th:ninetenths}.
+
+\section{Degrees two through six}\label{sec:small}
+
+\begin{proposition}\label{sm:main}
+Let $2\le n\le6$ and select a simple root $a$. Then $d_a\le\sigma_1(p)$.
+Equality holds exactly for a regular polygon and for the simple root in
+the multiplicity pattern $(1,n-1)$.
+\end{proposition}
+
+We prove the proposition by assuming $d_a\ge\sigma_1(p)$ and identifying
+the cases in which this is possible. For degrees five and six the last
+step will use the integral estimates of
+Sections~\ref{sec:endpoint}--\ref{sec:primitive-check}.
+The quartic will need only two real variables and polynomial inequalities.
+
+\subsection{Two locations and the cubic}
+
+If all other roots equal $b$, then for every center $c$,
+\[
+ |a-c|+(n-1)|b-c|\ge |a-b|+(n-2)|b-c|.
+\]
+The choice $c=b$ attains the lower bound $|a-b|$. The derivative of
+$(z-a)(z-b)^{n-1}$ is
+$(z-b)^{n-2}(nz-b-(n-1)a)$, so $d_a=|a-b|/n=\sigma_1(p)$.
+This includes every quadratic with a simple root. For the rest of the
+proof suppose that at least two of the other roots differ.
+
+For a cubic, put the selected root at $0$, write $b,c$ for the other
+roots and choose a median $v$. Let $x,y$ be the two critical points
+multiplied by three. Then
+\[
+ x+y=2(b+c),\qquad xy=3bc .
+\]
+If $v=0$, our assumption gives
+$3|bc|=|xy|\ge(|b|+|c|)^2\ge4|bc|$, impossible since $bc\ne0$.
+Suppose $v\ne0$, and set
+\[
+ X=x-v,\quad Y=y-v,\quad z=(b+c)/2-v,\quad
+ u=i\sqrt3\,(b-c)/2,\quad B=|b-v|+|c-v|.
+\]
+Both $|X|$ and $|Y|$ are at least $B$, because
+$|X+v|,|Y+v|\ge B+|v|$. The two identities above give
+$(X-z)(Y-z)=u^2$. Furthermore
+\[
+ z\pm u=e^{\pm i\pi/3}(b-v)+e^{\mp i\pi/3}(c-v),
+ \qquad |z\pm u|\le B.
+\]
+Substituting $(X-z)Y=(X-z)z+u^2$ gives
+$uX\pm(X-z)Y=(u\pm(X-z))(z\pm u)$.
+Square the moduli, use $|z\pm u|\le B$, and add the two signs. The parallelogram identity
+$|s+t|^2+|s-t|^2=2(|s|^2+|t|^2)$ gives
+\[
+ |u|^2|X|^2+|X-z|^2|Y|^2\le (|u|^2+|X-z|^2)B^2.
+\]
+Both weights are positive, since $u\ne0$ and $(X-z)(Y-z)=u^2$.
+Thus $|X|=|Y|=B$. Equality in the triangle inequalities for
+$X+v$ and $Y+v$ places $X,Y$ on the same ray as $v$, so $x=y$.
+A monic polynomial whose derivative has a single distinct zero $b_0$
+has the form $(z-b_0)^n-C$ by integration. Since the selected zero is
+simple, $C\ne0$. This gives the regular polygon.
+
+\subsection{The large-mean estimate in degrees four to six}
+
+Use the coordinates of Section~\ref{sec:ninetenths}, with the selected
+root at zero and the least critical distance scaled to one. The
+hypothesis $d_a\ge\sigma_1(p)$ then gives a center of mean distance at
+most one. We claim that, apart from the regular polygon,
+\begin{equation}\label{sm:threshold}
+ R<19/20\quad (m=3),\qquad R<47/50\quad (m=4,5).
+\end{equation}
+Here $R$ is invariant under changes of scale. In the median coordinates
+of Section~\ref{sec:normal} it equals $d_a|\mu|$.
+
+Suppose $R$ is at least the indicated threshold. The case $R=1$ gives
+the regular polygon as before. With $R<1$ put
+\[
+ \lambda=1-R^2,\qquad x=\sqrt{\lambda},\qquad
+ r=.7x,\qquad p_0=1-1.45\lambda.
+\]
+We have $0<\lambda\le\lambda_0$, where $\lambda_0=.10$ for $m=3$
+and $\lambda_0=.12$ otherwise. In particular $0<r<p_0$.
+In the notation of \eqref{nm:shift} and \eqref{nm:radii}, take the
+center $l=\lambda$ and abbreviate $I_m(\lambda,y),J_m(\lambda,y)$
+to $I_m(y),J_m(y)$.
+
+\paragraph{The constant term.}
+Write $s=\lambda/R^2$, $\kappa=1/R-1$, and let $E$ be given by
+\[
+ E=2\kappa^2+
+ \begin{cases}
+    s^{3/2} & m=3,\\
+    .58s^{3/2}+s^2 & m=4,\\
+    .354s^{3/2}+\tfrac9{16}s^2+s^{5/2}&m=5.
+ \end{cases}
+\]
+Indeed the estimate of Lemma~\ref{lem:esym} applied to the centered
+list $\epsilon_j$ gives
+$|e_j(\epsilon)|/\binom mj\le((j-1)s/(m-1))^{j/2}$.
+For $j=3$ the only roundings needed are
+$(2/3)^{3/2}<.58$ and $(1/2)^{3/2}<.354$.
+For $j=2$ the real-part estimate from Section~\ref{sec:ninetenths}
+gives the stronger lower bound $t/(m-1)-2\kappa^2$, where
+$t=m^{-1}\sum_j|\epsilon_j|^2$. Hence \eqref{nm:C} implies
+\[
+ |C|\ge1-E+t/(m-1),\qquad
+ |C|-D\ge 1-E+s/(m-1)-R .
+\]
+For the second estimate use $R^2(1+t)\le1$ and $m/2\ge1$ in
+\eqref{nm:C}. They give
+\[
+ D\le R^3(1+t)=R-R^3(s-t)\le R-\frac{s-t}{m-1},
+\]
+since $s\ge t$ and $R^3\ge .94^3>1/2\ge1/(m-1)$.
+
+\paragraph{The radii.}
+The centroid identity \eqref{nm:centroid} and the inequalities
+$\Xi/m\le\lambda$, $\Re(1+\epsilon_j)\ge1-(m-1)\kappa>0$ give
+\[
+ |\gamma-\lambda|\le c:=\frac{\lambda}{1-(m-1)\kappa}.
+\]
+The positivity follows already from $m\le5$ and $R\ge .94$.
+Here are upper bounds on the four indicated ratios.
+\[
+\begin{array}{cc|cccc}
+ m&\lambda_0&(E+I_m(\lambda))/\lambda&I_m(r)/\lambda&c/x&J_m(r)/x\\\hline
+ 3&.10&.563&.364&.355&.192\\
+ 4&.12&.550&.209&.432&.101\\
+ 5&.12&.459&.097&.471&.044
+\end{array}
+\]
+For completeness, substitute $y=\lambda v$ and $y=rv$ in the two
+integrals. After division by $\lambda$ their respective integrands,
+including the constant factors, are
+\[
+ n\lambda^{m/2}(1+sv^2)^{m/2},\qquad
+ .7n\lambda^{(m-1)/2}(1+.49v^2/(1-\lambda))^{m/2},
+ \qquad 0\le v\le1 .
+\]
+Both increase with $\lambda$. So do $J_m(r)/x$, $c/x$ and
+$E/\lambda$, using $\kappa=\lambda/(R(1+R))$. It therefore suffices
+to evaluate at $\lambda_0$. For $A,B,\alpha\ge0$ write
+$F_\alpha(A,B)=\int_0^1(A+Bv^2)^\alpha\,dv$.
+The binomial theorem and Cauchy--Schwarz give, for each integer $j\ge0$,
+\[
+ F_j(A,B)=\sum_{i=0}^j\binom ji\frac{A^{j-i}B^i}{2i+1},
+ \qquad F_{j+1/2}(A,B)\le\sqrt{F_j(A,B)F_{j+1}(A,B)}.
+\]
+These formulas give the table by rational arithmetic.
+For example, when $m=3$, the last entry follows from
+$.10(1+.49/.90)^{3/2}<.192$ by squaring. To reproduce all entries,
+use $s=\lambda_0/(1-\lambda_0)$ exactly. For a rational $v\ge0$ put
+$q=\lfloor\sqrt{\lfloor10^{12}v\rfloor}\rfloor$.
+Use $q/10^6$ as a lower bound for $\sqrt v$ in $R=\sqrt{1-\lambda_0}$
+when computing $\kappa$. Use $(q+1)/10^6$ as an upper bound for
+each other square root, writing half-integer powers as integer powers
+times one square root.
+
+For the larger radius, $p_0^2/(1-\lambda)\le 1-1.87\lambda$
+reduces to $.2325\lambda\le.03$. Therefore
+\[
+ \frac{I_m(p_0)}{p_0}\le n F_{m/2}(\lambda,1-1.87\lambda)
+ \le 1+.8\lambda.
+\]
+For the second inequality the middle expression is convex in
+$\lambda$ because $t\mapsto t^{m/2}$ is convex on $[0,\infty)$.
+It equals one at zero. At $\lambda_0$ the preceding binomial and
+Cauchy--Schwarz formulas give upper bounds $1.080,.984,.933$ in
+order of increasing $m$, all at most $1+.8\lambda_0$.
+Multiplication by $p_0$ gives $I_m(p_0)\le1-.65\lambda$.
+
+In each row of the table the first ratio is less than $.65$ and
+the sum of the first two ratios is less than $1/2+1/(m-1)$.
+Since $1-R\ge\lambda/2$ and $s\ge\lambda$, we obtain
+\[
+ I_m(p_0)< |C|-I_m(\lambda),\qquad
+ I_m(r)+D< |C|-I_m(\lambda).
+\]
+This proves \eqref{nm:radii}. Also
+$|P(z)|\ge1-E-I_m(\lambda)-I_m(r)>.9$ on $|z-\lambda|\le r$,
+by multiplying the sum of the first two bounds by $\lambda_0$.
+
+\paragraph{Centers outside the smaller disk.}
+On $|z-\lambda|=r$ we have $|P'(z)/P(z)|/n\le J_m(r)/.9$.
+In the tangent argument of Section~\ref{sec:ninetenths} we may
+therefore take
+\[
+ L=r-c-J_m(r)/.9>.13x,\qquad
+ d_0=(p_0-r)(1+\lambda/2)\le(p_0-r)/R.
+\]
+Indeed $c+J_m(r)/.9<.57x$ by the table, and replacing the positive
+term $(r-c)/R$ by $r-c$ and the negative term $-R J_m(r)/.9$ by
+$-J_m(r)/.9$ only weakens the lower bound. With $w=1-d_0$ we have
+$w/x=.7+.95x+.35x^2+.725x^3$, hence $0<w<1$. By \eqref{nm:logcost} we have
+\[
+ k(d_0)-2h(d_0)
+ \le \frac{w^3}{3(1-w)}+\frac{w^4}{6(1-w)^2}<.114x .
+\]
+To check the last comparison divide through by $x$. Both terms
+increase since $w/x$ and $w$ increase. Substituting the rational
+upper bound $x=.347>\sqrt{.12}$ gives less than $.11393$. Thus
+Lemma~\ref{nm:tangent} excludes every remaining center of mean
+distance at most $R$ in the $X$ coordinates. This proves
+\eqref{sm:threshold}.
+
+\subsection{A nearby root and a bound for the selected radius}
+
+Return to the median normalization of Section~\ref{sec:normal}.
+The selected root is $a>0$, the other roots are $b_1,\ldots,b_m$,
+and $a+\sum_i |b_i|=n$. We still suppose $d_a\ge1$.
+
+\begin{lemma}\label{sm:nearby}
+Suppose $n\ge3$, $a\ge0$, $a+\sum_i|b_i|=n$ and $d_a\ge1$.
+If some $b_i\ne0$, then
+\[
+ a\le(n+2)/2,\qquad \min_{1\le i\le m}|a-b_i|\le2 .
+\]
+\end{lemma}
+\begin{proof}
+It suffices to prove the second bound. Indeed, if $a>(n+2)/2$, then
+$|a-b_i|\ge a-|b_i|\ge 2a-n>2$ for every $i$.
+Suppose then that $|a-b_i|>2$ for all $i$. Summing
+$|b_i|>2-a$ gives $n>2m-(m-1)a$, so $a>1$.
+For $|w|\le1$ all $|a-w-b_i|$ exceed one. The function
+\[
+ F(w)=a-w\sum_{i=1}^m\frac{b_i}{a-w-b_i}
+\]
+is holomorphic on a neighborhood of the closed unit disk. On its
+boundary we have $|F(w)|<a+\sum_i|b_i|=n$ because some $b_i\ne0$.
+
+There must be an interior point with $F(w)=nw$.
+Otherwise the function $\exp(w/(F(w)-nw))$ is holomorphic on a
+neighborhood of the closed disk, equals one at zero, and has modulus
+strictly less than one on the unit circle. Indeed $F(w)/w-n$ has
+negative real part there, as does its reciprocal. This contradicts
+the maximum modulus principle, which bounds the modulus inside a
+closed disk by its boundary maximum \cite{complex}.
+At the resulting point $w$ we have $w\ne0$ since $F(0)=a$, and
+$a-w\ne0$ since $a>1$. For $z=a-w$ direct logarithmic differentiation
+gives
+\[
+ wz\,\frac{p'(z)}{p(z)}
+ =-z+w\sum_i\left(1+\frac{b_i}{z-b_i}\right)=nw-F(w)=0 .
+\]
+All factors in $p(z)$ are nonzero. Thus $z$ is a critical point
+with $|a-z|<1$, a contradiction.
+\end{proof}
+
+\subsection{Quartics and three reciprocal directions}
+
+We now take $n=4$. Suppose the configuration is neither of the two
+types in the proposition. Put
+\[
+ x=(b_1-a)^{-1},\quad y=(b_2-a)^{-1},\quad z=(b_3-a)^{-1},
+ \qquad u=|x|,\quad v=|y|,\quad w=|z| .
+\]
+We shall use three bounds on $u,v,w$, followed by two bounds on
+linear combinations of $x,y,z$.
+
+\paragraph{Bounds for the radii.}
+The distance from $a$ to any other root $b$ is at most four by
+the budget $a+\sum_i|b_i|=4$. For a lower bound on that distance,
+integrate $p'$ from $a$ to $b$ and divide by $(b-a)p'(a)$. This gives
+\[
+ 0=\int_0^1\prod_{j=1}^3
+      \left(1-\frac{b-a}{\zeta_j-a}t\right)\,dt.
+\]
+This integral is a symmetric multi-affine polynomial in the three
+fractions. All three have modulus at most $|b-a|$, so by
+Lemma~\ref{lem:gws} its diagonal vanishes at some $\xi$ with
+$|\xi|\le |b-a|$. The diagonal is $[1-(1-\xi)^4]/(4\xi)$ for
+$\xi\ne0$ and is one at zero. Its zeros are $2,1+i,1-i$.
+Thus $|b-a|\ge\sqrt2$. We only need the weaker lower bound one. Consequently
+\begin{equation}\label{sm:radii}
+               \tfrac14\le u,v,w\le 1.
+\end{equation}
+By Lemma~\ref{sm:nearby}, one distance, say $|b_1-a|$, is at most
+two. Then
+\[
+ |b_2-a|+|b_3-a|\le4+a-|b_1|\le4+|b_1-a|\le6.
+\]
+Using $1/B+1/C\ge4/(B+C)$ for the two positive distances
+$B=|b_2-a|$, $C=|b_3-a|$, we get
+\begin{equation}\label{sm:sum}
+             S:=u+v+w\ge\tfrac12+\tfrac23=\tfrac76 .
+\end{equation}
+This bound is invariant under any subsequent reordering.
+
+\paragraph{Two projections from the critical points.}
+Write $t_j=1/(\zeta_j-a)$, so $|t_j|\le1$. Differentiate
+$p(a+T)/p'(a)=T(1-xT)(1-yT)(1-zT)$ and compare with
+$p'(a+T)/p'(a)=\prod_j(1-t_jT)$ to obtain
+\[
+ \sum_j t_j=2(x+y+z),\qquad
+ \sum_{i<j}t_it_j=3(xy+xz+yz),\qquad
+ t_1t_2t_3=4xyz .
+\]
+Thus $4uvw\le1$. Also $d_a\ge1$ and \eqref{sm:threshold} give
+\[
+          |x+y+z|=\tfrac32|\mu|\le57/40.
+\]
+For the second bound expand
+\[
+ \sum_j t_j-\overline{\left(\sum_{i<j}t_it_j\right)}t_1t_2t_3
+    =\sum_{\rm cyc}t_1(1-|t_2t_3|^2),
+\]
+where the sum runs over the three cyclic orders of the indices.
+Set $A_j=|t_j|^2$. The triangle inequality and
+$2|t_j|\le 1+A_j$ bound the modulus on the right by
+\[
+ \frac12\sum_{\rm cyc}(1+A_1)(1-A_2A_3)
+ =2(1-A_1A_2A_3)-\tfrac12\prod_j(1-A_j)
+ \le2(1-A_1A_2A_3).
+\]
+Substituting the three coefficient identities and dividing by two gives
+\begin{equation}\label{sm:schur}
+ |x(1-6v^2w^2)+y(1-6u^2w^2)+z(1-6u^2v^2)|
+ \le1-(4uvw)^2 .
+\end{equation}
+
+\paragraph{Choosing a common direction.}
+Write $X=x/u$, $Y=y/v$, $Z=z/w$, regarding the complex plane as a
+real Euclidean plane with dot product $X\cdot Y=\Re(X\overline Y)$.
+Reorder so $c=X\cdot Z$ is the smallest of the three pairwise dot
+products. Set $h=|X+Z|/2$, so $c=2h^2-1$. Pairing the roots in the
+budget gives
+\[
+ \frac{|x-z|}{uw}+\frac1v=|b_1-b_3|+|a-b_2|\le4.
+\]
+Squaring $v|x-z|\le(4v-1)uw$ and using
+$|x-z|^2=(u-w)^2+4uw(1-h^2)$ yields
+\begin{equation}\label{sm:chord}
+ 4uwv^2(1-h^2)\le (4v-1)^2u^2w^2-v^2(u-w)^2.
+\end{equation}
+As $uw\le1/(4v)$, dropping the last term gives
+\[
+ 8v^3(1-c)\le (4v-1)^2\le \frac{256}{27}v^3 .
+\]
+The last inequality follows from
+$256v^3-27(4v-1)^2=(4v-3)^2(16v-3)\ge0$. In particular
+$c\ge-5/27>-1/2$, so $h>0$.
+
+Project onto the unit bisector $(X+Z)/(2h)$. The projections of
+$X$ and $Z$ are $h$. We claim that the projection $L$ of $Y$ is
+at least $h$. To see this, put $p_1=X\cdot Y$, $p_2=Y\cdot Z$.
+The matrix of pairwise dot products of the three vectors has zero
+determinant because they lie in a real plane. Expanding gives
+$p_1^2+p_2^2+c^2-2p_1p_2c=1$. Hence
+\[
+ (p_1+p_2-1-c)(p_1+p_2+1-c-2c^2)
+   =2(1+c)(p_1-c)(p_2-c).
+\]
+The right side is nonnegative by the choice of $c$. If $c<1$,
+the second factor is at least $(1-c)(1+2c)>0$. It follows that
+$L=(p_1+p_2)/(2h)\ge(1+c)/(2h)=h$. If $c=1$ all three
+directions coincide and the assertion holds as well.
+The two norm bounds now give
+\begin{align}
+ h(u+w)+Lv&\le57/40,\label{sm:proj1}\\
+ h\big(u(1-6v^2w^2)+w(1-6u^2v^2)\big)+Lv(1-6u^2w^2)
+   &\le1-(4uvw)^2.\label{sm:proj2}
+\end{align}
+
+\paragraph{Small angular separation.}
+Suppose $h\ge H:=47/50$. Then \eqref{sm:proj1} gives
+$S\le 57/(40H)<38/25$. Each pair of radii has sum at most
+$38/25-1/4=1.27$, so its product is at most $(1.27/2)^2<.405$.
+Since $6(.405)^2<1$, all three coefficients multiplying the
+projections in \eqref{sm:proj2} are nonnegative. Write
+$B=uvw$ and $Q=uv+vw+wu$. Using $h,L\ge H$ we obtain
+\[
+ 1\ge H(S-6BQ)+16B^2
+     \ge H(S-2S^5/27)+16S^6/729 .
+\]
+Indeed $3Q\le S^2$ by summing squares of differences and
+$27B\le S^3$ by the arithmetic-geometric mean inequality.
+After replacing $Q$ by $S^2/3$ the difference between the middle
+and right expressions factors as
+\[
+ (S^3/27-B)\big(2HS^2-16(S^3/27+B)\big)\ge0 ,
+\]
+where $32S/27<2H$ gives the second sign.
+
+In fact the rightmost expression exceeds one. Put $t=S-7/6$.
+By \eqref{sm:sum}, $0\le t<1/2$. In the expansion of
+$H(S-2S^5/27)+16S^6/729-1$, only the quadratic and cubic
+coefficients are negative. Using $t^2\le t/2$, $t^3\le t/4$
+for those terms and dropping powers of order four and higher gives
+the positive lower bound
+\[
+              \frac{128731}{85030560}+\frac{6355579}{23619600}t.
+\]
+
+\paragraph{Eliminating the third radius.}
+It remains to consider $0<h\le H$. Put $s=\sqrt{uw}$.
+Then $s,v\in[1/4,1]$, and \eqref{sm:chord} and $4uvw\le1$ give
+\begin{equation}\label{sm:sv}
+ 4v^2(1-h^2)\le (4v-1)^2s^2,\qquad 4vs^2\le1.
+\end{equation}
+For any $T\ge\max(1,6s^2v^2,6s^4)$, add $T-1$ times
+\eqref{sm:proj1} to \eqref{sm:proj2}. The left side becomes
+$h(u+w)(T-6s^2v^2)+Lv(T-6s^4)$.
+Both coefficients are now nonnegative, so $u+w\ge2s$ and $L\ge h$
+give
+\begin{equation}\label{sm:combined}
+ h\big(2s(T-6s^2v^2)+v(T-6s^4)\big)
+ \le 1-(4vs^2)^2+\tfrac{57}{40}(T-1).
+\end{equation}
+
+\paragraph{A two-variable check.}
+On a closed rectangle $[a_1,a_2]\times[b_1,b_2]$ in the $(s,v)$
+square, with these letters now denoting interval endpoints, define
+\[
+ \begin{aligned}
+ T&=\max(1,6a_2^2b_2^2,6a_2^4),\\
+ A&=2a_1(T-6a_2^2b_2^2)+b_1(T-6a_2^4),\\
+ B&=57T-17-640b_1^2a_1^4,\qquad
+ D=4b_2^2-a_2^2(4b_2-1)^2 .
+ \end{aligned}
+\]
+The coefficient of $h$ in \eqref{sm:combined} is at least $A\ge0$
+and the right side at most $B/40$. Thus $40hA\le B$.
+In \eqref{sm:sv}, divide by $4v^2$ and use that $4-1/v$ is
+nonnegative and increasing. This gives $D\le4b_2^2h^2$.
+Since $B\ge40hA\ge0$, the two bounds imply
+$(40A)^2D\le(80b_2hA)^2\le(2b_2 B)^2$, even if $D\le0$.
+Thus three necessary inequalities are
+\[
+ 4b_1a_1^2\le1,\qquad D\le4b_2^2H^2,\qquad
+ (40A)^2D\le (2b_2 B)^2.
+\]
+We give the entire finite check below. Start at $[1/4,1]^2$ and
+bisect both sides whenever none of the three necessary inequalities
+fails. To show explicitly how the denominators cancel, use
+$N=2048$ and input integers $a,b,c,d$ for $N a_1,N a_2,N b_1,N b_2$.
+In the following pseudocode the four quantities $T,A,B,D$ have
+been multiplied by $N^4,N^5,N^6,N^4$ respectively.
+\begin{verbatim}
+verify(a,b,c,d,k):
+    T = max(N^4, 6*b^2*d^2, 6*b^4)
+    A = 2*a*(T-6*b^2*d^2) + c*(T-6*b^4)
+    B = 57*N^2*T - 17*N^6 - 640*c^2*a^4
+    D = 4*d^2*N^2 - b^2*(4*d-N)^2
+    if 4*c*a^2 > N^3: return true
+    if 50^2*D > 47^2*4*d^2*N^2: return true
+    if (40*A)^2*D > (2*d*B)^2: return true
+    if k == 0: return false
+    i = (a+b)/2
+    j = (c+d)/2
+    return verify(a,i,c,j,k-1) and verify(a,i,j,d,k-1)
+       and verify(i,b,c,j,k-1) and verify(i,b,j,d,k-1)
+\end{verbatim}
+Here the caret denotes exponentiation. The call
+$\mathrm{verify}(512,2048,512,2048,9)$ returns true.
+All midpoints used in the recursion are integral since the initial side length is
+$1536=3\cdot 2^9$. The numbers of rectangles discarded at the
+successive depths $2$ through $9$ are
+\[
+ 4,\quad 12,\quad35,\quad121,\quad572,\quad1380,\quad4918,\quad2280.
+\]
+There are no unresolved rectangles. The Lean theorem
+\texttt{QuarticBisect.confirmed} verifies the same recursion, with
+the first subdivisions written as separate lemmas. Since each
+rectangle is covered by its four closed children, a successful call
+proves exclusion by induction on $k$. This completes the quartic case.
+
+\subsection{The remaining quintics and sextics}\label{sm:check}
+
+For $m=4,5$ we can now use the integral comparison \eqref{eq:goal}.
+We spell out its domain, since the radius bounds for the higher
+degrees need not hold here. By Lemma~\ref{sm:nearby} we have
+$a\le(m+3)/2$. Also $a>1/4$. Indeed, if $a\le1/4$,
+\eqref{eq:aa} gives
+\[
+ m+1\le\left(\frac{m+1+(m-1)/4}{m}\right)^m.
+\]
+The right side equals $(23/16)^4<5$ or $(7/5)^5<6$, respectively.
+In view of \eqref{sm:threshold} and \eqref{eq:box}, the three real
+coordinates of the remaining problem satisfy
+\[
+ \tfrac14<a\le(m+3)/2,\qquad
+ 0\le l,I\le.94,\quad l^2+I^2\le .94^2,\quad a(l^2+I^2)\le 2l .
+\]
+Here $\mu=l+iI$ again denotes the unscaled mean of $q_j$ and we
+have used $|\mu|\le R$. The initial intervals for $a$ are
+\[
+ [i/5,(i+1)/5]\cap[1/4,(m+3)/2],\qquad
+ 1\le i\le\begin{cases}17&m=4,\\19&m=5.\end{cases}
+\]
+Their closed union includes the right endpoint even for $m=5$,
+where $5a$ can equal $20$.
+
+For each initial interval the method of Section~\ref{sec:primitive-check}
+subdivides its product with $[0,.94]^2$. A box whose lower bounds on
+$a,l,I$ and upper bound on $l$ already violate one of the two disk
+constraints can be discarded. On every other terminal box a signed
+quadrature rule gives a lower bound on the integral in \eqref{eq:goal}
+that contradicts its upper bound. The verification in that section uses
+only the displayed constraints and the common normalized hypotheses.
+Its counts for this range are
+\[
+\begin{array}{c|r|r|r}
+ n&\text{initial boxes}&\text{disk exclusions}&\text{quadrature exclusions}\\\hline
+ 5&17&215&7758\\
+ 6&19&359&6275
+\end{array}
+\]
+This accounts for the entire range, with no requirement that a zero or
+a critical point occur only once in the nonselected lists.
+
+\begin{proof}[Conclusion of Proposition~\ref{sm:main}]
+We have excluded $d_a\ge\sigma_1(p)$ whenever the roots have at least
+three distinct locations and do not form a regular polygon. The
+two-location calculation gives equality at the simple selected root.
+For a regular polygon, the center minimizes the sum of distances by
+convexity and rotational symmetry, and all critical points coincide
+with this center. Hence equality holds there as well.
+\end{proof}
+
+\section{A selected root far from the median}\label{sec:newouter}
+
+Return to the median coordinates of Section~\ref{sec:normal}. The
+polynomial $p$ is monic, $\sum_i |b_i|=n$, the selected zero $a\ge0$
+is simple, and $|a-\zeta_i|\ge1$ for the $m=n-1$ critical points.
+We shall use only these conditions. In particular the following
+exclusion allows equality in the last inequality.
+
+\begin{theorem}\label{th:ranks7}
+If $n\ge7$, either $a=n$ and the other roots all vanish, or $a<a_0$,
+where
+\[
+\begin{array}{c|cccccccc}
+ n&7&8&9\text{--}15&16\text{--}19&20\text{--}22&23\text{--}24&25\text{--}29&\ge30\\ \hline
+ a_0&3.40&3.50&4&4.20&4.40&4.45&5.10&m/6 .
+\end{array}
+\]
+\end{theorem}
+
+The rest of this section proves the theorem. If the other roots all
+vanish, the budget gives $a=n$, and $p'(z)=nz^{n-2}(z-(n-1))$.
+Otherwise Lemma~\ref{sm:nearby} gives $a\le (m+3)/2$.
+Suppose from now on that $a_0\le a\le(m+3)/2$.
+We will estimate the same integral in opposite directions.
+Its value is small because of the product of the original roots.
+To obtain a lower bound, we keep the critical factors nearest to
+$a$ and replace the rest by their mean. The first variation at the
+mean vanishes, so a quadratic bound controls the error.
+
+\subsection{Separating the critical factors}
+
+Order the distances $d_i=|a-\zeta_i|$ increasingly, allowing ties. Put
+$R_i=|\zeta_i|$ and $x_i=1-aq_i=-\zeta_i/(a-\zeta_i)$, so
+$|x_i|=R_i/d_i$. By Lemma~\ref{lem:compression} we have
+$\sum_i R_i\le m$. The derivative at $a(1-t)$ divided by its value
+at $a$ is $\prod_i(1-t+tx_i)$. Thus
+\begin{align}
+ Z&=n\int_0^1\prod_{i=1}^m(1-t+tx_i)\,dt
+   =-\frac{np(0)}{ap'(a)},\notag\\
+ |Z|&\le M:=a_0^{-\lfloor m(a_0-2)/(a_0-1)\rfloor}
+                \left(\frac{n-a_0}{m}\right)^m .\label{far:origin}
+\end{align}
+Indeed, $|p'(a)|=n\prod d_i$ and the arithmetic-geometric mean
+inequality on the other roots gives $|p(0)|/a\le((n-a)/m)^m$.
+For $1\le d_i\le a$ the graph of $\log$ lies above its chord, so
+\[
+ \log d_i\ge\frac{d_i-1}{a-1}\log a
+ \ge\left(1-\frac{R_i}{a-1}\right)\log a.
+\]
+The last lower bound is also valid for $d_i>a$. Sum in $i$ and use
+that $(a-2)/(a-1)$ and $\log a$ are positive and increasing for $a>2$.
+Taking the integer part of the exponent weakens the bound and leaves
+$M$ rational.
+
+Choose a separator $1<T\le a-1$ and a rank $k$ such that $d_i\le T$
+for $i\le k$ and $d_i\ge T$ on the remaining set $I$ of
+$h=m-k\ge3$ indices. The rank counts the factors we keep. We allow
+$k=0$. Write
+\[
+ U=m-\sum_{i\le k}R_i,\quad
+ \omega=U/T,\quad \rho=\omega/h,\quad
+ \xi=\frac1h\sum_{i\in I}x_i,\quad V=\sum_{i\in I}|x_i-\xi|^2 .
+\]
+Since $R_i\ge a-T\ge1$ for $i\le k$, we have
+\[
+ 0\le\sum_{i\in I}R_i\le U\le m-k(a-T)\le h,\qquad
+ \sum_{i\in I}|x_i|\le\omega,\qquad |\xi|\le\rho<1 .
+\]
+Let $W$ bound the mean of $|x_i|$ over the first $k$ positions.
+We may take $W=(m-U)/k$ for $k>0$ since $d_i\ge1$. Take $W=0$ for
+$k=0$ and interpret zeroth powers as one.
+
+Replace the $x_i$ on $I$ by $\xi$ to obtain an integral $Z_0$.
+Then change its upper endpoint from $1$ to $1/(1-\xi)$ to obtain $Z_*$.
+The integrand is a polynomial, so its integral between two complex
+points is the difference of the values of a polynomial antiderivative,
+regardless of the path. Take bounds
+$0<\delta_-\le |1-\xi|\le\delta_+$, for instance $1-\rho,1+\rho$.
+On the joining segment $t=1+s\xi/(1-\xi)$, $0\le s\le1$, each of the
+$h$ equal factors is $(1-s)\xi$. The other factors have endpoint
+values $x_i$ and $(x_i-\xi)/(1-\xi)$. Convexity of the modulus bounds
+their mean by the larger of $W$ and $(W+\rho)/\delta_-$.
+Using the arithmetic-geometric mean inequality, the length bound
+$\rho/\delta_-$, and $\int_0^1(1-s)^h\,ds=1/(h+1)$ gives
+\begin{equation}\label{ext:connector}
+ |Z_*-Z_0|\le C:=\frac{n\rho^{h+1}}{(h+1)\delta_-}
+           \max\left(W,\frac{W+\rho}{\delta_-}\right)^k .
+\end{equation}
+In $Z_*$ set $v=(1-\xi)t$ along the straight path from zero.
+With $z_i=aq_i/(1-\xi)$ this gives
+\begin{align*}
+ Z_*&=\frac{n}{(h+1)(1-\xi)}\,\mathcal B(z_1,\ldots,z_k),\\
+ \mathcal B(z_1,\ldots,z_k)&=(h+1)\int_0^1(1-v)^h\prod_{i\le k}(1-vz_i)\,dv .
+\end{align*}
+Its diagonal $B(z)=\mathcal B(z,\ldots,z)$ has coefficients $b_j$.
+Repeated integration by parts gives
+$\int_0^1v^j(1-v)^h\,dv=j!h!/(j+h+1)!$. Expanding $(1-vz)^k$ therefore yields
+\[
+ b_0=1,\qquad b_{j+1}=-b_j\frac{k-j}{h+2+j}\quad(0\le j<k).
+\]
+For $k=0$ the constant value is one.
+
+\paragraph{The comparison to be checked.}
+By Lemma~\ref{lem:gws}, the range of the symmetric multi-affine
+polynomial $\mathcal B$ on any common closed disk for its arguments is
+the range of $B$ on that disk. Suppose we can prove
+$|\mathcal B|\ge P_0>0$ on the required arguments and $|Z-Z_0|\le E_0$.
+Then $nP_0/((h+1)\delta_+)\le |Z_*|\le M+C+E_0$.
+Thus it suffices to certify
+\begin{equation}\label{ext:test}
+             (M+C+E_0)(h+1)\delta_+<nP_0 .
+\end{equation}
+
+\paragraph{The interpolation identity.}
+For $i\in I$ interpolate from $\xi$ to $x_i$ by
+$\xi+\theta(x_i-\xi)$, $0\le\theta\le1$. Leave the first $k$ factors
+fixed. If $F_\theta$ denotes the resulting product in the integral
+and a superscript $(i,j)$ omits two factors, then
+\begin{equation}\label{ext:pair}
+ \frac{\partial F_\theta}{\partial\theta}
+ =-\frac{\theta t^2}h
+    \sum_{\substack{i<j\\ i,j\in I}}(x_i-x_j)^2 F_\theta^{(i,j)},\qquad
+ \sum_{\substack{i<j\\ i,j\in I}}|x_i-x_j|^2=hV .
+\end{equation}
+Indeed, insert $x_i-\xi=h^{-1}\sum_{j\in I}(x_i-x_j)$ into the
+product rule. For $i<j$, the ordered terms combine to give the
+difference of the $j$th and $i$th factors, namely $\theta t(x_j-x_i)$,
+times $t(x_i-x_j)F_\theta^{(i,j)}/h$. This argument also works if a
+factor vanishes. The second identity follows by expanding both sides
+to $h\sum_{i\in I}|x_i|^2-|\sum_{i\in I}x_i|^2$.
+Integrating the derivative in $\theta$ and then multiplying its
+$t$-integral by $n$ gives $Z-Z_0$.
+
+\subsection{A single separator for $m\ge80$}\label{sec:largeext}
+
+Take $T=4$ and retain all critical points with $d_i\le4$.
+Since $a\ge m/6$, we have $k(a-4)\le m$ and
+$9(1/6-4/80)>1$, whence $k\le8$ and $h\ge72$.
+Use $\delta_-=1-\rho$, $\delta_+=1+\rho$, with $\rho\le1/4$.
+Both $M$ and $C$ are less than $10^{-4}$. Indeed $M\le13^{-40}$
+since $a_0\ge13$ and $(a_0-2)/(a_0-1)\ge1/2$. In
+\eqref{ext:connector} use $W\le m$ and $h+1\ge m-7$ to get
+\[
+ C\le\frac{m+1}{m-7}\,4^{-(m-7)}
+ \frac43\left(\tfrac43(m+\tfrac14)\right)^8 .
+\]
+The right side at $m=80$ is less than $2\cdot 4^{-73}(4/3)107^8$,
+and the ratio of successive values is at most $(1+1/80)^8/4<1$.
+
+Set $u=U/m$. Thus $0\le u\le1-k(1/6-4/80)$ and $\omega=mu/4$.
+The sum of the interpolated endpoint moduli on $I$ is bounded by
+$(1-\theta)h|\xi|+\theta\sum_{i\in I}|x_i|\le\omega$.
+For the $h-2$ factors remaining on $I$ in \eqref{ext:pair},
+the product of moduli is therefore at most
+\[
+ \left(1-t+\frac{\omega t}{h-2}\right)^{h-2}
+ \le e^{-(h-2-\omega)t}\le e^{-mHt},
+ \qquad H=1-(k+2)/80-u/4>0 .
+\]
+For the first $k$ factors use $(1+Wt)^k$. Integration of $\theta$
+contributes $1/2$, so
+\[
+ |Z-Z_0|\le E_0:=\frac{n\omega^2}2
+     \int_0^\infty t^2(1+Wt)^k e^{-mHt}\,dt ,
+\]
+where we used $V\le\sum_{i\in I}|x_i|^2\le\omega^2$ and extended
+a nonnegative majorant. Expand the binomial and integrate by parts
+to obtain $(j+2)!/(mH)^{j+3}$ for the integral of $t^{j+2}e^{-mHt}$.
+Since $(h+1)/m\le81/80$ and $W\le m(1-u)/\max(k,1)$,
+\[
+ \frac{(h+1)\delta_+}n E_0
+ \le \frac{81}{80}\,\frac54
+ \left(\frac u4\right)^2
+ \sum_{j=0}^k\binom kj\frac{(j+2)!}{2H^{j+3}}
+ \left(\frac{1-u}{\max(k,1)}\right)^j
+ < \frac14 .
+\]
+For the last inequality one may check the 256 intervals
+$[i/256,(i+1)/256]$ for each $0\le k\le8$. Skip an interval
+when $60i+256\cdot7k>256\cdot60$. Otherwise use its left endpoint
+in $1-u$ and its right endpoint in $u^2$ and $H$.
+All denominators are positive. The calculation in
+\texttt{FarSplitTree} and \texttt{FarSplitCheck} checks the same
+rational comparison by bisection to depth eight, accepting an entire
+interval as soon as its endpoint bound works.
+
+\paragraph{A disk independent of the unused budget.}
+For $k\ge1$ all $|z_i|\le mr$, where
+\[
+ r=\min\left\{\frac{1+(4k-3)/80}{k},\frac{83}{120}\right\}.
+\]
+Indeed $ka\le m-U+d_1+4(k-1)$. Dividing by $d_1\ge1$ gives
+$ka/d_1\le m-U+4k-3$. Also
+$\rho=u/(4(1-k/m))\le u/(4(1-k/80))$. Consequently
+\[
+ \frac{|z_i|}m\le
+ \frac{1+(4k-3)/80-u}{k(1-u/(4(1-k/80)))}.
+\]
+This is bounded by its value at $u=0$ since
+$1+(4k-3)/80\le4(1-k/80)$. The other bound follows from
+$a\le(m+3)/2$ and $1-\rho\ge3/4$.
+
+\paragraph{A polynomial inequality for the entire range $m\ge80$.}
+We prove $|B(z)|\ge27/100$ on $|z|\le mr$ for every $1\le k\le8$.
+For $|z|<mr$ write
+\[
+ w=\frac{mr-z}{mr+z}=\alpha+i\beta,\qquad
+ \alpha=\frac{(mr)^2-|z|^2}{|mr+z|^2}>0,\qquad
+ z=-mr\,\frac{w-1}{w+1}.
+\]
+This fractional linear change of variable replaces the disk by a
+half-plane. Set $y=m-80$ and $t=\beta^2$. Write $r=p_*/q_*$, taking
+$(p_*,q_*)=(83,120)$ when $k=1$ and $(77+4k,80k)$ otherwise.
+From the recurrence for $b_j$ the ratio of successive terms in
+$B(z)$, whenever defined, is
+\[
+ \frac{p_*m(k-j)(w-1)}{q_*(h+2+j)(w+1)} .
+\]
+To handle a vanishing numerator as well, set $F_0=G_0=J_0=1$
+and for $j=0,\ldots,k-1$ compute
+\begin{align*}
+ J_{j+1}&=p_*m(k-j)(w-1)J_j,\\
+ G_{j+1}&=q_*(h+2+j)(w+1)G_j,\\
+ F_{j+1}&=q_*(h+2+j)(w+1)F_j+J_{j+1}.
+\end{align*}
+By induction $G_j\ne0$, $J_j/G_j=b_jz^j$, and
+$F_j/G_j=\sum_{\ell=0}^j b_\ell z^\ell$. Thus we need
+\begin{equation}\label{far:poly}
+ 10000|F_k|^2-729|G_k|^2\ge0.
+\end{equation}
+Every complex expression in this recursion is of the form
+$u+i\beta v$ with $u,v$ integer polynomials in $\alpha,y,t$.
+Multiplication by $w\pm1$ sends the pair $(u,v)$ to
+$((\alpha\pm1)u-tv,u+(\alpha\pm1)v)$. The squared modulus is
+$u^2+tv^2$. These rules specify the polynomial on the left of
+\eqref{far:poly} using only integer additions and multiplications.
+
+To see why it is positive or zero, collect the coefficients of
+$\alpha^i y^j$, with $0\le i,j\le2k$. Each coefficient is a
+polynomial $f(t)$ to be tested on $t\ge0$. The following recursive
+test will also be used for the smaller ranks. Accept a polynomial
+with nonnegative coefficients immediately. Otherwise require
+$f(0)\ge0$ and apply the same test to
+\[
+ f(1+s),\qquad (1+s)^d f(1/(1+s)),\qquad s\ge0,
+\]
+where $d$ is the degree or any upper bound for it. The two substitutions
+cover $[1,\infty)$ and $(0,1]$, respectively, and the factor clearing
+denominators is positive. To compute the second list of coefficients
+one reverses the list of length $d+1$ before shifting. For a shift of
+$f(t)=\sum a_i t^i$ the coefficient of $s^j$ is
+$\sum_{i\ge j}\binom ij a_i$. At a specified maximum depth require
+the immediate test. This procedure checks the following data for
+\eqref{far:poly}.
+\[
+\begin{array}{c|rrrrrrrr}
+ k&1&2&3&4&5&6&7&8\\ \hline
+ \text{polynomials tested}&9&25&49&81&121&169&225&289\\
+ \text{accepted immediately}&9&20&42&63&99&125&165&219\\
+ \text{maximum depth}&0&6&2&2&1&1&2&3
+\end{array}
+\]
+Thus all coefficients in $\alpha,y$ are nonnegative for $t\ge0$.
+This proves \eqref{far:poly} since $\alpha,y\ge0$. Continuity of
+$B$ includes the entire boundary of the disk.
+
+For clarity, the coefficient tables in \texttt{FarPolyTable1} through
+\texttt{FarPolyTable8} are checked against the displayed recurrence.
+Here is why a single integer evaluation suffices to verify each table.
+Put $b=2^{344}$, $Y=b^{18}$, $A=Y^{19}$ and let $D$ be the difference
+of the two polynomials in $\alpha,y,t$. The checker verifies
+$D(A,Y,b)=0$. Writing $|D|_{\rm coeff}$ for the polynomial obtained
+by taking the absolute value of each coefficient, it also verifies
+\[
+ |D|_{\rm coeff}(1,Y,b)<A,\quad
+ |D|_{\rm coeff}(1,1,b)<Y,\quad
+ |D|_{\rm coeff}(1,1,1)<b .
+\]
+One can bound these three numbers directly by replacing each addition
+or subtraction in the arithmetic with addition of upper bounds and
+each multiplication with multiplication of upper bounds. If an
+integer polynomial vanishes at an integer $N>1$ and each coefficient
+has absolute value less than $N$, its constant term is a multiple of
+$N$ and hence zero. Dividing out the variable and repeating proves
+all coefficients zero. Apply this argument successively in $\alpha,y,t$
+at $A,Y,b$. The three inequalities justify each application.
+The modules \texttt{FarPolyPack} and \texttt{FarPolyDigits} formalize
+this calculation. Direct polynomial expansion gives the same test.
+
+When $k=0$ we have $\mathcal B=1$. In every case the disk reduction
+therefore permits $P_0=27/100$. Since $(h+1)\delta_+/n\le5/4$ and
+$1/4+(5/4)\cdot2\cdot10^{-4}<27/100$, \eqref{ext:test} holds for
+all $m\ge80$.
+
+\subsection{The separator table for $6\le m\le79$}
+
+Use a nonincreasing list $t_0,\ldots,t_L$ in $(1,a_0-1]$ with
+$L(a_0-t_L)>m$ and $L+2\le m$. Choose the largest $1\le k\le L$
+with $d_k\le t_k$, or choose $k=0$ if no such index exists.
+The case $k=L$ would force $\sum_{i\le L}R_i\ge L(a_0-t_L)>m$.
+Thus $k<L$, $h=m-k\ge3$ and $d_{k+1}>t_{k+1}$.
+Set $T=\max(d_k,t_{k+1})$ for $k>0$ and $T=t_1$ for $k=0$.
+Then $t_{k+1}\le T\le t_k$ and $d_{k+1}\ge T$.
+In particular, if $T>t_{k+1}$ then $d_k=T$.
+The following table gives the list in hundredths, with $t_0=t_1=t_2$
+as shown in the second column.
+\[
+\begin{array}{r|r|l@{\qquad}r|r|l}
+ n&100t_0&100(t_3,\ldots,t_L)& n&100t_0&100(t_3,\ldots,t_L)\\\hline
+ 7&240&155,105&16&320&304,231,158,120\\
+ 8&250&168,105&17&320&316,244,169,128\\
+ 9&300&220,140&18&320&320,257,180,136\\
+10&300&232,153&19&320&320,270,191,115\\
+11&300&244,145&20&340&340,283,202,120\\
+12&300&256,179,114&21&340&340,296,213,160,112\\
+13&300&268,192,125&22&340&340,309,224,175,112\\
+14&300&280,205,136&23,24&345&345,341,247,170,120,102\\
+15&300&292,218,115&25&400&400,357,259,195,125,102
+\end{array}
+\]
+For $26\le n\le29$ put $j=n-25$ and use the list
+\[
+ 400,400,400,400,360,\min(280,259+12j),195+9j,125+5j,102.
+\]
+For $30\le n\le80$ use $375,375,375,375,355,320,260,189,119,102$.
+All lists here are divided by 100.
+
+The table conditions are rational comparisons, verified in
+\texttt{FarFiniteTable}. We call a pair $(m,k)$ admissible if
+$6\le m\le79$, $0\le k<L$ and $k(a_0-t_k)\le m$.
+The last condition follows from the first $k$ radii. Counting from
+the table gives 544 pairs, of which 74 have rank zero and 74 have
+rank one.
+
+\subsection{Direct bounds at ranks zero and one}
+
+If the $h$ unretained factors have $\sum_{i\in I}|x_i|\le h r$,
+then for $0\le t\le1$
+\begin{equation}\label{far:pure}
+ \left|\prod_{i\in I}(1-t+tx_i)-(1-t)^h\right|
+ \le(1-t+tr)^h-(1-t)^h .
+\end{equation}
+Indeed expansion removes the constant term in the $x_i$. Bounding
+each other term in modulus replaces $x_i$ by $|x_i|$, after which
+the arithmetic-geometric mean inequality gives the result.
+
+\paragraph{Rank zero.}
+Here $T=t_1\ge12/5$. Take $h=m$ and $r=5/12$ in \eqref{far:pure}.
+Integration gives
+\[
+ |Z-1|\le \frac{1-r^{m+1}}{1-r}-1\le\frac57 .
+\]
+This contradicts \eqref{far:origin}, since $M\le1/27$ follows from
+$a_0\ge3$ and $m\ge6$.
+
+\paragraph{Rank one when $m\ge8$.}
+Now $h=m-1$, $T\ge3$ and $r=\rho\le1/3$. In particular
+$U\ge3(m-1)r$. Keep the first factor and set all the other $x_i$
+to zero. The resulting integral is $1+x_1/m$, by integrating
+$(1-t)^m$ and $t(1-t)^{m-1}$. Since $|x_1|\le m-U$ and
+$|m+x_1|=|m+1-aq_1|\ge m+1-a\ge(m-1)/2$,
+\[
+ |1+x_1/m|\ge \frac{\max((m-1)/2,U)}{m}.
+\]
+To bound the error, set $g=1-t+tr$ and $W=m-U$.
+Multiply \eqref{far:pure} by $n(1-t+tW)$ and integrate. Write
+$1-t+tW=g+(W-r)t$ in the $g^h$ term. For the moment
+$J=n\int_0^1 t g^{m-1}\,dt$ one has
+\[
+ 1/m\le J\le (1-r)^{-2}/m .
+\]
+The first bound follows by $g\ge1-t$ and the second by substituting
+$s=(1-r)t$ and extending to $s=1$. Bound $WJ$ above and $-rJ$
+above separately. Together with $n\int_0^1g^m\,dt\le1/(1-r)$,
+this gives
+\[
+ \left|Z-(1+x_1/m)\right|
+ \le\frac r{1-r}+\frac{m-U}m\big((1-r)^{-2}-1\big)-\frac rm .
+\]
+Subtract this bound from the preceding lower bound and multiply by
+$(1-r)^2$. With $c=(m-1)/m$ and $X=\max(1/2,3r)$ the result is at least
+\[
+ (1-r)^2(cX+(1-c)r)-r(1-r)-(1-3cr)r(2-r).
+\]
+This expression is increasing in $c$, since $X\ge r$ and $2-r>0$.
+At $c=7/8$ its value for $s=|r-1/6|$ is
+\[
+ \frac{13}{1728}+
+ \begin{cases}
+  71s/48+99s^2/16+5s^3/2,&r\le1/6,\\
+  11s/32+29s^2/16+s^3/8,&r\ge1/6.
+ \end{cases}
+\]
+Consequently $|Z|>1/200$, whereas $a_0\ge4$ gives
+$M\le 4^{-4}<1/200$. The two rank-one cases $m=6,7$ will follow
+from the sharper bound below.
+
+\subsection{Sharper bounds for the remaining ranks}
+
+\paragraph{The retained factors.}
+For $k>0$ let $J=1$ if $T>t_{k+1}$ and $J=0$ otherwise.
+We have
+\begin{align*}
+ D&:=\max(1,ka-m+U-(k-1)T)\le d_1,\\
+ E&:=\max(D,a-(m-U)/k,JT)\le d_k,\\
+ H&:=\max(0,k(a-1)-m+U,J(T-1))\le\sum_{i\le k}(d_i-1).
+\end{align*}
+Indeed $\sum_{i\le k}d_i\ge ka-m+U$ by the triangle inequality.
+For $D$ use $d_i\le T$ on the last $k-1$ of these positions.
+For $E$ the maximum is at least the mean. For $H$ use $d_i\ge1$.
+The terms involving $J$ use $d_k=T$ when $J=1$.
+Since $R_i\ge a-d_i$ for $i\le k$,
+\[
+ R_i(1-1/d_i)\ge (a/T-1)(d_i-1).
+\]
+Summing gives the improved choice
+$kW=m-U-(a/T-1)H\ge\sum_{i\le k}|x_i|$.
+
+Temporarily use $R,S$ for two disk radii in the arguments of
+$\mathcal B$. We may take
+\[
+ R=\delta_-^{-1}
+ \min\left(\frac aD,\frac{m+1-U+(k-1)T}{k}\right),\qquad
+ S=\min\left(R,\frac a{E\delta_-}\right).
+\]
+Then $|z_i|\le R$ for $i\le k$ and $|z_k|\le S$.
+The second entry in $R$ follows by dividing
+$ka\le D+m-U+(k-1)T$ by $kD$ and using $D\ge1$.
+
+Fix $z_k$ and apply Lemma~\ref{lem:gws} to the first $k-1$
+arguments. With $|z|\le R$ we obtain
+\[
+ \mathcal B=A(z)+z_kB_1(z),\qquad
+ B_1=B'/k,\qquad A=B-zB_1 .
+\]
+Indeed, at a diagonal point the $k$ partial derivatives are all
+$B'(z)/k$ by symmetry, and the dependence on the last argument
+is affine. When $k=1$ the formula holds with $A=1$ and
+$B_1=-1/(h+2)$.
+
+It suffices to check that $A$ has no zero on the closed disk and
+\begin{equation}\label{far:disk}
+ |A(z)|-S|B_1(z)|\ge P_0>0\qquad (|z|=R).
+\end{equation}
+Indeed, if $A+z_k B_1$ takes a value $c$ with $|c|<P_0$ on the
+disk, the quotient $(c-z_k B_1)/A$ takes the value one there but
+has modulus strictly less than one everywhere on the boundary.
+This contradicts the maximum modulus principle. For completeness,
+a rational function with no pole on a closed disk attains its maximum
+modulus on the boundary. Otherwise a nonconstant such function has
+a positive maximum at an interior point $z_0$. After dividing by its
+value there, its local expansion is $1+c_j(z-z_0)^j+O(|z-z_0|^{j+1})$
+with $c_j\ne0$ and $j\ge1$, by factoring the numerator of the
+difference from one. Choosing a direction in which $c_j(z-z_0)^j$ is
+positive real contradicts maximality for sufficiently small displacements.
+
+\paragraph{The remaining factors.}
+We refine the enclosure of $|1-\xi|$ by
+\[
+ 1-\min(\rho,Q/h)\le |1-\xi|\le1+\rho,\qquad
+ Q=\begin{cases} U/a& U<a,\\
+ \max(U/a,\tfrac12+(U^2-a^2)/(2T^2))&U\ge a .
+ \end{cases}
+\]
+To prove it, note that $|1-x_i|=a/d_i$ and $|x_i|=R_i/d_i$ give
+$2\Re x_i=1+(R_i^2-a^2)/d_i^2$. For $R_i\le a$ use
+$d_i\le a+R_i$ to obtain $\Re x_i\le R_i/(a+R_i)\le R_i/a$.
+If $p\ge1$ radii on $I$ exceed $a$ and have sum $s$, their contribution
+to $h\Re\xi$ is at most
+\[
+ \frac p2+\frac{s^2-pa^2}{2T^2}
+ \le \frac12+\frac{s^2-a^2}{2T^2},
+\]
+since $T\le a$. The rest contribute at most $(U-s)/a$. The derivative
+of this last sum of bounds with respect to $s$ is $s/T^2-1/a\ge0$
+for $s\ge a$. Substituting $s=U$ proves $h\Re\xi\le Q$ and therefore
+the stated enclosure.
+
+On any portion $[\delta_-,\delta_+]$ of that enclosure containing
+$|1-\xi|$, we have
+\[
+ V\le V_0:=p\sigma^2+(\omega-p\sigma)^2
+          -h\,\operatorname{dist}(1,[\delta_-,\delta_+])^2,\qquad
+ \sigma=1+a/T,\quad p=\lfloor\omega/\sigma\rfloor .
+\]
+Here $p$ denotes a local integer. Indeed $|x_i|\le\sigma$ on $I$.
+For nonnegative entries bounded by $\sigma$ with total at most $\omega$,
+the largest sum of squares is bounded by filling entries to the cap
+and allowing one remainder. To prove this, add entries if needed to
+reach total $\omega$. Given two entries $0<u\le v<\sigma$, move
+$\min(u,\sigma-v)$ from $u$ to $v$. This increases their sum of squares
+and makes one entry zero or full, so finitely many moves suffice.
+Finally $V=\sum_{i\in I}|x_i|^2-h|\xi|^2$, and the reverse triangle
+inequality gives $|\xi|\ge\big|1-|1-\xi|\big|$. The distance appearing
+above is $\max(0,\delta_--1,1-\delta_+)$. A negative $V_0$ excludes the
+whole portion.
+
+\paragraph{A sharper interpolation error.}
+The factors omitted in \eqref{ext:pair} are exactly the two whose
+difference is being squared. We use this dependence to improve the
+error bound. Put $\beta_i=|x_i|$, $\Omega=\sum_{i\in I}\beta_i$ and
+$b=(h-2)/h$. If $V=0$ all interpolated factors are constant in
+$\theta$, so the error is zero. Otherwise $\Omega>0$.
+For a pair $i<j$ on $I$ put $s_{ij}=(\beta_i+\beta_j)/\Omega$.
+The $h-2$ surviving factors on $I$ have sum of interpolated endpoint
+moduli at most
+\[
+ (1-\theta)(h-2)|\xi|+\theta(\Omega-\beta_i-\beta_j)
+ \le \Omega[b(1-\theta)+\theta(1-s_{ij})] .
+\]
+The arithmetic-geometric mean inequality therefore bounds
+$|F_\theta^{(i,j)}|$ by
+\[
+ (1-t+tW)^k
+ \left(1-t+\frac{t\Omega}{h-2}[b(1-\theta)+\theta(1-s_{ij})]\right)^{h-2}.
+\]
+In its binomial expansion, the bracket to the integer power $r\ge0$
+is convex in $s_{ij}\in[0,1]$, hence bounded above by its chord.
+Integrating the two endpoint values of this chord against
+$2\theta\,d\theta$ on $[0,1]$ gives respectively
+\[
+ c_r=\sum_{\ell=0}^r\binom r\ell
+ b^{r-\ell}(1-b)^\ell\frac2{\ell+2},\qquad
+ e_r=\frac{2b^r}{(r+1)(r+2)}.
+\]
+These follow by expanding $(b+(1-b)\theta)^r$ and integrating
+$b^r(1-\theta)^r$. In particular $c_r\ge e_r\ge0$.
+
+The weighted mean of $s_{ij}$ with weights $|x_i-x_j|^2$ is at least
+$1/h+V/\Omega^2$. Indeed, summing
+$\sum_{j\in I}|x_i-x_j|^2=h|x_i-\xi|^2+V$ gives
+\[
+ \sum_{\substack{i<j\\i,j\in I}}|x_i-x_j|^2(\beta_i+\beta_j)
+ =h\sum_{i\in I}\beta_i|x_i-\xi|^2+\Omega V
+ \ge hV^2/\Omega+\Omega V .
+\]
+For the inequality, use
+$V=|\sum_{i\in I}\overline{x_i}(x_i-\xi)|\le\sum_{i\in I}\beta_i|x_i-\xi|$
+and Cauchy--Schwarz with weights $\beta_i$. Divide by $\Omega hV$
+and use \eqref{ext:pair}.
+
+Now
+$n\int_0^1t^{2+i+r}(1-t)^{m-2-i-r}\,dt=1/\binom m{2+i+r}$
+by integration by parts. For $0\le i\le k$, $0\le r\le h-2$,
+define
+\[
+ f_{ir}=\frac{\binom ki\binom{h-2}r}{\binom m{2+i+r}}
+            W^i\left(\frac{\omega}{h-2}\right)^r.
+\]
+Integrating \eqref{ext:pair} with these bounds yields
+\begin{equation}\label{far:quadratic}
+ |Z-Z_0|\le \frac V2\sum_{i,r} f_{ir}
+       \left[c_r-(c_r-e_r)\left(\frac1h+\frac V{\omega^2}\right)\right].
+\end{equation}
+The computation first gives $\Omega$ in place of $\omega$.
+As $1/h+V/\Omega^2\le1$, every summand is nonnegative and can
+only increase upon replacing $\Omega$ by $\omega\ge\Omega$,
+or $W$ by an upper bound. When $\omega=0$ use zero error.
+
+For an explicit bound $E_0$ valid throughout a box, put
+$C_1=\sum f_{ir}c_r$, $C_2=\sum f_{ir}(c_r-e_r)$ and
+$D_1=C_1-C_2/h\ge0$. The right side is
+$V(D_1-C_2 V/\omega^2)/2$. Its maximum on $[0,V_0]$ occurs at
+$V_0$ when $C_2=0$, and at $\min(V_0,D_1\omega^2/(2C_2))$
+otherwise. This follows by completing the square. Maximizing over
+a larger variance interval is safe even if some of its points are
+unattainable.
+
+\subsection{Exact arithmetic and coverage}\label{sec:extaudit}
+
+We describe the finite comparisons explicitly. The accompanying Lean
+files supply the trees of cuts and the proposed numbers $P_0$.
+All acceptance tests can be performed with integers after clearing
+positive denominators.
+
+\paragraph{Testing the two polynomials on a disk.}
+For $k=1$, \eqref{far:disk} holds with $P_0=1-S/(h+2)$ whenever
+this is positive. For $k\ge2$ we first check that $f(z)=A(Rz)$ has
+no zero on $|z|\le1$. Clear the denominators of its real coefficients.
+Given a list $a_0,\ldots,a_d$ of coefficients in ascending order, let
+$f^\#(z)=\sum_{j=0}^d a_{d-j}z^j$. Require $|a_d|<|a_0|$, replace
+$f$ by $g=a_0 f-a_df^\#$ and remove the canceled last coefficient.
+Repeat until reaching a nonzero constant.
+
+Here is the justification for one step of this test, sometimes called
+a Schur reduction. Suppose $g$ is zero-free on the closed disk.
+Put $q=a_0 f^\#-a_df$. On the unit circle,
+$f^\#(z)=z^d\overline{f(z)}$, so $q(z)=z^d\overline{g(z)}$ there.
+The maximum modulus principle for $q/g$ gives $|q|\le|g|$ throughout
+the disk. Hence $a_0g+a_dq=(a_0^2-a_d^2)f$ never vanishes.
+Induction starting with the final constant proves the assertion.
+
+Next set $g(z)=B_1(Rz)$ and test the boundary margin. For $|z|=1$
+both $|f(z)|^2$ and $|g(z)|^2$ are real polynomials in $x=\Re z$.
+Indeed for $f$ one gets
+\[
+ U(x)=\sum_j a_j^2+2\sum_{i<j}a_i a_j T_{j-i}(x),
+ \qquad T_0=1,\quad T_1=x,\quad T_{r+1}=2xT_r-T_{r-1},
+\]
+using the original rational coefficients of $A(Rz)$.
+The recurrence follows from $z+\bar z=2x$ and $z\bar z=1$,
+so $T_r(x)=\Re(z^r)$. Write $V_1(x)$ for the polynomial from $g$.
+For $D_2=U-S^2V_1-P_0^2$, check that
+\[
+ D_2\ge0,\qquad D_2^2-4S^2P_0^2V_1\ge0\qquad(-1\le x\le1).
+\]
+These imply $D_2\ge2SP_0\sqrt{V_1}$ and hence
+$\sqrt U\ge P_0+S\sqrt{V_1}$. To test a polynomial $F$ of degree
+at most $d$ on $[-1,1]$, require $F(0)\ge0$ and apply the
+nonnegative half-line test of Section~\ref{sec:largeext} to
+$(1+s)^d F(\pm 1/(1+s))$ for both signs, allowing depth 30.
+This is the disk check in \texttt{FarPolarRank} and
+\texttt{FarRankCheck}.
+
+\paragraph{The three outer coordinates.}
+For each admissible pair under consideration, start with the box
+\[
+ a\in[a_0,(m+3)/2],\qquad T\in[t_{k+1},t_k],\qquad U\in[0,m].
+\]
+Write its current intervals as $[A,B]$, $[t,v]$, $[x,y]$ respectively.
+Here $A,B$ denote endpoints, independent of the polynomial notation.
+At every node, including a terminal node, make the replacements
+\[
+ y\gets\min(y,m-k(A-v)),\qquad
+ B\gets\min(B,(m-x)/k+v),\qquad
+ t\gets\max(t,A-(m-x)/k).
+\]
+All three follow from $U\le m-k(a-T)$. An empty box contains no
+configuration. When the tree requires a cut, bisect the coordinate
+corresponding to the largest of $3(B-A),6(v-t),y-x$, taking the first
+in a tie. Both children are closed and include the midpoint.
+
+\paragraph{Bounding the modulus on a box.}
+At each outer leaf compute $\omega=y/t$, $\rho=\omega/h$ and
+$\sigma=1+B/t$ as upper bounds. Use
+\[
+ Q=\max\left(\frac yA,\,
+  \begin{cases}
+  0,&y<A,\\[1pt]
+  \frac12+\dfrac{y^2-A^2}{2t^2},&y\ge A
+  \end{cases}\right).
+\]
+These choices bound the corresponding pointwise quantities since
+the second branch is needed only for $U\ge a$. Cover the closed
+interval
+$[1-\min(\rho,Q/h),\,1+\rho]$ for $|1-\xi|$ by the inner tree of
+midpoint bisections. On each leaf $[\delta_-,\delta_+]$, compute
+$V_0$ using these upper bounds for $\omega,\sigma$ and
+$p=\lfloor\omega/\sigma\rfloor$. The packing argument for the squares
+applies directly with the two larger constraints, so the exact
+pointwise floor need not be fixed on the box. A leaf may be discarded
+if $V_0<0$.
+
+\paragraph{The remaining portions.}
+Require $\delta_->0$. Use the formulas for $D,E,H,W,R,S$
+with the following substitutions, made before rounding.
+\begin{itemize}
+\item In $D,E,H$ use $A,x$ for $a,U$ and use $v$ for $T$ in
+$-(k-1)T$. Include the terms from $J=1$ only when $t>t_{k+1}$,
+using $t$ as their lower bound for $T$.
+\item In $kW$ use $m-x-(A/v-1)H$ with the lower bound just obtained
+for $H$. In $R,S$ use $B$ in the numerators involving $a$, use
+$m+1-x+(k-1)v$ in the second numerator of $R$, and use the lower
+bounds for $D,E$ in the denominators.
+\item In \eqref{ext:connector} use the resulting $W$ and the upper
+bound for $\rho$. For \eqref{far:quadratic} round $W$ up to the
+nearest multiple of $10^{-7}$ and use the rational upper bound
+$\omega=y/t$ without rounding. Compute $E_0$ by the quadratic
+maximization above.
+\item Round each of $R,S$ upwards to a multiple of $1/128$.
+These larger disks still contain the required arguments. Verify
+the proposed lower bound $P_0$ on them, then check
+\eqref{ext:test} with the upper endpoint $\delta_+$.
+\end{itemize}
+Each substitution follows from monotonicity in the stated
+nonnegative bounds. In particular $A/v-1>0$ since $v\le a_0-1$.
+The sums defining $C_1,C_2$ can be formed by exact rational arithmetic.
+For an integer implementation, if $b_1,b_2$ are the denominators of
+the rounded $W$ and of $\omega/(h-2)$, a common denominator is
+\[
+ m!\, h^{h-2} h!\, b_1^k b_2^{h-2}.
+\]
+Indeed $r\le h-2$ in both moment formulas, so $h!$ is divisible by
+every $\ell+2$ and every $(r+1)(r+2)$ required there.
+The equality of the integer and rational evaluations is proved in
+\texttt{FarPairFast}.
+
+\paragraph{Final enumeration.}
+For $k=1$, $m=6,7$, try the linear bound above using at most four
+successive inner cuts on a path. Whenever this fails, bisect the outer
+box as prescribed and start the inner test afresh on each child.
+Outer depth five suffices in both cases, as checked in
+\texttt{FarOriginOneCheck}.
+
+For $k\ge2$, the supplied tree gives an integer $j$ on each inner
+leaf. A zero requires the strict test $V_0<0$. A positive integer
+proposes $P_0=j/1{,}280{,}000{,}000$ and requires both the disk test
+and the strict comparison. Thus the numerical procedure that found
+$j$ is irrelevant to the proof. The data in the \texttt{FarPart}
+and \texttt{FarReplay} modules give the following counts.
+\[
+\begin{array}{c|rrr}
+ m&\text{pairs }(m,k)&\text{outer leaves}&\text{inner leaves}\\\hline
+ 6\text{--}7&4&745&1867\\
+ 8\text{--}14&18&729&1262\\
+ 15\text{--}23&41&1023&1960\\
+ 24\text{--}28&27&239&358\\
+ 29\text{--}79&306&1027&1402\\\hline
+ \text{total}&396&3763&6849
+\end{array}
+\]
+The maximum outer and inner depths are 19 and 4 respectively.
+The induction in \texttt{FarNearReplay} transfers the leaf inequalities
+to every point of each starting box. The list equality in
+\texttt{FarCoverage} verifies that all admissible pairs with $k\ge2$
+occur. Together with the two small ranks and the uniform argument for
+$m\ge80$, this proves Theorem~\ref{th:ranks7}.\hfill$\square$
+
+\section{A bound at a translated endpoint}\label{sec:endpoint}
+
+We again use the median coordinates of Section~\ref{sec:normal}.
+The normalization gives $\sum_i |b_i|=n$ and
+$\sum_j|\zeta_j|\le m$ by Lemma~\ref{lem:compression}.
+We may conjugate the polynomial and its roots so that $\mu=l+iI$
+with $I\ge0$. Our aim is to make the right side of \eqref{eq:goal}
+small. We need a bound on a product over roots, whereas $l$ and $I$
+are averages over critical points. We first explain how to transfer
+information between these lists.
+
+\subsection{Two upper bounds for each factor}
+
+A support in this section is an affine upper bound for a logarithm
+when the direction is fixed and the radius varies. We use two such
+bounds simultaneously. The second has a smaller radial slope and
+helps control large radii. The coefficients in the following lemma
+are local. In particular $L$ without an argument is an intercept,
+whereas $L(y)$ remains the normalized derivative.
+
+\begin{lemma}[Translated endpoint]\label{lem:translated}
+Suppose $2\le n_0\le n$, $0\le z\le a\le B$, $H\ge2$,
+$x,y\ge0$, and $X\ge\sqrt{x^2+y^2}$. Assume
+\[
+  4B\le 3H,\qquad
+  \frac{n_0 X}{n_0-1}(H-H^{-1})\le\log H .
+\]
+Let $\lambda,L,u,v$ be real and set
+\[
+ C=X(3H/2-B)-xB/2,\qquad
+ h_0=\lambda-xd-yf,\qquad h_1=\lambda-X-(xd+yf)/2 .
+\]
+For $c=0,1$ suppose that for every $R\ge0$ and $d^2+f^2=1$,
+\begin{equation}\label{eq:double-support}
+  \log|R(d+if)-z|\le h_cR+L+ud+vf+cC .
+\end{equation}
+At a zero factor we interpret the inequality in exponentiated form.
+Then
+\begin{equation}\label{eq:ep-bound}
+ P|p(z)|\le(a-z)\exp\!\left\{
+  \lambda(n-a)+ax+mL-u-n\big[x(a-l)+yI\big]\right\}.
+\end{equation}
+The same estimate after removing the selected factor from both sides
+holds even at $z=a$, where the left side is $P|p'(a)|=n$.
+\end{lemma}
+
+\begin{proof}
+Write $b_i=|b_i|(d_i+if_i)$ and use the median condition in
+Section~\ref{sec:normal} to arrange
+$\sum_i d_i=\sum_i f_i=0$. At a zero root, a vector of norm at most
+one is allowed. For $R=0$ the right side of
+\eqref{eq:double-support} is affine in the direction and the left
+side is constant, so the unit-circle check gives the whole disk by
+convexity. At the selected root the vector is $(1,0)$.
+
+Use the real linear function $h(w)=x\Re w+y\Im w$ and put
+\[
+ Z(w)=\max\{0,X|w|-\tfrac12 h(w)-C\}.
+\]
+Taking the smaller bound in \eqref{eq:double-support} subtracts
+$Z(b_i)$ from the first bound. The function $Z$ is convex as a maximum
+of two convex functions. Moreover
+\[
+ Xa-\tfrac12 h(a)\le XB-xB/2\le C,
+ \qquad C+Xa+\tfrac12 h(a)\le3HX/2 .
+\]
+The first inequality uses $X\ge x$ and $2B\le3H/2$.
+In particular $Z(a)=0$. By \eqref{eq:cx},
+\begin{equation}\label{eq:transfersums}
+ \frac nm\sum_j Z(\zeta_j)\le\sum_i Z(b_i),\qquad
+ \frac nm\sum_j h(\zeta_j)=\sum_i h(b_i).
+\end{equation}
+
+Fix a critical point $\zeta$, put $Y=|a-\zeta|\ge1$,
+$q=(a-\zeta)^{-1}$ and $V=h((a-\zeta)/Y)$. Then $|V|\le X$ and
+\[
+ (Y-Y^{-1})V=h(a-\bar q)-h(\zeta).
+\]
+We claim that
+\begin{equation}\label{eq:transferone}
+ \frac nm\big[(Y-Y^{-1})V-Z(\zeta)\big]\le \log Y .
+\end{equation}
+For $1\le Y\le H$, put $t=\log Y$.
+The function $e^t-e^{-t}$ is convex for $t\ge0$ and vanishes at
+zero. Its chord up to $\log H$ bounds $Y-Y^{-1}$ by
+$t(H-H^{-1})/\log H$. Use $Z\ge0$, $V\le X$ and
+$n/m\le n_0/(n_0-1)$.
+For $Y\ge H$, use $|\zeta|\ge Y-a$ and $h(\zeta)=h(a)-YV$ to obtain
+\begin{align*}
+ (Y-Y^{-1})V-Z(\zeta)
+ &\le (Y/2-Y^{-1})V-XY+Xa+\tfrac12h(a)+C\\
+ &\le X(3H/2-Y/2-Y^{-1})\le X(H-H^{-1}).
+\end{align*}
+Indeed $Y/2-Y^{-1}$ is positive here and $-Y/2-Y^{-1}$ is
+decreasing on $[2,\infty)$. The scalar hypothesis gives
+\eqref{eq:transferone} again.
+
+Sum \eqref{eq:transferone} and apply \eqref{eq:transfersums}. Since
+$\log P=-\sum_j\log Y_j$, this yields
+\[
+ \log P\le -n h(a-\bar\mu)+\sum_i h(b_i)+\sum_i Z(b_i).
+\]
+The exponent for all nonselected factors from
+\eqref{eq:double-support} is at most
+\[
+ \lambda(n-a)-\sum_i h(b_i)+h(a)+mL-u-\sum_i Z(b_i).
+\]
+Adding cancels both sums. Now
+$h(a-\bar\mu)=x(a-l)+yI$, as needed. We have proved the assertion
+with the selected factor omitted. Multiplication by $a-z$
+proves \eqref{eq:ep-bound}.
+\end{proof}
+
+\subsection{Using an entire interval of translations}
+
+When \eqref{eq:double-support} holds with the same coefficients at
+$z_0,z_1$, it holds for every $z\in[z_0,z_1]$. Indeed, the modulus
+on the left after exponentiation is convex in $z$ by the triangle
+inequality. This permits the endpoint to depend on the unknown $a$.
+In particular the estimate with the selected factor omitted applies
+if the interval contains $a$. Section~\ref{sec:affine-rows} shows how
+two finite lists of radial intervals can establish
+\eqref{eq:double-support} for all directions at a fixed translation.
+
+We also need a rotated variant. Take $s,c\ge0$, $s^2+c^2=1$,
+$e=s+ic$ and $z=as e$. Suppose the supports hold with real
+translation $as$ and $y=v=0$ in coordinates rotated by $\bar e$.
+Assume also $5B\le3H$. Then
+\begin{equation}\label{eq:rotated-ep}
+ P|p(z)|\le ac\,\exp\!\left\{
+ \lambda(n-a)+axs+mL-us-nx\big[(a-l)s+Ic\big]\right\}.
+\end{equation}
+In fact use $h(w)=x\Re(\bar e w)$ in the proof. The selected
+direction has real coordinate $s$ after rotation, giving $-us$
+instead of $-u$. Also $h(a)=axs$ and
+$h(a-\bar\mu)=x((a-l)s+Ic)$. The two inequalities needed for $C$
+still hold, since
+\[
+ Xa-\tfrac12 h(a)\le XB\le C,\qquad
+ C+Xa+\tfrac12h(a)\le C+XB+xB/2=3HX/2 .
+\]
+Here $C\ge XB$ follows from $5B\le3H$ and $x\le X$.
+Finally $|a-z|=ac$. This proves \eqref{eq:rotated-ep}.
+
+\section{The derivative on a segment}\label{sec:disks}
+
+A lower bound for the integral in \eqref{eq:goal} must take account
+of the phase of $L$. We first bound its logarithm at individual
+sample points, then exploit the fact that $L$ is a polynomial of
+known degree. This avoids estimating derivatives of high order in
+a quadrature remainder.
+
+\subsection{Following the logarithm from the selected root}
+
+For $0\le y<1$ each $1-yq_j$ has real part at least $1-y>0$.
+On this half-plane use the logarithm $\log|w|+i\arg w$ with
+$-\pi/2<\arg w<\pi/2$. Thus
+\[
+ \mathcal L(y)=\sum_j\log(1-yq_j),\qquad
+ e^{\mathcal L(y)}=L(y),\qquad
+ \mathcal L'(x)=-mV(x),\qquad V(x)=\EE\frac q{1-xq}.
+\]
+This sum keeps the phase continuous even when the product crosses
+the negative real axis. Differentiation of the logarithms is
+legitimate on the whole segment. In particular $\mathcal L(0)=0$.
+
+The following estimate on $V$ will also be used in the large-degree
+comparison. It follows from Cauchy--Schwarz alone.
+\begin{lemma}[A disk for the mean of the fractions]\label{lem:schur}
+Write $D(x)=1-2lx+x^2$. For $0\le x<1$,
+\[
+ \left|V(x)-\frac{\mu-x}{D(x)}-r(x)\right|\le r(x),\qquad
+ r(x)=\frac{x(1-|\mu|^2)}{(1-x^2)D(x)} .
+\]
+\end{lemma}
+\begin{proof}
+Write $v=q/(1-xq)$, $V=\EE v$. From $v=q(1+xv)$ we get
+\[
+ V-\mu(1+xV)=x\EE[(q-\mu)(v-V)],\qquad
+ (1-x^2)|v|^2\le1+2x\Re v .
+\]
+For the second formula, square $|v|\le|1+xv|$. Using
+$\EE|v-V|^2=\EE|v|^2-|V|^2$ and the corresponding identity for $q$,
+Cauchy--Schwarz now gives
+\[
+ (1-x^2)|V-\mu(1+xV)|^2
+ \le x^2(1-|\mu|^2)\big[1+2x\Re V-(1-x^2)|V|^2\big].
+\]
+Put $B=(1-x^2)D(x)>0$ and $t=x(1-|\mu|^2)$. On expanding,
+$B$ times the left side minus $B$ times the right side is
+\[
+ \left|BV-(1-x^2)(\mu-x)-t\right|^2-t^2 .
+\]
+The stated disk follows on dividing by $B^2$.
+\end{proof}
+
+For the finite-degree calculations a simpler integrated disk has the
+advantage that just two logarithms per node suffice. Put
+\[
+ A(y)=\frac12\log\frac{1+y}{1-y},\qquad
+ R(y)=-\frac12\log(1-y^2),\qquad
+ \chi_x=\frac{q-x}{1-xq}.
+\]
+Here $R(y)$ denotes a function of the node. We have
+$|\chi_x|\le1$ because
+$|1-xq|^2-|q-x|^2=(1-x^2)(1-|q|^2)$. Subtracting
+$q/(1-x^2)$ from $q/(1-xq)$ leaves $xq\chi_x/(1-x^2)$.
+Since $A'(x)=1/(1-x^2)$ and $R'(x)=x/(1-x^2)$, integration gives
+\begin{equation}\label{eq:disk}
+ |\mathcal L(y)+m\mu A(y)|\le mR(y).
+\end{equation}
+
+\begin{lemma}[A second disk from the critical radii]\label{lem:weighted}
+For $a>1$ and $0\le y<1$, set
+\[
+ J_k=J_k(a,y)=\int_0^y\frac{x^k\,dx}{(a-x)(1-x^2)} .
+\]
+Then
+\begin{equation}\label{eq:weighted}
+ |\mathcal L(y)-m(J_2-a\mu J_0)|\le mJ_1 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The identity $aq-1=\zeta q$ yields $\EE|aq-1|\le\EE|\zeta|\le1$.
+Multiplying out denominators gives
+\[
+ (a-x)(1-x^2)\frac q{1-xq}=aq-x^2+x(aq-1)\chi_x.
+\]
+Average this identity, divide by $(a-x)(1-x^2)>0$ and integrate.
+The final term contributes at most $mJ_1$ in modulus.
+\end{proof}
+
+For use later, the weights $|\zeta_j|/m$ have sum at most one.
+We write $\EE_*$ for their weighted sum, adding a point of the
+missing mass to make the sum of the weights one. Each variable at
+that extra point will be specified when this notation is used.
+The preceding proof needs no division by a critical radius.
+
+The identity $a=(a-x)+x$ gives $aJ_0=A(y)+J_1$.
+On a box with $1<a_-\le a\le a_+$ the other quantities satisfy
+\begin{equation}\label{eq:gap}
+ \frac{y^2}{2a_+}\le J_1\le\frac{R(y)}{a_--y},\qquad
+ \frac{A(y)-y}{a_+}\le J_2\le\frac{A(y)-y}{a_--y}.
+\end{equation}
+Indeed $1/(a-x)$ lies between $1/a_+$ and $1/(a_--y)$, and
+$\int_0^y x^2/(1-x^2)\,dx=A(y)-y$, $R(y)\ge y^2/2$.
+Thus both disks use the same two real functions $A,R$ of $y$ alone.
+
+\subsection{A bound for a projected value}\label{sec:primitive-box}
+
+The data for a single comparison consist of a degree $n$, a closed
+box
+\[
+ [a_-,a_+]\times[l_-,l_+]\times[I_-,I_+]
+\]
+containing $(a,l,I)$ with nonnegative lower endpoints, and a choice
+of projection angle $0\le\beta\le1.5$ in radians. We write
+$g(y)=\Re(e^{i\beta}L(y))$. Without the initial reflection in the
+real axis one uses $-\beta$ when $\Im\mu<0$.
+
+At a sample point $0\le y\le a_-$ let $M$ be a uniform upper bound
+on $|L(y)|$. We may always use $M=1$ by Lemma~\ref{lem:deriv}.
+To improve this bound, fix a real reference radius $A_0>0$.
+Suppose that for every $q$ with $0<|q|\le1$,
+\begin{equation}\label{eq:oneplane}
+ \log|1-yq|\le C-V+U\Re q+V|A_0-1/q|,\qquad V\ge0 .
+\end{equation}
+The letters $C,U,V$ denote constants of this inequality.
+Since $|A_0-1/q|\le |A_0-a|+|\zeta|$, summing and using
+$\EE|\zeta|\le1$ gives
+\begin{equation}\label{eq:node-modulus}
+ |L(y)|\le
+ \exp\!\left(m\left[C+\max(Ul_-,Ul_+)+
+ V\max\{|a_--A_0|,|a_+-A_0|\}\right]\right).
+\end{equation}
+Any zero factor makes this last inequality automatic.
+Section~\ref{sec:critical-rows} proves the finite test for
+\eqref{eq:oneplane}.
+
+For $y<1$ write either disk as
+\[
+ |\mathcal L(y)-m(u-t\mu)|\le m\rho,
+ \qquad
+ (u,t,\rho)=(0,A(y),R(y))
+ \quad\text{or}\quad (J_2,A(y)+J_1,J_1).
+\]
+Suppose $0\le t_-\le t\le t_+$, $u_-\le u\le u_+$ and
+$\rho\le\rho_+$. Taking real and imaginary parts gives
+\begin{align}
+ m(u_--t_+l_+-\rho_+)&\le\Re\mathcal L(y)\le
+ m(u_+-t_-l_-+\rho_+),\label{eq:rect}\\
+ |\beta+\Im\mathcal L(y)|&\le
+ \max\{\beta-mt_-I_-,mt_+I_+-\beta\}+m\rho_+ .\label{eq:phase-node}
+\end{align}
+Denote the last bound by $\theta$. When $\theta\le3.14<\pi$ take
+a lower bound $c_0$ for $\cos\theta$ by monotonicity on $[0,\pi]$.
+Otherwise use $c_0=-1$. Exponentiating the two endpoints in
+\eqref{eq:rect} gives lower and upper bounds $M_-,M_+$ on $|L(y)|$.
+A lower bound $v$ for $g(y)$ from this disk is
+\begin{equation}\label{eq:bins}
+ v=\begin{cases}
+ c_0 M_- ,&c_0\ge0,\\
+ c_0\min(M,M_+) ,&c_0<0.
+ \end{cases}
+\end{equation}
+Indeed $g(y)=|L(y)|\cos(\beta+\Im\mathcal L(y))$, so a negative
+lower bound for the cosine calls for an upper bound on the modulus.
+One can take the largest of all available lower bounds, including
+$-M$. Thus $v\le g(y)\le M$. In the application both disks are used
+only at nodes $y=j/100\le.90$, with the second used only for $a_->1$.
+For $n=7$ the first disk alone is used, on the coarser grid with $j$
+divisible by five. At any other node the interval $[-M,M]$ suffices.
+No logarithm is taken along a segment crossing a zero of $L$.
+
+\subsection{Integrating with signed weights}\label{sec:signedrules}
+
+For fixed $z\in[0,a_-]$ set $s=a_--z$. The length $s$ is known
+throughout the box. Expand $g(y)=\sum_{k=0}^m c_k y^k$.
+For any finite list of nodes $y_j\in[0,a_-]$ and any real
+weights $w_j$, put
+\[
+ D_k=\frac{s^{k+1}}{k+1}-\sum_j w_j y_j^k .
+\]
+Integrating each monomial and interchanging finite sums gives the
+\emph{identity}
+\begin{equation}\label{eq:signed-exact}
+ \int_0^s g(y)\,dy=\sum_j w_j g(y_j)+\sum_{k=0}^m c_k D_k .
+\end{equation}
+This is a quadrature formula, meaning a weighted sum of function
+values used to estimate an integral, with an explicit correction
+for every monomial. Nothing requires exactness on even the constant
+polynomial. We can choose nodes beyond $s$ provided that they have
+valid pointwise bounds. The empty list also gives a valid test.
+
+To bound the last term we use $|c_k|\le\binom mk$ because each
+coefficient of $L$ is a sum of $\binom mk$ products of numbers of
+modulus at most one. For the first three coefficients we have
+stronger information,
+\begin{align*}
+ c_0&=\cos\beta,\qquad c_1=m(I\sin\beta-l\cos\beta),\\
+ \left|2c_2-m(m-1)\big[(l^2-I^2)\cos\beta-2lI\sin\beta\big]\right|
+ &\le m(1-l^2-I^2).
+\end{align*}
+Indeed twice the quadratic coefficient of $L$ is
+\[
+ (\textstyle\sum q_j)^2-\sum q_j^2
+ =m(m-1)\mu^2-\sum_j(q_j-\mu)^2 .
+\]
+The modulus of the last sum is at most
+$\sum_j|q_j-\mu|^2=\sum_j|q_j|^2-m|\mu|^2\le m(1-|\mu|^2)$.
+Projecting proves the claimed inequality. These formulas give intervals
+$[c_k^-,c_k^+]$ by bounding each signed term separately. In particular
+$l,I,\sin\beta,\cos\beta$ are nonnegative here, and the width term for
+$2c_2$ can use $m(1-l_-^2-I_-^2)$.
+
+If $[v_j,M_j]$ bounds $g(y_j)$ as above, then
+\begin{equation}\label{eq:score}
+ \sum_j\min\{w_jv_j,w_jM_j\}
+ +\sum_{k=0}^m\min\{D_kc_k^-,D_kc_k^+\}
+ \ \le\ \int_0^s g(y)\,dy .
+\end{equation}
+For example, when $w_j<0$ the contribution is $w_jM_j$.
+Every residual $D_k$ can be computed exactly with rational data.
+One strategy for finding a short list is to fix candidate nodes
+and template bounds, then choose the weights to maximize the left
+side of \eqref{eq:score}. This is a linear program. In detail, introduce
+one variable for each minimum, require it to be no larger than either
+of the two expressions, and maximize the sum of the new variables.
+All constraints are linear in the weights and the new variables.
+A numerical search may miss the best weights. Any proposed rational
+weights are evaluated afresh in \eqref{eq:score}, so a claim of
+optimality or a bound on the numerical search error is unnecessary.
+
+\subsection{The part of the integral beyond the fixed endpoint}
+\label{sec:move}
+
+Write $\Delta=a_+-a_-$. We must subtract from \eqref{eq:score}
+an upper bound for the possible loss on the remaining segment,
+of length $a-a_-\le\Delta$. Lemma~\ref{lem:deriv} gives
+$|L|\le1$ and $|L'|\le m$ there. At any fixed node
+$y\in[0,a_-]$ with $|L(y)|\le M$, integration of the second bound gives
+$|L(s+t)|\le M+m|s-y|+mt$ for $0\le t\le a-a_-$. Consequently
+\begin{equation}\label{eq:move-base}
+ \left|\int_s^{a-z}g(x)\,dx\right|
+ \le\min\left\{\Delta,\ \Delta(M+m|s-y|)+\tfrac12m\Delta^2\right\}.
+\end{equation}
+A sharper estimate for $z=.35$ substantially reduces the number
+of subdivisions at larger radii.
+
+\begin{lemma}[Exponential bound near the endpoint]\label{lem:move-sharp}
+Let $z=.35$. If the box meets the conditions in one row of
+the following table, then
+\[
+ \left|\int_s^{a-z}g(x)\,dx\right|\le \Delta\, e^{-.35mk}.
+\]
+The last three columns provide constants for the proof.
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+Minimum $a_-$ & Maximum $\Delta$ & $k$ & $p_0$ & $q_0$ & $E$\\
+\midrule
+$1.40$ & $.05$ & $.55$ & $1.05$ & $.40$ & $3.30$\\
+$1.60$ & $.10$ & $.70$ & $1.25$ & $.45$ & $3.48$\\
+$2.00$ & $.20$ & $.80$ & $1.65$ & $.55$ & $3.60$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{lemma}
+
+\begin{proof}
+For $s\le x\le a-.35$ put $t=a-x$. Then
+$x\ge p_0$ and $.35\le t\le .35+\Delta\le q_0$.
+For one critical point $\zeta$ write $R=|\zeta|$ and
+$Y=|a-\zeta|\ge1$. Expanding both squared distances eliminates
+$\Re\zeta$,
+\begin{equation}\label{eq:move-affine}
+ |1-xq|^2=\frac{|t-\zeta|^2}{Y^2}
+ =\frac{t}{a}+\frac{a-t}{a}\frac{R^2-at}{Y^2}.
+\end{equation}
+We prove $|1-xq|\le\exp(R-1-.35k)$.
+
+If $R^2\ge at$, use $Y\ge1$ in \eqref{eq:move-affine}.
+Here $R\ge t\ge kt$, and
+\[
+ a(R-kt)^2-t-(a-t)(R^2-at)
+ =t\big[(R-ak)^2+(1-k^2)a(a-t)-1\big]\ge0.
+\]
+For the last inequality use
+$(1-k^2)(p_0+.35)p_0\ge1$, checked in each row.
+Hence $|1-xq|\le R-kt\le 1+(R-1-.35k)\le e^{R-1-.35k}$.
+
+If $R^2\le at$, use $Y\le R+a$ in \eqref{eq:move-affine}.
+After simplification,
+\[
+ |1-xq|\le\frac{R+t}{R+a}
+ =\frac{R+t}{R+t+x}\le\frac{R+q_0}{R+q_0+p_0}.
+\]
+For each row the following two comparisons hold,
+\[
+ e^{1+.35k}\le E,\qquad
+ (1+p_0+q_0-E)^2\le
+ 4\left(1+\frac{p_0+q_0}{2}\right)(p_0+q_0-q_0E).
+\]
+The second is rational arithmetic. For the first take
+$u=(1+.35k)/2\le1$ and square
+\[
+ e^u\le \sum_{j=0}^5\frac{u^j}{j!}+\frac{7u^6}{4320}.
+\]
+Indeed the tail from order six has consecutive ratios at most
+$1/7$, so is at most $(7/6)u^6/6!$.
+The discriminant comparison shows that
+\[
+ (1+R+R^2/2)(R+p_0+q_0)-E(R+q_0)\ge0 .
+\]
+After subtracting $R^3/2$ the expression is a quadratic with positive
+leading coefficient and nonpositive discriminant. Using
+$1+R+R^2/2\le e^R$ proves the desired inequality also in this case.
+
+Finally multiply the bounds over all $m$ critical points.
+The sum of the $R-1$ terms is nonpositive by \eqref{eq:cx}, so
+$|L(x)|\le e^{-.35mk}$. Integrating over a length at most
+$\Delta$ completes the proof.
+\end{proof}
+
+\subsection{A rotated segment}\label{sec:rotation}
+
+In degrees $16$ through $31$ some boxes can be treated using the
+direction of the mean instead of bounding the phase at sample points.
+We derive a comparison for any $b\in\mathbb C$ with $|b|=1$ and any
+$X\ge0$. Set
+\[
+ u=\Re(b\mu),\qquad Q(x)=1-2ux+x^2,\qquad z=a-Xb .
+\]
+Here $X$ denotes the length of the segment, independent of the
+coefficient $X$ in Lemma~\ref{lem:translated}. We claim
+\begin{equation}\label{eq:rotated}
+ 1\le Q(X)^{m/2}
+      +m\int_0^X xQ(x)^{(m-1)/2}\,dx
+      +\frac mn|\mu|P|p(z)| .
+\end{equation}
+To see this let
+\[
+ L_b(x)=\prod_j(1-xbq_j),\qquad
+ H_b(x)=\sum_i(bq_i)^2\prod_{j\ne i}(1-xbq_j).
+\]
+Subtracting $-bq_i L_b$ from each term of the product derivative
+shows that $L_b'=-mb\mu L_b-xH_b$. This identity is polynomial,
+so it also holds when a factor vanishes. Direct integration of
+$p'(a-xb)=p'(a)L_b(x)$ gives
+$\left|\int_0^X L_b(x)\,dx\right|=P|p(z)|/n$ since $|b|=1$.
+Now integrate $L_b'$ and use $L_b(0)=1$. It remains to show
+\[
+ |L_b(x)|\le Q(x)^{m/2},\qquad
+ |H_b(x)|\le mQ(x)^{(m-1)/2}.
+\]
+The mean of the squared moduli of the factors is at most $Q(x)$
+because $|q_j|\le1$. Their mean modulus is therefore at most
+$\sqrt{Q(x)}$. The first bound follows by AM--GM.
+For the second, replace each $|(bq_i)^2|$ by one and use the
+elementary symmetric sum of order $m-1$ of the moduli. The same
+pair-averaging argument as in Lemma~\ref{lem:deriv} bounds this by
+$m(\sqrt{Q(x)})^{m-1}$. This proves \eqref{eq:rotated} for the
+entire segment, even if $X>1$.
+
+Take $b=c-is$ with $s,c\ge0$, $s^2+c^2=1$ and $X=ac$.
+Then $u=cl+sI$, $z=as(s+ic)$ and the endpoint estimate is
+\eqref{eq:rotated-ep}. For a uniform upper bound on its right side
+use $a_+$ in the factor $ac$ and $a_-,l_+,I_-$ in the exponent.
+Indeed the coefficient of $a$ there is $-\lambda-mxs\le0$
+for the certified supports. For $s=0$ one may also use
+$P|p(0)|\le1$. In \eqref{eq:rotated} bound $|\mu|$ by
+$\min\{.9,\sqrt{l_+^2+I_+^2}\}$.
+
+For a positive integer $N$ divide $[0,ac]$ into $N$ equal pieces.
+Let $u_-=cl_-+sI_-$, and define
+\[
+ B_j=\max_{A\in\{a_-,a_+\}}
+ \left(1-2u_-Acj/N+(Acj/N)^2\right)
+ \qquad(0\le j\le N).
+\]
+Replacing $u$ by its lower bound increases $Q(x)$ for $x\ge0$.
+Convexity of this new quadratic gives $Q(acj/N)\le B_j$.
+A second application of convexity between consecutive nodes gives
+the bound $\max(B_j,B_{j+1})$ throughout that piece.
+Integrating $x$ exactly, the first two terms in \eqref{eq:rotated}
+are at most
+\[
+ B_N^{m/2}+\frac m2\left(\frac{a_+c}{N}\right)^2
+ \sum_{j=0}^{N-1}(2j+1)\max(B_j,B_{j+1})^{(m-1)/2}.
+\]
+The comparison succeeds if the resulting upper bound for the
+entire right side of \eqref{eq:rotated} is strictly less than one.
+
+\section{Finite comparisons in degrees five through thirty-one}
+\label{sec:primitive-check}
+
+\begin{proposition}\label{prop:finite-comparison}
+Assume the median normalization of Section~\ref{sec:normal} and
+$d_a\ge1$. Neither of the following sets of conditions is possible.
+\begin{enumerate}
+\item $n=5,6$, $1/4<a\le(m+3)/2$ and $|\mu|\le.94$.
+\item $7\le n\le31$, $0<a<a_0$ and $|\mu|\le.9$, where $a_0$
+is the cutoff in Theorem~\ref{th:ranks7}.
+\end{enumerate}
+\end{proposition}
+
+This section proves the proposition.
+A certificate is a proposed set of numbers or a proposed subdivision,
+together with the data needed to test its validity. Every test below
+is sufficient for the entire stated set of parameters. The argument
+requires three kinds of information. A bound such as \eqref{eq:oneplane}
+controls one critical factor at a node. Two affine inequalities as in
+\eqref{eq:double-support} control each original root at a translated
+endpoint. Finally a tree of closed boxes specifies which comparisons
+to use. We explain why checking these data requires only integer
+arithmetic.
+
+\subsection{Checking the two affine inequalities}\label{sec:affine-rows}
+
+The data for an endpoint are
+$(n_0,B,z_0,z_1,\lambda,x,y,L,u,X,H,v)$.
+The translations lie in $0\le z_0\le z_1\le4/5$.
+All entries except the integral lower degree are multiples of
+$10^{-7}$. In the integer encoding the signed quantities $L,u,v$
+are stored after adding $2,1,1$, respectively. We verify the scalar
+conditions of Lemma~\ref{lem:translated}, including the norm condition
+by squaring. The logarithmic comparison uses the lower bound
+\[
+ \log H\ge 2\left(t+\frac{t^3}3+\frac{t^5}5+\frac{t^7}7\right),
+ \qquad t=\frac{H-1}{H+1}.
+\]
+Indeed $0\le t<1$ and
+$\log H=2\int_0^t(1-s^2)^{-1}\,ds$.
+
+It remains to check both supports at each distinct endpoint of
+$[z_0,z_1]$. Fix a translation $z$ and write the proposed upper bound
+for $\log|R(d+if)-z|$ as
+\[
+ W=(t-xd-yf)R+L+ud+vf.
+\]
+For the first support $t=\lambda$. For the second replace
+$(t,x,y,L)$ by $(\lambda-X,x/2,y/2,L+C)$.
+In each case verify $t-\sqrt{x^2+y^2}\ge1/4$ by checking
+$t\ge1/4$ and $(t-1/4)^2\ge x^2+y^2$.
+
+Cover $[0,5]$ by closed intervals in $R$. Each interval is supplied
+with a positive rational $T$ and a rational upper bound $U$ on
+$\log T$. The test is
+\begin{equation}\label{eq:affine-tangent}
+ R^2+z^2-2zRd\le T(2W+1-U).
+\end{equation}
+Its right side is at most $e^{2W}$, by $1+r\le e^r$ with
+$r=2W-\log T$. This proves the required inequality even when the
+distance is zero. The difference of the right and left sides in
+\eqref{eq:affine-tangent} is concave in $R$ for each direction,
+so only the two ends of the radial interval need testing.
+At either end this difference is
+\[
+ A+Bd+Df,\quad
+ A=T(2tR+2L+1-U)-R^2-z^2,\quad
+ B=2T(u-xR)+2zR,\quad D=2T(v-yR).
+\]
+Here $B$ denotes a local coefficient. Since $d^2+f^2=1$, the
+minimum is exactly $A-\sqrt{B^2+D^2}$ by Cauchy--Schwarz.
+Thus $A\ge0$ and $A^2\ge B^2+D^2$ handle all angles at once.
+
+For $R\ge5$, the distance at radius five is at least
+$5-z\ge4$. By the triangle inequality the increase in distance is
+at most $R-5$. The proposed exponential majorant at radius five
+is at least four and grows by a factor at least
+$\exp((R-5)/4)\ge1+(R-5)/4$. This proves the bound on the unbounded
+part as well. Both checks use the same coefficients at $z_0,z_1$,
+so the convexity argument in Section~\ref{sec:endpoint} applies.
+
+The small degrees reuse many of these proofs. Changing only
+$n_0,B,H$ leaves the first support unchanged. It increases or
+preserves the second support if
+\[
+ C_{\rm new}\ge C_{\rm old},
+ \qquad 2C=3XH-(2X+x)B .
+\]
+For such changes we need only repeat the scalar tests and verify
+this comparison of intercepts. The module \texttt{AffineLift}
+uses this observation to supply the 172 endpoint rows referenced
+in degrees five and six.
+
+\subsection{Checking a bound on a critical factor}\label{sec:critical-rows}
+
+In \eqref{eq:oneplane} take a reference $A_0>0$ and a node
+$y\ge0$, both multiples of $1/100$. The proposed $C,U,V$ are
+multiples of $10^{-8}$ with $V\ge0$. At $y=0$, take $U=V=0$,
+$C\ge0$. Otherwise put $R=|A_0-1/q|$. We need only treat
+\[
+ \max(0,1-A_0)\le R\le 1+A_0 .
+\]
+The lower bound follows from $|1/q|\ge1$. If $R>1+A_0$, choose
+$q'$ of modulus one with $\Re q'=\Re q$. Then $|1-yq'|^2$ is
+at least $|1-yq|^2$ and $|A_0-1/q'|\le A_0+1<R$. Thus the claim
+for $q'$ implies the claim for $q$.
+
+For the remaining radii the identity $R^2|q|^2=|A_0q-1|^2$ and
+the triangle inequalities for $1/q$ give
+\[
+ \Re q=\frac{1+(A_0^2-R^2)|q|^2}{2A_0},\qquad
+ (A_0+R)^{-2}\le |q|^2\le\max(1,|A_0-R|)^{-2}.
+\]
+As in \eqref{eq:affine-tangent} use a positive rational $T$ and
+$\Lambda\ge\log T$ on each closed radial interval. Write
+\[
+ W(R)=2T(C-V+VR)+T(1-\Lambda)-1,\qquad B=2TU+2y .
+\]
+It suffices to prove $W(R)+B\Re q-y^2|q|^2\ge0$.
+For fixed $R$ this expression is affine in $|q|^2$ after substitution,
+so we test the two extreme values. Clearing positive denominators gives
+\begin{align*}
+ W(R)d^2+Bd-y^2&\ge0 &&(d=A_0+R),\\
+ W(R)d^2+Bd-y^2&\ge0 &&(d=A_0-R,\ R\le A_0-1),\\
+ 2A_0\{W(R)-y^2\}+B(1+A_0^2-R^2)&\ge0 &&(|A_0-R|\le1).
+\end{align*}
+A cut at $A_0-1$ when $A_0>1$ separates the last two cases.
+The last expression is concave in $R$ if $B\ge0$. If $B<0$ it is
+nondecreasing since $V\ge0$ and $R\ge0$. In either case the
+two endpoint checks suffice.
+
+The first two expressions are cubics in $d$ after replacing $R$
+by $d-A_0$ or $A_0-d$. For a cubic $F$ on $[p,r]$ define
+\[
+ b_0=F(p),\qquad b_1=F(p)+(r-p)F'(p)/3,\qquad
+ b_2=F(r)-(r-p)F'(r)/3,\qquad b_3=F(r).
+\]
+These are its Bernstein coefficients on this interval, meaning
+the coefficients in the expansion
+\[
+ F((1-t)p+tr)=
+ b_0(1-t)^3+3b_1t(1-t)^2+3b_2t^2(1-t)+b_3t^3 .
+\]
+Both sides agree in value and first derivative in $t$ at zero and
+one. Their difference would have two double roots if nonzero, which
+a cubic cannot have. Testing $b_j\ge0$ for all $j$ proves the desired
+inequality throughout the interval. All radial endpoints and tangent
+values are rational. The checker uses units $1/6553600$ for these
+critical radii, $2^{-24}$ for the radial endpoints in
+Section~\ref{sec:affine-rows}, and $2^{-24}$ for the proposed
+tangent arguments in both checks.
+
+\subsection{Directed arithmetic}\label{sec:primitive-arithmetic}
+
+We give the rounding details to specify the numerical content of the
+tests. An integer $u$ representing a lower bound at scale $S$ means
+$u/S$ is at most the target value. An upper bound has the reversed
+inequality. For a quotient with positive denominator, rounding down
+gives a lower bound, and rounding down then adding one unit gives an
+upper bound. Thus even an exact division can include a unit of slack.
+Negative contributions are tracked separately from positive ones
+before taking differences. A proposed square-root bound is checked
+by squaring nonnegative quantities and clearing denominators.
+The Lean proofs use unbounded integers.
+
+\paragraph{Logarithms.}
+If $T=p/2^{24}>0$, the certificate supplies $k$ with
+$2^k\le p\le2^{k+1}$. Put $t=(p-2^k)/(p+2^k)\in[0,1/3]$.
+By integrating the finite geometric expansion of $(1-t^2)^{-1}$,
+for every odd $d\ge1$,
+\[
+ 0\le \log T-(k-24)\log2
+       -2\sum_{\substack{1\le j\le d\\j\ {\rm odd}}}\frac{t^j}{j}
+ \le \frac{2t^{d+2}}{(d+2)(1-t^2)} .
+\]
+The affine check uses $d=7$ and the critical-factor check uses
+$d=15$. Substitution of $1/(1-t^2)\le9/8$ gives the final upper
+terms $t^9/4$ and $9t^{17}/68$, respectively. The same expansion
+at $t=1/3$ with $d=23$ gives
+$.693147180559<\log2<.693147180560$.
+The integer formulas round upward at scales $10^8$ and $10^{10}$
+respectively, adding a shift of 20 to store the logarithms as
+nonnegative numbers. For example the constants
+$3.3644676728$ and $.6931471808$ bound $20-24\log2$ and $\log2$
+from above, so the unshifted value can be recovered by subtracting
+20 after using the nonnegative multiplier $k$.
+
+\paragraph{Exponentials and the two functions of a node.}
+The scale for box coordinates and function estimates is $S=10^{10}$.
+For $t\le32$, put $x=-t/32$ and $T_7(x)=\sum_{j=0}^7x^j/j!$.
+The derivative of $e^{-x}T_7(x)$ is $-e^{-x}x^7/7!$, so its maximum
+is attained at zero. Also $T_7(x)>0$ for $x\ge-1$. Indeed with
+$v=1+x$,
+\[
+ 7! T_7(x)=v^7+21v^5+70v^4+315v^3+924v^2+1855v+1854 .
+\]
+Consequently $e^t\le T_7(-t/32)^{-32}$. Rounding the latter
+upward gives an upper bound. When $-t\le32$, taking the reciprocal
+of an upper bound for $e^{-t}$ gives a lower bound for $e^t$.
+Where a lower bound is needed outside that range, zero suffices.
+A projection may always fall back on the original modulus bound.
+
+For table entries $A_-\le A(y)\le A_+$ and $R(y)\le R_+$,
+it suffices to check
+\[
+ e^{2A_-}(1-y)\le1+y,\qquad
+ e^{-2A_+}(1+y)\le1-y,\qquad e^{-2R_+}\le1-y^2.
+\]
+These conditions follow by upper bounds for the exponentials and
+give the desired enclosures by monotonicity.
+These tables are checked on the whole finite grid where they are used.
+All other interval bounds in \eqref{eq:gap}--\eqref{eq:phase-node}
+then use only rational operations.
+
+\paragraph{Trigonometric functions.}
+Use the Taylor polynomials for sine and cosine through degree 18.
+For $0\le x\le3.14$ the error is bounded by
+$3.14^{19}/19!<500/S$, by Taylor's theorem since the nineteenth
+derivatives have modulus at most one. The values are shifted by one
+before rounding. Subtracting 500 units from the rounded-down value
+or adding 501 units gives lower and upper bounds respectively.
+One may replace any lower bound smaller than $-1$ by $-1$.
+For phase bounds above $3.14$ use $-1$ directly.
+
+\paragraph{Signed weights and moment sums.}
+The weights have units $1/S$ in degree seven and $1/S^4$ in the other
+degrees of this calculation. The extra precision only rescales
+\eqref{eq:signed-exact}. In detail, take $F=1$ or $S^3$ respectively,
+write $s=b/S$, $y_j=x_j/S$ and $w_j=u_j/(FS)$ with signed $u_j$.
+Then
+\[
+ D_k=\frac{F b^{k+1}-(k+1)\sum_j u_j x_j^k}
+               {F(k+1)S^{k+1}}.
+\]
+Thus even the sign governing each minimum in \eqref{eq:score}
+can be obtained exactly. To speed up the calculation we may combine
+the integer sums for many $k$ into one integer. For one sign at a
+time take nonnegative weights $v_j=\max(\pm u_j,0)$ and $B=2^{1536}$.
+If $\sum_j|u_j|(1+x_j)^{m+1}<B$, each sum
+$\sum_jv_jx_j^k$ for $0\le k\le m$ lies in $[0,B)$ by the binomial theorem.
+Hence these sums are the consecutive base-$B$ digits of
+\[
+ \sum_j v_j\sum_{k=0}^m(x_jB)^k .
+\]
+There is no carry from one digit to another. Each inner sum is
+computed by the finite geometric formula. If the preliminary size
+test fails, ordinary separate sums give the same result.
+The equivalence of both computations is proved in
+\texttt{FastCharges}.
+
+\subsection{An analytic lower bound for the selected radius}
+
+A short estimate excludes the smallest radii for the larger degrees
+in our finite comparison. We also use it beyond the finite range.
+
+\begin{lemma}\label{lem:smallscale}
+With the median normalization and $0<a\le9/25$ we have
+\begin{equation}\label{eq:smallscale}
+ \log n\le1+\left(\tfrac35m-\tfrac53\right)a^2 .
+\end{equation}
+In particular $a>9/25$ whenever $6\le m\le30$ and the closed
+critical-distance hypothesis holds.
+\end{lemma}
+\begin{proof}
+Put $c=1-5a^2/3$. For a root $R(d+if)$ with $R\ge0$,
+$d^2+f^2=1$ or $R=0$ and $d^2+f^2\le1$, we claim
+\begin{equation}\label{eq:small-factor}
+ |a-R(d+if)|\le
+ \exp\left(cR-c-cad+\tfrac35a^2\right).
+\end{equation}
+Here $c\ge.78$ and $0<ca\le.3$, since $a-5a^3/3$ is increasing
+on the interval in question. Write $D=|a-R(d+if)|$. Then
+$D^2=(R-ad)^2+a^2(1-d^2)$. The case $D=0$ is immediate.
+When $R\le ad$ we have $D\le a$. Also
+$\log a+c(1+a)-3a^2/5<0$. Indeed its derivative
+$1/a+1-68a/15-5a^2$ is positive here, and the expression is
+negative at $9/25$ since $\log(9/25)<-1$.
+This last comparison follows from $e<11/4<25/9$ by summing
+the exponential series through degree three and bounding the
+remaining terms by a geometric series of ratio $1/5$.
+Thus $\log D\le -c-ca+3a^2/5\le cR-c-cad+3a^2/5$.
+
+For $R>ad$ put $t=c(R-ad)$ and $u=ca$. We have $(cD)^2\le t^2+u^2$.
+For all $t\ge0$ and $0<u\le.3$,
+\[
+ \log(t^2+u^2)-2t\le -2+\tfrac{27}{25}u^2.
+\]
+To prove this, differentiate the left side. Its maximum is attained
+at zero or at the larger root of $t(1-t)=u^2$. At zero the value
+is less than $-2$. At the larger root we have $.9\le t<1$ and
+$t^2+u^2=t$. The inequality
+$\log t\le t-1-(1-t)^2/2$ follows by integrating
+$1/x\ge1+(1-x)$ from $t$ to 1. Hence
+\[
+ \log t-2t+2\le(1-t)(1+t)/2
+ =u^2(1+t)/(2t)\le(19/18)u^2 .
+\]
+It follows that $\log D\le t-1-\log c+27u^2/50$.
+To conclude \eqref{eq:small-factor}, observe that
+\[
+ c-1-\log c=\int_c^1\frac{1-s}{s}\,ds
+ \le\frac{(1-c)^2}{2c}\le\tfrac95a^4,\qquad
+ c^2\le1-\tfrac{89}{30}a^2 .
+\]
+The latter bound follows by expanding $c^2$ and using
+$a^2\le81/625$. Thus
+\[
+ c-1-\log c+\tfrac{27}{50}u^2
+ \le\left(\tfrac{27}{50}+\tfrac{99}{500}a^2\right)a^2
+ \le\tfrac35a^2 .
+\]
+This proves \eqref{eq:small-factor} in all cases.
+
+Multiply \eqref{eq:small-factor} over the $m$ other roots.
+Their radii sum to $n-a$ and their chosen real directions sum
+to $-1$. Hence the exponent sums to $c+3ma^2/5$.
+Using \eqref{eq:aa} proves \eqref{eq:smallscale}.
+
+For $6\le m\le30$, the right side of \eqref{eq:smallscale} is at
+most $1+(3m/5-5/3)81/625$. On the other hand, $\log x\le x-1$
+at $x=16/(m+1)$ implies
+\[
+ \log(m+1)\ge4\log2+1-\frac{16}{m+1}
+ \ge4\log2+1-\frac{16(37-m)}{217}.
+\]
+The last inequality is equivalent to $(m-6)(30-m)\ge0$.
+The slope $16/217$ of this affine lower bound is smaller than
+$243/3125$, the slope of the proposed upper bound, so compare them
+at $m=30$. As $\log2>2/3$ by the positive series above, the lower
+bound there exceeds $293/93$, whereas the upper bound equals
+$1948/625<293/93$. This is a contradiction.
+\end{proof}
+
+\subsection{Covering the parameter space}\label{sec:primitive-run}
+
+We now finish the finite comparisons. By Section~\ref{sm:check}
+the unresolved degrees five and six have
+$1/4<a\le(m+3)/2$ and $|\mu|\le.94$.
+For $7\le n\le31$, set aside the two exceptional configurations
+listed in Theorem~B. Theorems~\ref{th:ninetenths}
+and~\ref{th:ranks7} give $|\mu|<.9$ and $a<a_0$, since
+$d_a\ge1$. For $n=30,31$ we may replace $a_0=m/6$ by $5$.
+Use Lemma~\ref{lem:smallscale} for the lower endpoint $.36$ in
+degrees $16$ through $31$. For $7\le n\le15$ the files cover the
+slightly larger interval starting at $.14$. This weaker bound also
+follows directly from \eqref{eq:aa} by the nine integer comparisons
+\[
+ (50n+7(n-2))^{n-1}< n\,\big(50(n-1)\big)^{n-1}
+ \qquad (7\le n\le15).
+\]
+
+At each degree intersect the radius interval in the table below with
+successive intervals $[i/5,(i+1)/5]$, using all intersections of
+positive length. The closed intervals cover every point, including
+an upper endpoint which is itself a multiple of $1/5$. For example,
+in degree six the last interval is $[19/5,4]$. Multiply each
+intersection by $[0,r]^2$ in the variables $l,I$, with $r=.94$
+for $n=5,6$ and $r=.9$ for the other degrees. Nonnegativity of
+$l$ follows from \eqref{eq:box}. This gives all initial boxes.
+
+\begin{center}
+\small
+\begin{tabular}{@{}ccrrrrr@{}}
+\toprule
+$n$ & Radius interval & Trees & Omitted & Quadrature & Rotated & Samples\\
+\midrule
+5 & $[.25,3.5]$ &17&215&7\,758&0&19\,079\\
+6 & $[.25,4]$ &19&359&6\,275&0&19\,650\\
+7 & $[.14,3.4]$ &17&615&9\,181&0&35\,789\\
+8 & $[.14,3.5]$ &18&588&5\,972&0&24\,272\\
+9--15 & $[.14,4]$ &140&7\,796&62\,192&0&359\,220\\
+16--19 & $[.36,4.2]$ &80&3\,838&16\,714&3\,923&258\,839\\
+20--22 & $[.36,4.4]$ &63&2\,953&13\,286&3\,671&167\,770\\
+23--24 & $[.36,4.45]$ &44&2\,196&9\,548&2\,735&133\,017\\
+25--29 & $[.36,5.1]$ &125&6\,777&27\,658&7\,917&444\,090\\
+30--31 & $[.36,5]$ &48&3\,141&12\,733&3\,622&227\,141\\
+\midrule
+Total &&571&28\,478&171\,317&21\,868&1\,688\,867\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The column headed \emph{Trees} counts initial boxes. The next three
+columns give mutually exclusive types of terminal boxes. The last
+counts entries in the signed lists, including repetitions. An empty
+list contributes zero samples. The following rules explain how the
+certificates exclude these boxes.
+
+\begin{enumerate}
+\item A split chooses one coordinate, rounds the midpoint of its
+two bounds down at scale $10^{10}$, and forms two closed children
+with this common face. The rounded point belongs to the parent
+interval because both endpoints are on the same grid.
+\item An omission requires one of the strict inequalities
+\[
+ l_-^2+I_-^2>r^2,\qquad
+ a_-(l_-^2+I_-^2)>2l_+ .
+\]
+The first contradicts the mean bound and the second contradicts
+\eqref{eq:box}.
+\item For a quadrature box, use either $z=0$ with endpoint bound
+one, or the specified affine row with $n\ge n_0$, $a_+\le B$
+and $0\le z=z_1\le a_-$. The upper bound on $P|p(z)|$
+from \eqref{eq:ep-bound} is then
+\[
+ (a_+-z)\exp\big(\lambda(n-a_-)+xa_-+mL-u
+               -n[x(a_--l_+)+yI_-]\big).
+\]
+Indeed $\lambda,x,y$ are nonnegative and the coefficient of $a$
+in the exponent is $-\lambda-mx$.
+Compute the lower bound in \eqref{eq:score}, and subtract the
+loss in \eqref{eq:move-base} or the smaller valid loss given by
+Lemma~\ref{lem:move-sharp}. The test succeeds if $n$ times this
+lower bound strictly exceeds the endpoint upper bound. This
+contradicts \eqref{eq:goal}.
+\item A rotated box uses Section~\ref{sec:rotation}. In the
+certificates $s=256j/(16384+j^2)$ and
+$c=(16384-j^2)/(16384+j^2)$ for $0\le j<128$. Direct expansion
+gives $s^2+c^2=1$. A positive mesh size $N$ is supplied.
+If an affine row is used, verify $n\ge n_0$, $a_+\le B$,
+$5B\le3H$, $y=v=0$ and $[a_-s,a_+s]\subseteq[z_0,z_1]$.
+The proposed square-root bounds for the endpoint and the
+mesh panels are checked by squaring. The resulting contradiction
+is to \eqref{eq:rotated}.
+\end{enumerate}
+
+\paragraph{A box that can be checked by hand.}
+The first tree in degree five contains
+\[
+ a\in[.25,.325],\qquad l,I\in[0,.235].
+\]
+Take $\beta=z=0$ and the empty list. Then
+$c_0=1$, $c_1\ge-4(.235)$, $c_2\ge-2-6(.235)^2$,
+$c_3\ge-4$ and $c_4\ge-1$. Substituting $s=1/4$ in
+\eqref{eq:score} and subtracting the length $.075$ yields
+\begin{align*}
+ 5\int_0^a g(y)\,dy
+ &\ge5\left(s-4(.235)\frac{s^2}{2}
+ -(2+6(.235)^2)\frac{s^3}{3}-s^4-\frac{s^5}{5}-.075\right)\\
+ &=\frac{496823}{768000}.
+\end{align*}
+Here even the elementary endpoint estimate following \eqref{eq:goal}
+suffices in place of the certified affine row, since
+\[
+ P|p(0)|\le .325\left(\frac{5-.25}{4}\right)^4
+ =\frac{1694173}{2621440}<\frac{496823}{768000}.
+\]
+The example illustrates why a leaf with no nodes can still give
+a strict contradiction.
+
+\begin{proof}[Conclusion of Proposition~\ref{prop:finite-comparison}]
+A successful test on a terminal box excludes every admissible triple
+in that box. If both children of a split have this property then so
+does the parent, by the closed covering property. Induction on the
+finite tree therefore excludes the initial box. In particular no
+error tolerance or genericity assumption removes a boundary case.
+
+The finite computations enter the proof as follows. The indicated
+tests are implemented as functions on integers and finite lists.
+Lean proves that a true value of the appropriate function implies
+the corresponding mathematical assertion. To apply this implication,
+one must still prove that the test on each specific input returns
+true. The certificates in \texttt{SevenData} and the
+\texttt{Batch} modules provide these proofs by reduction in the Lean
+kernel. For example, a proposed proof of the equality between a
+test value and \texttt{true} by reflexivity can be accepted only
+if the two sides are definitionally equal. Here the test reduces by
+its defining equations and exact integer arithmetic. Assembly of the
+individual proofs uses the two-child implication above. This verifies
+the data underlying the table and proves Proposition~\ref{prop:finite-comparison}.
+\end{proof}
+
+\section{A comparison uniform in the degree}\label{sec:parts}
+The direct projection uses control of the phase of $L$, which can
+vary rapidly for large $m$. To avoid tracking the phase, integrate
+the derivative of $(1-ty)L(y)$ and use the known primitive of $L$
+for part of the result. The remaining integrand contains a factor
+$y-h$. Choosing $h$ close to the part of the interval where $|L|$
+is largest reduces this error. We will use this freedom both for
+finite comparisons and for bounds valid in all sufficiently large
+degrees.
+
+\begin{lemma}\label{lem:parts}
+Take $a>0$, $0\le z\le a$, $0\le c\le a-z$, $c<1$, $0\le h<1$, and let
+$t=0$ or $t=1/a$. For $0\le y\le c$ put
+\[
+ K(y,h)=\EE\frac{|q(q-t)|}{|1-yq|\,|1-hq|}.
+\]
+With $V$ as in Lemma~\ref{lem:schur},
+\begin{align}
+ 1&\le(1-tc)|L(c)|+m\int_0^c|y-h|K(y,h)|L(y)|\,dy\nonumber\\
+ &\quad+\left|\frac tm+(1-th)V(h)\right|
+ \left(m\int_c^{a-z}|L(y)|\,dy+\frac mn P|p(z)|\right).
+ \label{eq:parts}
+\end{align}
+\end{lemma}
+\begin{proof}
+Differentiate $(1-ty)L(y)$. The result is
+$-m(t/m+(1-ty)V(y))L(y)$. Subtract and add the coefficient at $h$,
+using
+\[
+ (1-ty)V(y)-(1-th)V(h)
+   =(y-h)\EE\frac{q(q-t)}{(1-yq)(1-hq)} .
+\]
+Now integrate from zero to $c$. The constant coefficient multiplies
+$\int_0^c L=\int_0^{a-z}L-\int_c^{a-z}L$. Use \eqref{eq:goal}
+for the modulus of the full integral and the triangle inequality for
+the rest. When $z=a$ this integral is zero, so the identity still
+holds. The part beyond $c$ is allowed to contain zeros.
+\end{proof}
+For $t=0$ the bounds
+\begin{equation}\label{eq:kernel}
+ K(y,h)\le\frac{1+yh+(y+h)l}{(1-y^2)(1-h^2)},\qquad
+ |V(h)|\le|\mu|+\frac h{1-h}
+\end{equation}
+follow from $(1-y^2)/|1-yq|\le1+y\Re q$ and
+$V(h)-\mu=h\EE(q^2/(1-hq))$. For the first inequality, use
+$|1-yq|\ge1-y\Re q$ and $(\Re q)^2\le1$.
+
+\subsection{Three bounds for a product}
+From now on $g(y)=-\log|L(y)|/m$, with value $+\infty$ at a zero.
+It is nonnegative on $[0,a]$ by Lemma~\ref{lem:deriv}.
+To keep track of changes in the
+moduli of the factors, set
+\[
+ X=\frac{|1-aq|-1}{a},\qquad
+ \delta=1-\EE|1-aq|,\quad s=\EE|q|^2,\quad
+ v=\EE X^2=s-\frac{2l}a+\frac{2\delta}{a^2}.
+\]
+The last identity follows by expanding the square and using
+$\EE|1-aq|^2=1-2al+a^2s$. The reverse triangle inequality
+gives $|X|\le|q|$, and \eqref{eq:box} gives $\delta\ge0$.
+With $Z=|q|^2-X^2$ we have
+\[
+ 2(\Re q+X)=a Z,\qquad
+ (1+yX)^2-|1-yq|^2=y(a-y)Z .
+\]
+For $0\le y\le a$ we have
+\begin{equation}\label{eq:radial}
+ g(y)\ge\max\left\{
+ ly-\frac{y^2}2,\quad
+ \frac{ly(1-y/a)}{1+y},\quad
+ \frac{v y^2}{2(1+2y/3)}+\frac{ly(1-y/a)}{(1+y)^2}\right\}.
+\end{equation}
+The first bound follows from Lemma~\ref{lem:deriv} and
+$\log u\le u-1$. For the second, $1+yX\ge0$ and the sum of the
+two moduli compared in the squared identity is at most $2(1+y)$.
+Thus $1-|1-yq|\ge-yX+y(a-y)Z/(2(1+y))$. Average, using
+$\EE X=-\delta/a$ and $\EE Z=2(l-\delta/a)/a$, and drop the
+nonnegative coefficient times $\delta$. For the third, divide the squared identity by
+$(1+yX)^2$ and use $-\log(1-r)\ge r$ to obtain
+\[
+ -\log|1-yq|\ge-\log(1+yX)+\frac{y(a-y)Z}{2(1+y)^2}.
+\]
+The remainder after the linear term of $-\log(1+yX)$ is
+$\int_0^y u X^2/(1+uX)\,du$. Replace the denominator by $1+u$
+and use convexity of $1/(1+u)$ with density $2u/y^2$. This gives
+$y^2X^2/(2(1+2y/3))$. Average as before. Endpoints where a
+logarithm diverges follow by a limit.
+
+\subsection{Two elementary integration and rounding estimates}
+We record two formulas to be used in all three ranges of the radius.
+For $H\ge0$ and $D>0$,
+\begin{equation}\label{eq:shiftgauss}
+ \int_0^\infty |x-H|e^{-Dx^2}\,dx
+ \le \frac1{2D}-\frac H2\sqrt{\frac\pi D}+H^2.
+\end{equation}
+Indeed, write $|x-H|=x-H+2(H-x)_+$, where $v_+=\max(v,0)$.
+The last term integrates to at most $H^2$ after replacing its
+exponential by one. The integral of $xe^{-Dx^2}$ follows by
+differentiation. For the constant term one can square the integral
+of $e^{-Dx^2}$ up to a finite endpoint $A$, integrate over the square
+$[0,A]^2$ and enclose that square between quarter disks of radii
+$A$ and $\sqrt2 A$. In polar coordinates the two disk integrals
+both tend to $\pi/(4D)$. This proves the required Gaussian integral.
+
+Let $T_j(s)=\sum_{i=0}^j s^i/i!$. For $j=3$ or $7$ and $s\ge-1$,
+$0<T_j(s)\le e^s$. Taylor's formula has a nonnegative remainder
+since $j+1$ is even. Positivity follows on $[-1,0]$ by grouping
+successive terms of even and odd index. Thus for any positive
+integer $N$,
+\begin{equation}\label{eq:exphigh}
+       e^v\le T_j(-v/N)^{-N}\qquad(v\le N).
+\end{equation}
+The right side is rational when $v$ is rational. In an upper bound
+we may first replace the true exponent by a larger rational $v$.
+Integer division followed by the addition of one in the last place
+gives an upper rounding, even if the division was exact. A lower
+rounding simply discards the remainder. The choice $(j,N)=(3,16)$
+will serve near zero and beyond radius two. In the intermediate
+range we use $(7,32)$.
+
+\section{A selection close to a median}\label{sec:smallradius}
+Assume $m\ge31$, $0<a\le .36$, $d_a\ge1$ and $|\mu|\le .9$.
+Here we use the scaled variables
+\[
+ \lambda=ma^2,\qquad u=l/a,\qquad j=I/a,\qquad B=.36 .
+\]
+They measure the length of the integration interval and the two
+components of the mean on the scale of the selected radius.
+The lower bound on $\lambda$ is particularly simple. By
+Lemma~\ref{lem:smallscale} and $n=m+1\ge32$,
+\[
+  3.4<5\log2\le\log n\le 1-\tfrac53a^2+.6\lambda .
+\]
+Consequently $\lambda>4$. The lower bound on $\log2$ already
+follows by retaining the first two terms of
+$2\sum_{i\ge0}3^{-2i-1}/(2i+1)$.
+
+\subsection{A translated endpoint}
+Let $d^2+f^2=1$, $R\ge0$, $0\le z\le.234$ and $|v|\le.12$.
+We first prove
+\begin{align}
+ \log|R(d+if)-z|&\le R-1-zd-v(R-1)\nonumber\\
+ &\qquad+.66z^2 f^2+.57v^2+vzd.\label{eq:nearlog}
+\end{align}
+At zero distance we interpret the bound after exponentiating.
+At $R=0$, $z>0$, use $\log z+1+z+.12+.12z<0$. Indeed the
+left side increases in $z$, and $e^{1+.234+.12+.12\cdot.234}<4.1$
+by \eqref{eq:exphigh}. For the other possible maxima put
+$w=R-zd$, $h=1-v$. The function
+$\tfrac12\log(w^2+z^2 f^2)-hw$ tends to $-\infty$ at infinity.
+At an interior maximum $W=hw$ is the larger root of
+$W(1-W)=h^2z^2f^2$, by differentiation. A zero of the distance
+cannot be a maximum. Since $h^2z^2f^2\le1.12^2\cdot.234^2<.925\cdot.075$,
+we have $W\ge.925$ because $W(1-W)$ decreases from $1/4$ to
+zero on $[1/2,1]$. The excess over the first line on the right
+of \eqref{eq:nearlog} is
+\[
+ \tfrac12\log W+1-W-\log h-v+vzd .
+\]
+The first two terms sum to at most
+$(1-W)(1+W)/4=h^2z^2 f^2(1+W)/(4W)\le.66 z^2 f^2$,
+since $\log(1-r)\le-r-r^2/2$ on $0\le r<1$.
+Integration of $s/(1-s)$ from zero to $v$ gives
+$-\log h-v\le v^2/(2\cdot.88)\le.57v^2$, as required.
+
+Take $.35\le b\le1$, $z=a(1-b)$, and choose $x,y\ge0$ with
+$x^2+y^2\le1/9$. Put $v=a(xd+yf)$, so $|v|\le a/3\le.12$.
+Let $G$ be any upper bound on the unit circle for the quadratic
+\[
+ .66(1-b)^2 f^2+.57(xd+yf)^2+(1-b)d(xd+yf).
+\]
+We apply \eqref{eq:double-support} with slopes $ax,ay$, radial
+coefficient one, intercept $-1+Ga^2$, and direction coefficients
+$ax-z,ay$. Set $X=a/3$, $H=2$ and take the radius cutoff in
+Section~\ref{sec:endpoint} equal to $a$, with $n_0=n$. Indeed
+$(n/m)X(2-1/2)\le(32/31)\cdot.18<\log 2$.
+The first support is precisely \eqref{eq:nearlog} with the
+quadratic terms replaced by $Ga^2$. For the second, the permitted
+intercept increase is
+\[
+ (a/3)(3-a)-a^2x/2\ge a-a^2/2\ge .8a .
+\]
+On $0\le R\le1.6$ the change of slope costs at most
+$R(X-v/2)\le.8a$. For $R\ge1.6$, the second slope is
+$1-X-v/2\ge.82$, whereas the derivative of the logarithm on the
+left is at most $1/(R-z)\le1/(1.6-.234)<.82$. This extends the
+second bound to the entire ray. At a zero root the two affine
+inequalities extend to the closed unit disk by convexity.
+
+Substituting in \eqref{eq:ep-bound} gives
+\begin{equation}\label{eq:nearend}
+ P|p(z)|\le ab\exp\{1-ab+\lambda[G-x(1-u)-yj]\}.
+\end{equation}
+In obtaining this exponent we discarded
+$ax(l-1)-a^2yj\le0$, using $l\le.9$.
+
+\subsection{The comparison on the rectangle}
+In \eqref{eq:parts} take the unweighted form, $c=ab$, $h=ak$,
+$0\le k\le.3$. With $r$ the integration variable divided by $a$,
+\eqref{eq:radial} and the squared modulus bound give $|L(ar)|\le F(r)$,
+where, putting $B=.36$,
+\[
+ F(r)=\exp\!\left(-\lambda\max\left\{
+ ur-\tfrac12r^2,\quad\frac{ur(1-r)}{1+Br},\quad
+ \frac{(1-2u)_+r^2}{2(1+2Br/3)}
+       +\frac{ur(1-r)}{(1+Br)^2}\right\}\right).
+\]
+Indeed the second moment of $(|1-aq|-1)/a$ is at least $1-2u$.
+To see this directly put $\delta=1-\mathbb E|1-aq|$. Since
+$\mathbb E|\zeta|\le1$ and $|\zeta|\ge1-a$,
+$(1-a)\mathbb E(1-|q|)\le\EE(|\zeta|(1-|q|))\le\delta$.
+Since $1-a\ge a^2$ and $1-|q|^2\le2(1-|q|)$,
+$\mathbb E|q|^2-2u+2\delta/a^2\ge1-2u$.
+
+For $4\le\lambda\le256$, $0\le u\le2$, the following quantity
+must be at least one for every allowable $b,k,x,y$.
+\begin{align}
+ F(b)&+\lambda\int_0^b |r-k| F(r)
+ \frac{1+B^2(kr+(k+r)u)}{(1-B^2k^2)(1-B^2r^2)}\,dr\nonumber\\
+ &+bB^2\left(\min\{2.5,\sqrt{u^2+j^2}\}+\frac{k}{1-Bk}\right)
+ \exp\!\left(1-bB+\lambda[G-x(1-u)-yj]\right).
+ \label{eq:nearcheck}
+\end{align}
+The kernel bound uses $a\le B$. In the last term we used
+$|V(h)|\le\min(.9,a\sqrt{u^2+j^2})+h/(1-h)$,
+\eqref{eq:nearend}, $m/n\le1$, and the increase of $a e^{-ab}$
+and $a^2 e^{-ab}$ up to $B$.
+
+\paragraph{Verification on the compact rectangle.}
+We describe the exact test used by \texttt{NearEngine} and
+\texttt{NearReplay}. A certificate for
+$[4,256]\times[0,2]$ either cuts one coordinate at a rational value
+and supplies both closed children, or specifies $b,k$ on the grid
+of step $1/200$ and an upper bound for the last line of
+\eqref{eq:nearcheck}. The endpoints of the two coordinates are in
+units of $10^{-3}$ and $10^{-4}$, respectively.
+We verify each terminal rectangle as follows.
+
+\begin{enumerate}
+\item On $[r_0,r_1]=[i/200,(i+1)/200]$ bound the three expressions
+in the maximum defining $F$ downwards. In the first use
+$u_-r_0-r_1^2/2$. In the second and third use $r_0$ in positive
+numerator factors $r,r^2$, use $r_1$ in $1-r$ and in the
+denominators, and use $u_-$ in positive terms and $u_+$ in
+$(1-2u)_+$. We may include zero in the maximum. Apply
+\eqref{eq:exphigh} to the negative of this lower bound times
+$\lambda_-$. The same test with both endpoints set to $b$ bounds
+$F(b)$.
+\item Bound the rational kernel from above using $u_+$ and $r_1$.
+Since $k$ is a mesh point, the integral of $|r-k|$ on each mesh
+interval is exactly its length times its value at the midpoint.
+Multiply the sum by $\lambda_+$.
+\item For the endpoint supply consecutive intervals covering $j\ge0$.
+Each has its own $x,y$ in hundredths. For a quadratic
+$s d^2+t f^2+qdf$ take an upper rounding of
+$(s+t+\sqrt{(s-t)^2+q^2})/2$ for $G$. This follows by
+Cauchy--Schwarz applied to $(d^2-f^2,2df)$, a unit vector.
+On a band $[j_-,j_+]$ use $u_+,j_-$ in the exponent and choose
+the more expensive endpoint of $\lambda$ according to its sign.
+For the norm use $\min(2.5,\sqrt{u_+^2+j_+^2})$. The final band
+extends to infinity using $2.5$ alone. The upper bounds for $G$
+and the norm are verified by squaring with scales $10^6$ and $10^4$,
+respectively. The endpoint exponent is checked to be at most three.
+\end{enumerate}
+With a working scale of $10^9$, the sum of the three upper bounds
+must be strictly less than one. For instance the first rectangle
+of \texttt{NearReplay00} has $\lambda\in[4,4.492]$,
+$u\in[0,.0312]$, $b=.5$, $k=.2$. The first of its seven bands
+uses $0\le j\le.6942$, $x=.33$, $y=0$, $G=.227074$ and norm
+bound $.6950$. All seven use the same endpoint cap $.092489006$.
+
+Every real point lies in at least
+one closed child at every cut, and every $j$ lies in one of the
+verified bands. The proofs in \texttt{NearEstimate} apply these tests
+on 205 terminal rectangles with 1,019 endpoint bands. This contradicts
+\eqref{eq:nearcheck} throughout the compact rectangle.
+
+\subsection{The two unbounded ranges}
+If $u\ge2$, use $b=1$, $h=z=0$. The first entry in the maximum
+for $F$ is at least $1.5r$ on $[0,1]$. Also
+$K(ar,0)\le1/(1-B)<1.6$, by the reverse triangle inequality.
+At zero, $P|p(0)|\le ae^{1-a}$ by \eqref{eq:goal} and the
+arithmetic--geometric mean estimate following it. Thus the right
+side of \eqref{eq:parts} is at most
+\[
+ e^{-6}+\frac{1.6}{1.5^2\cdot4}+.9B e^{1-B}<1 ,
+\]
+where the middle term uses the integral of $r e^{-1.5\lambda r}$
+over the whole positive axis.
+
+Suppose now that $\lambda\ge256$. For $u\ge.55$ use the same choices.
+On $[0,1/2]$, $ur-r^2/2\ge.3r$. On the other half the same
+concave quadratic is at least $.05$, by checking the endpoints.
+The upper bound in this case is
+\[
+ (1+1.6\lambda)e^{-.05\lambda}
+ +\frac{1.6}{.3^2\lambda}+.9B e^{1-B}<1.
+\]
+For $u\le.55$ use $b=.85$, $x=.2$, $y=0$, $k=.65/\sqrt\lambda$.
+Here $G=.0528$ is admissible, so the coefficient of $\lambda$ in
+\eqref{eq:nearend} is at most $.0528-.2(1-.55)<-.037$.
+On $[0,1/3]$ the third entry in the maximum defining $F$ is at
+least $.46r^2$ and on $[1/3,.85]$ it is at least $.037$.
+Indeed it is affine for $0\le u\le1/2$ and increasing thereafter.
+At $u=0$ use $1+2Br/3\le1.08$ on the first interval and
+monotonicity on the second. At $u=1/2$ use
+$(1-r)/(2r(1+Br)^2)$ at $1/3$ for the first comparison.
+For the second use $r(1-r)\ge.85(1-.85)$ and $r\le.85$ in
+the denominator.
+
+From $h=ak\le .36\cdot.65/16$ and
+$K(ar,h)\le1/((1-ar)(1-h))$, the two pieces have kernel
+bounds $1.16$ and $1.5$, respectively. In the first integral put
+$Y=\sqrt\lambda\,r$ and apply \eqref{eq:shiftgauss} to obtain
+\[
+ 1.16\int_0^\infty |Y-.65|e^{-.46Y^2}\,dY
+ \le1.16\left(\frac1{.92}-.65\sqrt{\frac\pi{1.84}}+.65^2\right)<.78.
+\]
+By \eqref{eq:kernel} we have $|V(h)|<1$. All the other terms
+sum to at most
+$(1+1.5\lambda)e^{-.037\lambda}+.36e^{1-.037\lambda}<.04$.
+For the displayed numerical comparisons use $\pi>3.14$,
+$e^{.64}<1.9$ by \eqref{eq:exphigh}, and $e^3>20$ and
+$e^{.47}>1.5$ from the exponential series. For $D\ge.037$, $\lambda e^{-D\lambda}$ decreases from
+$\lambda=256$ onwards. This proves the exclusion near the median.
+
+\section{A selection between radii .36 and two}\label{sec:central}
+Assume $.36\le a\le2$, $m\ge31$, $d_a\ge1$ and $|\mu|\le.9$.
+A common scale for the initial integral and its exponential factor
+allows us to handle all $m\ge12\,000$ analytically. The remaining
+closed boxes have finite degree endpoints.
+
+\subsection{A uniform lower bound on the scale}
+Use $v,s,\delta$ from Section~\ref{sec:parts}. Define
+\[
+ E=m(v+2l/a)=\sum_j |q_j|^2+
+      \frac2{a^2}\sum_j(1-|\zeta_j|\,|q_j|).
+\]
+Thus $E\ge ms$. In fact
+\begin{equation}\label{eq:energylower}
+ E\ge m/4.
+\end{equation}
+To see this, let $r=|q|$ and $b=|\zeta|$. We claim
+$a^2/4\le a^2r^2+2b(1-r)$. For $r\ge1/2$ the first term suffices.
+For $r<1/2$ use
+\[
+ 2b(1-r)\ge b\ge 1/r-2\ge 2-4r\ge 1-4r^2
+     \ge a^2(1/4-r^2).
+\]
+The second inequality follows from $a\le2$ and
+$1/r=|a-\zeta|\le a+b$. The next two follow from
+$(1-2r)^2\ge0$. Sum the claim and use $\sum b\le m$.
+
+\subsection{The analytic cutoff}
+Suppose $m\ge12\,000$. If $l\ge3a/5$, take $t=h=z=0$ and $c=.01$.
+On $[0,c]$ we have $ly-y^2/2\ge20y^2$, since $l\ge.216$.
+On $[c,a]$ this quadratic is at least $.002$, as is seen by
+substitution of the two endpoints. Hence
+$ m|L(y)|\le m e^{-.002m}<.01$ on that interval.
+The boundary term in \eqref{eq:parts} is at most $.01$.
+Using $K(y,0)\le1/.99$, the initial integral is at most
+\[
+ \frac m{.99}\int_0^\infty y e^{-20my^2}\,dy=\frac1{.99\cdot40}<.05.
+\]
+The final integral including $m$ is at most $.02$. Since
+$P|p(0)|\le1$ and $|V(0)|\le.9$, the total is at most
+$.06+.9(1+.02)<1$.
+
+Now suppose $l\le3a/5$. Use
+\[
+ t=0,\qquad c=.12,\quad z=.06,\quad h=.65/\sqrt E\le.015 .
+\]
+The third bound of \eqref{eq:radial} gives $|L(y)|\le e^{-E G}$
+whenever
+\[
+       2G(1+2y/3)\le y^2,\qquad 2G(1+y)^2\le y(a-y).
+\]
+Indeed the first controls the term with coefficient $v$, the
+second the term with coefficient $2l/a$. On $[0,c]$ take
+$G=.46y^2$. Both inequalities follow from
+$.92(1+.08)<1$ and $.92\cdot.12(1.12)^2<.36-.12$.
+On $[c,a-z]$ take $G=1/200$. The first comparison holds at $.12$
+and the difference increases. For the second use $a-y\ge.36-y$
+on $[.12,.30]$ and $a-y\ge.06$ on $[.30,2]$. Each resulting
+difference is concave in $y$ and nonnegative at its two endpoints.
+
+The kernel in the initial integral satisfies
+\[
+ m K(y,h)\le \frac{ms}{(1-y)(1-h)}\le 1.16 E.
+\]
+Consequently \eqref{eq:shiftgauss}, with variable $\sqrt E\,y$,
+gives the same upper bound $.78$ as in Section~\ref{sec:smallradius}.
+Since $E\ge m/4$, we have
+$(m+1)e^{-E/200}\le(m+1)e^{-m/800}<.01$. This last function
+decreases in our range and $e^{15}>2.7^{15}>1\,200\,100$.
+It follows that the boundary term and the last integral including
+$m$ are bounded by $.01$ and $.02$, respectively.
+
+For completeness, the endpoint bound follows from the two affine
+supports in \eqref{eq:double-support}. In the notation of
+Section~\ref{sec:endpoint} take $n_0=12\,001$ and
+\[
+ B=2,\quad H=6,\quad x=X=.08,\quad y=0,\quad
+ \lambda=1,\quad L=-1+.0085,\quad u=.02,\quad v=0 .
+\]
+The scalar condition holds because $(12001/12000)\cdot.08(6-1/6)<.5<\log6$.
+Apply \eqref{eq:nearlog} first with slope parameter $.08d$.
+Its quadratic terms are
+$.66(.06)^2 f^2+(.57(.08)^2+.08\cdot.06)d^2\le.0085$.
+For the second slope take the parameter $.08+.04d$. Relative to the
+first support the constant and direction terms increase by at most
+$.12$ before the quadratic terms, and the latter are at most
+$.66(.06)^2+.57(.12)^2+.12\cdot.06$. This total is less than $.192$,
+which is smaller than the allowed increase $C=.48$.
+Since $a-l\ge .144$, the exponent of \eqref{eq:ep-bound} is at most
+\[
+ 1-.92 a-.02+.0085m-.08(m+1)\cdot.144<-30.
+\]
+Thus $P|p(.06)|\le2e^{-30}<.01$. Finally
+$|V(h)|\le.9+.015/.985<1$. Substitution in \eqref{eq:parts}
+now gives the contradiction $1\le.78+.01+.02+.01$.
+These are the estimates of \texttt{CentralCutoff}.
+
+\subsection{The finite degree interval}
+It remains to check $31\le m\le11\,999$. We give the test in
+real variables first. All the bounds used to implement it are
+rational and outward rounded. Write a box as
+\[
+ A\le a\le B,\qquad l_-\le l\le l_+,\qquad M\le m\le N .
+\]
+By \eqref{eq:box} and the bound on $|\mu|$, the initial box is
+$[.36,2]\times[0,.9]\times[31,11\,999]$, and
+\[
+ 0\le I\le
+ \sqrt{\max\{0,\min(.81,2l_+/A)-l_-^2\}}.
+\]
+When we divide the interval for $I$ into smaller intervals we call
+each one a band. The last band must reach at least the stated upper
+bound. For a band $I\in[j,J]$ choose $z,h,c$ separately, subject to
+$z\ge0$, $0\le h\le.2$, $0\le c\le.8$ and $c+z\le A$.
+
+\paragraph{Kernel and prefactor.}
+When $A<1$ use $t=0$ and \eqref{eq:kernel}. Otherwise use $t=1/a$
+and the completed average $\EE_*$ with weights $|\zeta|/m$,
+adding the missing mass at an auxiliary point. Put $r=|q|$,
+$w=r(q-t)/|q-t|$ on the positive weights and $w=q=0$ at
+the auxiliary point. A critical point with $q=t$ has weight zero.
+Since $|\zeta|=|q-t|/(tr)$,
+\[
+ \EE_* w=a\mu-1,\qquad
+ K(y,h)=t\EE_*\frac{|q|^2}{|1-yq|\,|1-hq|}.
+\]
+Also $|q-w|\le t+\big||q-t|-r\big|\le2t$. Applying the
+product estimate used for \eqref{eq:kernel} in this average gives
+\begin{equation}\label{eq:innerK}
+ K(y,h)\le t\frac{1+yh+(y+h)\min(1,al-1+2t)}
+                        {(1-y^2)(1-h^2)}.
+\end{equation}
+The coefficient of $y+h$ is nonnegative since $a\le2$.
+Both bounds for $K$ therefore increase with $y$ in the initial
+integral. We bound the absolute value of the coefficient in the
+last line of \eqref{eq:parts} by $t/m+(1-th)|V(h)|$.
+For $|V(h)|$ use the smaller of the simple bound in
+\eqref{eq:kernel} and the modulus of the center plus the radius
+in Lemma~\ref{lem:schur}. For the latter one may use
+$1-2l_+ h+h^2$ as a lower denominator, $1-l_-^2-j^2$ as an
+upper bound on $1-|\mu|^2$, and $J$ as an upper bound on $I$.
+More explicitly, put $D_0=1-2l_+h+h^2$ and
+$r_0=h(1-l_-^2-j^2)_+/((1-h^2)D_0)$. The real coordinate
+of the center is $(l-h)/(1-2lh+h^2)$ plus a nonnegative radius.
+Bounding its positive and negative parts separately gives
+\[
+ |V(h)|\le r_0+\sqrt{(J/D_0)^2+
+  \max\{(h-l_-)_+/D_0,\ (l_+-h)_+/D_0+r_0\}^2}.
+\]
+For the bound on the full coefficient use $1/A$ as an upper bound
+for $t$ and $1/B$ as a lower bound when $A\ge1$, and zero for
+both otherwise.
+
+\paragraph{Two additional moment estimates.}
+To apply \eqref{eq:radial}, a lower bound for $E/m$ gives one
+for $v$ by subtracting $2l_+/A$ and then taking the maximum
+with zero. We always have \eqref{eq:energylower}. When
+$B^2+B\le1$, the proof in Section~\ref{sec:smallradius} gives
+$E/m\ge1$ because $1-a\ge a^2$. We may also use $E/m\ge s$
+with either of the following lower bounds. For $b=\min(1,1/a)$,
+\[
+ (b-r)_+^2\le (1/r-1)|1-aq|,\qquad
+ s\ge b^2-2\sqrt{al}.
+\]
+Indeed for $r<b$ each factor on the right is at least $b-r$,
+by $1/r\ge1$ and $1-ar\ge b-r$. Their product is
+$|\zeta|(1-r)$, whose mean is at most $\delta\le al$ by
+\eqref{eq:box} and the triangle inequality. Now average
+$r^2\ge b^2-2(b-r)_+$ and apply Cauchy--Schwarz.
+
+When $a>1$ we also have
+\[
+ s\ge \frac{1-2al/(1-t)}a,\qquad t=1/a .
+\]
+Indeed $as=l+\EE_*\Re(q\bar w)$ by expanding the definition of $w$.
+We claim
+\[
+ 1-\Re(q\bar w)\le\frac2{1-t}(1+\Re w).
+\]
+At the auxiliary point or when $r\le t$ the right side is at least
+two. For $r>t$, put $j_0=\Re q/r$ and use
+$r-tj_0\ge t-rj_0$ to obtain
+$\Re(q\bar w)\ge-r\Re w$. Moreover
+$1+r\Re w\le2(1+\Re w)$ since $1+(2-r)\Re w\ge(1-r)^2$.
+Average the claim and recall $\EE_* w=a\mu-1$.
+On a whole box with $A>1$, a usable lower bound results by replacing
+$al$ by $Bl_+$ and $1-t$ by $1-1/A$ in the numerator, discarding
+negative results and dividing by $B$.
+
+\paragraph{Four rules for a mesh interval.}
+On $[x,y]$ we require a constant $G$ with $g(u)\ge G$ for
+$u\in[x,y]\cap[0,a]$. A separate rule can be used at $x=y=c$.
+\begin{enumerate}
+\item Zero is always valid.
+\item For $0<y\le A$, divide the three bounds in \eqref{eq:radial}
+by $u^2$. Each is decreasing on $0<u\le y$.
+Evaluate at $y$ using $l_-,A$ and the lower bound on $v$.
+Multiply the largest nonnegative bound, allowing zero, by $x^2$.
+This also works for $x=0$.
+\item Take a critical support from Section~\ref{sec:critical-rows}
+with reference radius $A_0$ and node $Y$ satisfying
+$y\le Y\le\min(A,.8)$, $Y>0$. Write $G_Y$ for its lower
+bound on $g(Y)$, allowing zero. For $0<u\le Y$,
+\[
+ \frac{g(u)}{u^2}\ge\frac{g(Y)}{Y^2}-\frac{Y-u}{1-Y}.
+\]
+To prove this, write $g(u)/u^2=\int_0^1\Re V(us)\,ds/u$.
+In the difference the numerator for a single factor is
+\[
+ \frac{Yq}{1-usq}-\frac{u q}{1-Ysq}
+ =(Y-u)q-\frac{(Y-u)uY s^2 q^3}{(1-usq)(1-Ysq)} .
+\]
+Divide by $uY$, take real parts and average. The first term is
+nonnegative, and the integral of $(1-Ys)^{-2}$ equals $(1-Y)^{-1}$.
+Thus $G=x^2(G_Y/Y^2-(Y-x)/(1-Y))_+$ is valid.
+\item A support at any node $Y$ gives the pointwise bound
+$\log|1-Yq|\le C-W+U\Re q+W|A_0-1/q|$ with $W\ge0$.
+Its right side is at least $C-W-|U|$. Since
+$|1-uq|\le |1-Yq|+|u-Y|$, shifting the node to $u$ costs at most
+$|u-Y|\exp(W+|U|-C)$ in the logarithm, by $\log(1+r)\le r$.
+The mean of the unshifted right side is at most
+$C+Ul+W|a-A_0|$, by $\EE|\zeta|\le1$.
+Use the largest possible $|u-Y|$, $Ul$, and $|a-A_0|$
+on the respective intervals. Negate the resulting upper bound
+and take its maximum with zero. In particular this gives the
+bound $G_Y$ of the preceding rule when $x=y=Y$.
+\end{enumerate}
+
+\paragraph{Bounding the two integrals.}
+For a nonnegative lower bound $G$ on a mesh interval,
+$m|L|\le m e^{-mG}$. Differentiating the right side in $m$
+gives a common upper bound
+\[
+ \begin{cases}
+ M e^{-MG},& MG\ge1,\\
+ N e^{-NG},& NG\le1,\\
+ .368/G,&MG<1<NG.
+ \end{cases}
+\]
+Here $1/e<.368$. On the initial mesh use the kernel bound at
+the right endpoint $y$ and multiply by
+$(y-x)(|x-h|+|y-h|)/2$, an upper bound for the integral of
+$|u-h|$ by convexity. On the terminal mesh multiply just by
+$y-x$. The initial mesh must start at zero and end at $c$.
+The terminal one starts at $c$ and must reach at least $B-z$.
+All terms are nonnegative, so a partial last interval costs no
+more than a full one. The boundary term uses
+$(1-tc)e^{-MG}$ with $G$ from the separate test at $c$.
+
+\paragraph{Endpoint and derivative tests.}
+For $z=0$ one can always use $P|p(0)|\le1$. Otherwise use
+a verified affine row covering the entire box in radius and degree.
+With the local names for the coefficients in Section~\ref{sec:endpoint},
+the exponent in \eqref{eq:ep-bound} is
+\[
+ n\big(\lambda+L-x(a-l)-yI\big)-(\lambda-x)a-L-u.
+\]
+Use $l_+,j,A$ for $l,I,a$ in that expression. Indeed $x,y$ are
+nonnegative and the coefficient of $a$ is $-\lambda-(n-1)x\le0$
+for the rows used here. The maximum of the resulting affine
+expression occurs at $n=M+1$ or $N+1$.
+Multiply the exponential by $B-z$ and use $m/n\le1$.
+For a band the sum in \eqref{eq:parts} must now have upper bound
+strictly less than one.
+
+There is an alternative test of the entire box. When a row is valid
+for every translation $z=a$ in $[A,B]$, omit the selected factor.
+The left side of the resulting comparison is $P|p'(a)|=n$.
+Use $I\ge0$ in the upper exponent. Its affine majorant minus
+$\log n$ is convex as a function of $n$, so negativity at the
+two endpoints excludes the entire interval.
+
+\paragraph{Coverage.}
+The real coordinates for the central calculation have scale $10^{10}$.
+For \eqref{eq:exphigh} with $(j,N)=(7,32)$, verify $v\le32$
+before using the bound. A shifted support requiring a larger
+positive exponent may be replaced by zero as a lower bound for $g$.
+A square root upper bound can be obtained from any positive
+$r$ by rounding $(r^2+u)/(2r)$ upwards, since it exceeds or equals
+$\sqrt u$ for $u\ge0$. Iteration improves the bound before rounding
+becomes significant. For the bound on $I$, the checker starts at
+one and uses twenty iterations if the radicand is positive. For
+a norm $\sqrt{x^2+y^2}$ it starts at $|x|+|y|+10^{-10}$ and
+uses four iterations.
+
+The two real children of a cut share the cutting point.
+For the degree coordinate cut $[M,N]$ into $[M,k]$ and $[k+1,N]$.
+The resulting tree has 5,891 terminal boxes. Of these, 330
+use the derivative test. The other 5,561 use 18,084 bands, with
+686,060 initial trapezoids and 116,527 terminal rectangles.
+The 31,831 critical supports used in this step are proved separately
+by the method of Section~\ref{sec:critical-rows}.
+The files \texttt{CentralVerify000} through \texttt{CentralVerify118}
+contain the finite proofs. The theorem in \texttt{CentralFinite}
+combines them and applies the preceding bounds to every point of
+the original box.
+
+\section{A uniform integral estimate beyond radius two}
+\label{sec:ext}
+Assume $a\ge2$ and write $t=1/a$, $\alpha=al$ and
+$\lambda=m/a$. In this section $0<t\le1/2$ and $0\le\alpha\le2$
+by \eqref{eq:box}. Since $|L(y)|=\exp(-\lambda a g(y))$, it is
+useful to control $a g(y)$ uniformly as $a$ increases.
+We first refine the lower bound for this quantity near the origin.
+
+\begin{lemma}\label{lem:mylog}
+For $0\le y\le a$,
+\[
+ a g(y)\ge \frac{\alpha y(1-ty)}{1+y}.
+\]
+For $0\le y<a$ put
+\[
+ D=1+t,\quad k=\frac{y}{1-ty},\quad b=\frac{\log(1+kD)}D,\quad
+ u=\frac{k}{(1+kD)^2},\quad v=t\left(b-\frac{k}{1+kD}\right).
+\]
+Whenever $v\le2u$, a second bound is
+\begin{equation}\label{eq:mylog}
+ a g(y)\ge -\frac{\log(1-ty)}t-b
+                  +\alpha\min\{2b-k,\ u-v\}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The first claim is part of \eqref{eq:radial}. For the second,
+write $r=|q|$, $d=|q-t|$, $R=|\zeta|=d/(tr)$. Use the same
+weighted average $\EE_*$ and complex variable $w$ as in the proof
+of \eqref{eq:innerK}, and put $\omega=\Re w$.
+If $d=0$ then $|1-yq|=1-ty$.
+For $d>0$, writing $C=\min\{2b-k,u-v\}$, we will show
+\begin{equation}\label{eq:exfactor}
+ \frac r d\log|1-k(q-t)|\le b-C(1+\omega).
+\end{equation}
+The right side is nonnegative at the auxiliary point because
+$b\le k$ implies $C\le b$. As $Rr/d=a$, taking weighted averages
+of \eqref{eq:exfactor} and recalling $1+\EE_*\omega=\alpha$
+will give \eqref{eq:mylog} by factoring
+$1-yq=(1-ty)(1-k(q-t))$.
+
+Let $f(d)=\log(1+kd)/d$ and use its continuous value $k$ at zero.
+Since $|1-k(q-t)|^2=(1+kd)^2-2kd(1+\omega/r)$, applying
+$\log(1-x)\le-x$ gives the upper bound
+\[
+ r f(d)-\frac{k}{(1+kd)^2}(r+\omega)
+\]
+for the left side of \eqref{eq:exfactor}. We need two estimates.
+The first is
+\[
+ r(D-d)\le D(1-r)+tD(r+\omega).
+\]
+For $r\le t$, use $d\ge t-r$ and
+$r(1+r)\le t(1+t)\le D(1-r)$. For $r>t$, substitute
+$2td\omega=r(r^2-t^2-d^2)$. The difference between the left
+side and the last term on the right becomes
+\[
+ r\left(1-t^2-\frac{(1-t)d}2-\frac{D(r^2-t^2)}{2d}\right).
+\]
+The subtracted terms sum to at least
+$\sqrt{(1-t)D(r^2-t^2)}\ge D(r-t)$.
+The second inequality follows by squaring and using $r\le1$.
+The displayed expression is therefore at most $rD(1-r)\le D(1-r)$.
+
+For the second estimate use $0<d\le D$ and integrate
+$(1+sd)^{-1}-(1+sD)^{-1}$ from zero to $k$. This gives
+$f(d)-b=(D-d)A(d)$, where
+\[
+ A(d)=\int_0^k\frac{s\,ds}{(1+sd)(1+sD)}
+ \le\min\left\{\frac{k-b}D,\ \frac{1+kD}{1+kd}A(D)\right\}.
+\]
+The first inequality uses $A(0)$. The second follows because
+$(1+sD)/(1+sd)$ increases with $s$. Set $x=(1+kD)/(1+kd)\ge1$.
+Direct integration gives $tD A(D)=v$, so
+\[
+ \frac{k}{(1+kd)^2}-tD A(d)\ge ux^2-vx\ge u-v
+\]
+by $(x-1)(u(x+1)-v)\ge0$. Combining these two estimates yields
+$b-(2b-k)(1-r)-(u-v)(r+\omega)$, which is at most the
+right side of \eqref{eq:exfactor}. This proves the lemma.
+\end{proof}
+
+The first two terms on the right of \eqref{eq:mylog} have sum
+$\int_0^y x/((1+x)(1-tx))\,dx$, by differentiation and the value
+at zero. For any subinterval $[p,q]$ of $[0,y]$, Cauchy--Schwarz gives
+\[
+ \int_p^q\frac{x\,dx}{(1+x)(1-tx)}
+ \ge
+ \frac{\big((q^2-p^2)/2\big)^2}
+ {(q^2-p^2)/2+(1-t)(q^3-p^3)/3-t(q^4-p^4)/4}
+ \quad(p<q).
+\]
+The full interval gives $y^2/(2+4(1-t)y/3-ty^2)$.
+Adding the bounds for the two halves gives
+\begin{equation}\label{eq:splitlog}
+ \frac{3y^2}{24+8(1-t)y-3ty^2}
+ +\frac{27y^2}{72+56(1-t)y-45ty^2}.
+\end{equation}
+Both estimates hold at $y=0$ by continuity.
+
+\begin{proposition}\label{prop:ext}
+For $n\ge30$ the assumptions $d_a\ge1$, $|\mu|\le .9$ and
+$2\le a\le m/6$ are incompatible.
+\end{proposition}
+
+\begin{proof}
+Use \eqref{eq:parts} with $t=1/a$. Choose $z=.30$ for $2\le a\le3$
+and $z=0$ for $a>3$. We first establish
+\begin{equation}\label{eq:ext-end}
+ P|p(z)|/a\le .004,\qquad P|p(z)|/a\le10^{-5}\quad(a>3).
+\end{equation}
+
+\paragraph{The two endpoints.}
+For $2\le a\le3$ use \eqref{eq:double-support} with $n_0=30$, $B=3$,
+$H=5$, $x=X=.295$, $y=0$, $\lambda=1.15$, $L=-1$,
+$u=-.08$ and $v=0$ in the local notation there. The scalar
+condition holds since $(30/29)\cdot.295(5-1/5)<1.5<\log5$.
+The increase allowed in the intercept is $.885$. We will only need
+$.85$. Write $U=(1.15-.295d)R-1-.08d$ for the first exponent.
+For $0\le R\le3$ we check
+\[
+ R^2-.6dR+.09\le w(1+2U-c)\le e^{2U}
+\]
+with the following six pairs $(w,c)$. Successive intervals have
+common endpoints and begin at zero.
+\[
+\begin{array}{c|rrrrrr}
+ \text{right endpoint of }R & .22& .45& .81&1.35&1.8&3\\
+ w&.19&.44&.64&.95&1.5&2.5\\
+ c&-1.660&-.820&-.446&-.051&.406&.917
+\end{array}
+\]
+For the first inequality the right side minus the left is affine
+in $d$ and concave in $R$, so substitution at the four corners
+suffices. For the second use $w(1+2U-c)\le w e^{2U-c}$
+and $w\le e^c$. The six comparisons $w\le e^c$ follow by summing the
+Taylor polynomial for $e^c$ through degree 13, a lower bound for
+either sign of $c$. For $R\ge3$ the simpler inequality
+$R+.3\le2(1+U-.7)\le e^U$ follows from $d\le1$ and $2<e^{.7}$.
+For the second support let $U'=(.855-.1475d)R-.15-.08d$.
+For every $R\ge0$, $R+.3\le1.5(1+U'-.41)\le e^{U'}$
+since $1.5<e^{.41}$. The two estimates prove both supports.
+
+Now $a-l\ge1.1$. The exponent in \eqref{eq:ep-bound} is at most
+$n(.15-.295\cdot1.1)-.855\cdot2+1.08<-5.8$, and $e^{5.8}>250$.
+For $a>3$, use $P=\prod |a-\zeta|^{-1}$ and $|p(0)|\le1$.
+If $1\le|a-\zeta|\le3$, the chord of $\log$ on $[1,3]$
+and $|a-\zeta|+|\zeta|\ge3$ give
+$\log|a-\zeta|\ge1-|\zeta|/2$. This remains true for
+$|a-\zeta|>3$. Summing gives $P\le e^{-m/2}<10^{-5}$,
+proving \eqref{eq:ext-end}.
+
+\paragraph{Decay from one to the endpoint.}
+For $1\le y\le a-z$ we claim
+\begin{equation}\label{eq:extrad}
+ a g(y)\ge wy,\qquad
+ w=\begin{cases}.55-.26/y,& t\le .30,\\1/4,& t>.30.\end{cases}
+\end{equation}
+In this paragraph $w$ denotes a real slope.
+Put $p_0=ty$, $v=1+p_0/2-w$. We show pointwise that
+\[
+ \log|1-yq|\le p_0[v(R-1)-w],\qquad R=|\zeta|.
+\]
+Averaging gives the claim since $v\ge0$ and $\EE R\le1$.
+For fixed $R$ the squared modulus
+$|a-y-\zeta|^2/|a-\zeta|^2$ is a ratio of affine functions of
+$\Re\zeta$ with positive denominator. Its derivative has constant
+sign. The endpoints of the admissible interval come from real
+$\zeta=\pm R$ or the circle $|a-\zeta|=1$.
+For $R>a+1$ use the bound $1+y$ attained at $\zeta=a+1$,
+since the right side increases with $R$.
+
+At $\zeta=-R$ put $x=y/(a+R)$. The bound
+$\log(1-x)\le-x-x^2/2$ suffices, because
+$(p_0-x)(1+p_0)\le v p_0R$ follows from
+$p_0-x=xR/a$ and $v\ge t(1+p_0)$. At $\zeta=R\le a-1$
+the same comparison applies if $y\le a-R$, since
+$1-y/(a-R)\le1-y/(a+R)$. Otherwise let $s=y/(a-R)-1>0$.
+Consider the maximum of
+$\log s-p_0[v(R-1)-w]$. At the lower open endpoint $s\to0$
+and the difference tends to $-\infty$. At a stationary point
+$p_0 v=y/((a-R)(y-a+R))$, so $p_0vR\ge y/(a-R)=1+s$
+by $y\le a$. The proposed majorant then exceeds or equals
+$s-1/2>\log s$. The endpoint $R=a-1$ belongs to the circle.
+
+On that circle put $j=R-a\in[-1,1]$. Since
+$2a\Re\zeta=a^2+R^2-1$, squaring and substituting gives the test
+\begin{equation}\label{eq:rad-test}
+ 1+y^2+2yj-p_0(1-j^2)\le e^{2D},\qquad
+ D=(y+p_0j)(1+p_0/2-w)-p_0(1+p_0/2).
+\end{equation}
+For $y\ge12$ we have $D\ge.45y$ by setting $j=-1$,
+$w=.55$ and using $p_0\le1$. Then
+$1+y\le(1+.45y/2)^2\le e^D$, which suffices.
+
+For $1\le y\le12$ begin with $0\le p_0\le1$, $-1\le j\le1$.
+Check separately $p_0/y$ in $[0,.30]$, $[.30,1/3]$ and
+$[1/3,1/2]$, using the first slope for the first interval.
+In the third case require $p_0(y+.3)\le y$, which follows
+from $y\le a-.3$. At $p_0/y=1/3$ the second test even covers
+the larger interval $y\le a$. Discard a box only if these inequalities
+exclude it throughout, as tested at the appropriate endpoints.
+The left side of \eqref{eq:rad-test} increases with $y,j$ and
+decreases with $p_0$, since $y\ge1\ge p_0$. The exponent $D$
+increases with $j$ and is concave in $p_0$ because the quadratic
+coefficient is $(j-1)/2$. It increases with $y$ as well. For
+the first slope its derivative is $.45+p_0/2-.26p_0j/y^2>0$,
+and for the second it is $.75+p_0/2$.
+Evaluate $D$ at the lower $y,j$ and take the minimum over both
+$p_0$ endpoints, denoting the result by $D_0$. We have
+$D_0\ge-1.5$ throughout. It suffices to compare the upper
+left side with $(1+D_0/64)^{128}\le e^{2D_0}$.
+All parameters are stored in units of $1/65\,536$.
+If necessary, bisect a largest width among those for
+$y,3p_0,j$, rounding down the midpoint on the grid and including
+it in both children. The three trees in \texttt{ExRadCert}
+verify this test with 3,872 leaves in total.
+This proves \eqref{eq:extrad}.
+
+\paragraph{The two factors in integration by parts.}
+Set $J=K(y,h)/t$ and $M=|t/m+(1-th)V(h)|/t$ in
+\eqref{eq:parts}. Using $R=d/(tr)$ as in Lemma~\ref{lem:mylog}
+and $(1-th)q/(1-hq)=t+(q-t)/(1-hq)$ gives
+\[
+ J=\EE_*\frac{|q|^2}{|1-yq|\,|1-hq|},\qquad
+ M=\left|1+1/m+\EE_*\frac{w}{1-hq}\right|.
+\]
+Here again $w=r(q-t)/d$ for $d>0$, with zero contribution at the
+auxiliary point or when $d=0$. Since $1/m=t/\lambda$,
+\begin{equation}\label{eq:extM}
+ M\le\frac{\sqrt{(B-1)^2+2B\alpha}+h}{1-h^2},\qquad
+ B=(1+t/\lambda)(1-h^2).
+\end{equation}
+Indeed $(1-h^2)/(1-hq)=1+h(q-h)/(1-hq)$ and
+$|q-h|\le|1-hq|$ by squaring. Thus
+$(1-h^2)M\le |B+\EE_*w|+h$. Expand the square of the first
+term and use $|\EE_* w|\le1$ and $\Re\EE_*w=\alpha-1$.
+
+For $0\le h\le.25$, $0\le y\le.9$ and $t\le T\le.5$, we claim
+\begin{equation}\label{eq:extJ}
+ J\le \frac{1}{(1+y)(1+h)}
+       +\frac{(y+h)\alpha+T^2/2}{(1-y^2)(1-h^2)}.
+\end{equation}
+To prove it let $j=\Re q/r$ and $\omega=\Re w$. We will show
+\begin{equation}\label{eq:ext-angle}
+ \frac{r^2(1-y^2)(1-h^2)}{(1-yrj)(1-hrj)}
+ \le 1+yh+(y+h)\omega+t^2/2 .
+\end{equation}
+This suffices since replacing the two absolute values in $J$ by
+their real parts only increases the quotient. The auxiliary point
+contributes zero on the left and a positive quantity on the right.
+Averaging, using $\EE_*\omega=\alpha-1$ and enlarging $t^2$ to
+$T^2$ gives \eqref{eq:extJ}.
+
+For $r\le 2/3$ put $r=2/3,j=1$ on the left, put
+$\omega=-2/3$ on the right and omit $t^2/2$. After clearing the
+positive denominators, the right side minus the left multiplied
+by $27$ is quadratic in $y$ with leading coefficient $24-26h>0$
+and discriminant $(13h-12)(52h^3-12h^2-27h+12)<0$.
+The cubic factor is bounded below by $12-12/16-27/4>0$.
+
+For $r\ge2/3$ put $F(s)=(j-s)/\sqrt{1-2sj+s^2}$, so
+$\omega=rF(t/r)$. On $[0,3/4]$ we have
+\[
+ |F'(s)|=\frac{1-j^2}{(1-2sj+s^2)^{3/2}}\le 2.1 .
+\]
+If $j\le3/4$ the base in the denominator is at least $1-j^2$
+and at least $1/4$. If $j\ge3/4$ it is at least
+$1/16+3(1-j)/2$, its value at $s=3/4$. Split the second summand
+in two equal parts and apply the arithmetic--geometric mean
+inequality to the three terms. The cube is then at least
+$243(1-j)^2/256$, which suffices since $1+j\le2$.
+Consequently $\omega\ge rF(t)-1.05(1-r)$.
+The inequality $1.05(y+h)\le1+yh$ follows by checking the four
+corners, since the difference is affine in each variable separately.
+Thus the right side of \eqref{eq:ext-angle} is at least $r$ times
+its value at $r=1$. The left side is at most $r$ times its value
+there because
+\[
+ (1-yrj)(1-hrj)-r(1-yj)(1-hj)=(1-r)(1-ryhj^2)\ge0 .
+\]
+
+It remains to prove \eqref{eq:ext-angle} when $r=1$. Write
+$b=y+h$, $p_0=yh$ and $D=\sqrt{1-2tj+t^2}$. Rationalizing
+$D-(1-tj)$ gives
+\[
+ j-\omega=t(1-j^2)A,\qquad
+ A=\frac1D\left(1+\frac{tj}{D+1-tj}\right).
+\]
+Subtract the left side of \eqref{eq:ext-angle} from $1+yh+bj$.
+Expansion gives
+\[
+ (1-j^2)\frac{b^2-p_0(1+bj+p_0)}{1-bj+p_0 j^2}
+ \ge(1-j^2)b^2 C,\qquad
+ C=\frac{3/4-bj/4-b^2/16}{(1-bj/2)^2}.
+\]
+Indeed, increasing $p_0$ to $b^2/4$ increases the denominator
+weakly and decreases the numerator. At the start
+$1+bj+p_0\ge(1-y)(1-h)$, and at the end the numerator is
+nonnegative by $b\le6/5$. Hence it suffices to show
+$(1-j^2)A^2\le2C$. In fact this gives
+$b^2(1-j^2)C+t^2/2\ge bt(1-j^2)A$ by completing a square.
+
+For $j\le0$ we have $0<A\le1$ and $C$ decreases with $b$.
+Its derivative is $(bj^2+b-4j)/(bj-2)^3$. At $b=6/5$,
+clearing $2C\ge1-j^2$ reduces to
+$9j^4-30j^3+16j^2+15j+8\ge0$, since the quadratic part has
+negative discriminant.
+For $0\le j\le1/5$, $C\ge.60$ and
+$(1-j^2)A^2\le(1+.1/1.8)^2$ by $D^2\ge1-j^2$ and $D\ge1-tj$.
+For $1/5\le j\le1$, the inequality $8j\ge b(1+3j^2)$ follows
+from concavity and the endpoint values at $b=6/5$, so $C\ge3/4$.
+Up to $j=1/2$ the preceding bounds on $D$ give
+$(1-j^2)A^2\le(1+.25/1.5)^2$. Above $1/2$ use
+$D^2\ge5/4-j$ by minimizing in $t$, and $D\ge1-tj$ to get
+\[
+ (1-j^2)A^2\le \frac{1-j^2}{5/4-j}
+                 \left(\frac{4-j}{4-2j}\right)^2\le3/2.
+\]
+The last comparison reduces to positivity of
+$2j^4-28j^3+93j^2-92j+28$. Its second derivative is at least
+$42$, and its value and derivative at $.7$ are $.0462$ and $-.216$.
+Taylor's formula therefore bounds it below by
+$.0462-.216^2/84>0$. This proves \eqref{eq:extJ}.
+
+\paragraph{A bound for every $\lambda\ge625$.}
+We first show that $a g(y)\ge3y^2/8$ up to $.5$ and that
+$a g(y)\ge.08y$ for $.2\le y\le a-z$.
+In Lemma~\ref{lem:mylog} put $x=kD\le3$ when $0<y\le1$.
+Integration gives
+\[
+ \frac vu=t x\int_0^1 s\left(\frac{1+x}{1+sx}\right)^2ds
+ \le\frac83(\log4-3/4)<1.75 .
+\]
+Indeed the integrand increases with $x$, so use $t=1/2,x=3$.
+For $y\le.5$ we have $x\le1$, so $v/u\le1$ even by bounding
+$(1+x)/(1+sx)$ by two. Also $2b\ge k$ by
+$\log(1+x)\ge x/(1+x)$. Thus \eqref{eq:mylog} gives
+$a g(y)\ge y^2/(2+4y/3)$ by the full interval estimate after
+Lemma~\ref{lem:mylog}. This gives both desired bounds up to $.5$.
+
+For $.5\le y\le1$ we have $u-v\ge-.75u\ge-y/3$ since
+$u=y(1-ty)/(1+y)^2$. Concavity gives
+$\log(1+x)\ge (x/3)\log4$ and so $2b-k\ge-.08k\ge-.16y$.
+Here $1.38<\log4<1.40$ follows by taking the first two terms
+of the series for $\log2$ in Section~\ref{sec:smallradius}
+and bounding the rest by a geometric series.
+For $\alpha\le.32$ this gives
+$a g(y)/y\ge3/16-.32/3>.08$. For larger $\alpha$ the first
+inequality in the lemma gives $a g(y)/y\ge.32/4$. Above one
+use \eqref{eq:extrad}.
+
+Take $c=.2$ and $h=3/(4\sqrt\lambda)\le.03$. On $[0,c]$,
+$y^2/(2+4y/3)\ge7y^2/16$. By the triangle inequality
+$J\le1/(.8\cdot.97)$. Substitute $x=\sqrt\lambda y$ and
+use \eqref{eq:shiftgauss}. The first integral in \eqref{eq:parts},
+including its coefficient, is at most
+\[
+ \frac{1}{.8\cdot.97}\int_0^\infty |x-3/4|e^{-7x^2/16}\,dx
+ \le \frac{8/7-(3/4)\sqrt{4\pi/7}+9/16}{.8\cdot.97}<.92.
+\]
+We have $M\le1+1/m+1/(1-h)<2.1$. Integrating the bound
+$e^{-.08\lambda y}$ from $.2$ to infinity and using
+\eqref{eq:ext-end}, the remaining terms total at most
+$e^{-10}+2.1(12.5e^{-10}+.004)<.02$, since $e^{10}>2.6^{10}>10^4$.
+This contradicts \eqref{eq:parts}.
+
+\paragraph{The remaining compact region.}
+Use the three intervals $[0,.10],[.10,.30],[.30,.50]$ for $t$,
+each with $0\le\alpha\le2$ and $6\le\lambda\le625$.
+Write a box as
+\[
+ [t_-,T]\times[\alpha_-,A]\times[L_0,U_0].
+\]
+First replace $L_0$ by $\max(L_0,29t_-)$ because
+$\lambda=mt$ and $m\ge29$. If $L_0>U_0$ discard the box.
+At a subdivision, cut one coordinate at its midpoint rounded
+down in units of $10^{-9}$ and include the cutting point in
+both children. For a terminal box we supply $0\le h\le.25$ and
+integers $N>0$, $k_0\ge0$ with $c=k_0/N\le.9$.
+For example, the first box of \texttt{ExteriorReplay000} uses
+\[
+ [0,.025]\times[.0625,.125]\times[6.302246093,6.604492187],
+ \quad h=.24,\quad N=180,\quad k_0=162.
+\]
+These data determine a test with rational arithmetic alone.
+Here are its details.
+
+\begin{enumerate}
+\item On a mesh interval $[y,Y]$ of length $1/N$, and also at the
+single point $y=Y=c$, let $G$ be a lower bound for $a g$ on the
+portion up to $a-z$. Take the largest of zero and the following
+available bounds. When $y\ge1$ include $.55y-.26$ if $T\le.30$
+and $y/4$ otherwise, by \eqref{eq:extrad}. This is valid even if
+the box meets both cases, since $.55y-.26\ge y/4$ for $y\ge1$.
+
+When $YT<1$, put $d_0=1-YT$ and include
+$\alpha_- y d_0/(1+Y)$ by Lemma~\ref{lem:mylog}. To use the
+second bound there, regard $b$ as a function of $y,t$. Put
+\[
+ u_0=\frac{y d_0}{(1+Y)^2},\quad
+ v_0=T\left(b_+(Y,T)-\frac{Y}{1+Y}\right),\quad
+ C=\min\left\{2b_-(y,t_-)-Y/d_0,\ u_0-v_0\right\}.
+\]
+Here $b_-,b_+$ are rational bounds described below. We have
+$u\ge u_0$, $v\le v_0$, because
+\[
+ b(y,t)=\int_0^y\frac{dx}{(1+x)(1-tx)}
+\]
+and both this integral and its difference from $y/(1+y)$
+increase in each variable. For the difference subtract
+$1/(1+x)^2$ in the integrand. Consequently, if $v_0\le2u_0$,
+include the following lower bound from \eqref{eq:splitlog} and
+\eqref{eq:mylog},
+\[
+ \frac{3y^2}{24+8(1-t_-)Y-3t_-y^2}
+ +\frac{27y^2}{72+56(1-t_-)Y-45t_-y^2}
+ +\min\{\alpha_- C,AC\}.
+\]
+The minimum covers either sign of the coefficient.
+
+For $s=(1+t)y/(2+(1-t)y)<1$ we have
+$(1+y)/(1-ty)=(1+s)/(1-s)$. Integrating the geometric
+series of $2/(1-s^2)$ gives
+\[
+ b_-(y,t)=\frac2{1+t}\sum_{i=0}^{7}\frac{s^{2i+1}}{2i+1},
+ \qquad b_+(y,t)=b_-(y,t)+\frac{2s^{17}}{17(1-s^2)(1+t)} .
+\]
+The remainder bound replaces every further odd denominator by $17$.
+
+\item Let $E(y,Y)$ bound $e^{-L_0 G}$ from above. To compute it,
+round $L_0 G$ down to a multiple of $10^{-9}$, apply
+\eqref{eq:exphigh} with $(3,16)$ to its negative and round up
+in units of $10^{-9}$. By construction $|L|\le E(y,Y)$ on
+the part of the interval needed in the integral.
+For $0\le y\le Y\le c$ take
+\[
+ J_0(y,Y)=\frac1{(1+y)(1+h)}
+       +\frac{(Y+h)A+T^2/2}{(1-Y^2)(1-h^2)} .
+\]
+This bounds $J$ by \eqref{eq:extJ}. In \eqref{eq:extM} put
+$B_0=(1+T/L_0)(1-h^2)$. We have $1-h^2\le B\le B_0$.
+Use $B_0$ in $2B\alpha$, with $\alpha$ replaced by $A$,
+and $\max(h^2,B_0-1)$ for $|B-1|$. Denote the result by $M_0$,
+rounding the square root of $x$ up by taking
+$(1+\lfloor\sqrt{\lceil10^{24}x\rceil}\rfloor)/10^{12}$.
+
+\item Sum upper rectangles on the uniform mesh from zero to two.
+Write $S_1,S_2$ for the sums including interval length over
+$[0,c]$ and $[c,2]$, respectively. Their heights, rounded upwards
+in units of $10^{-9}$, are
+\[
+ \max(Y-h,h-y)\,J_0(y,Y) E(y,Y)
+ \quad\hbox{and}\quad E(y,Y),
+\]
+respectively. If $a-z<2$ the extra nonnegative rectangles only
+increase the result. For the portion beyond two use
+\[
+ R_0=\begin{cases}
+ e^{-.84 L_0}/.55,& T\le.30,\\
+ 4e^{-L_0/2},&T>.30 .
+ \end{cases}
+\]
+Indeed \eqref{eq:extrad} gives these bounds upon integrating,
+with the factor $\lambda$ included, before replacing $\lambda$
+by $L_0$. Round the exponentials as for $E$ above.
+Let $P_0=10^{-5}$ for $T\le.30$ and $.004$ otherwise.
+This bounds the endpoint by \eqref{eq:ext-end}.
+\end{enumerate}
+
+Finally the test for the box is
+\[
+ (1-t_-c)E(c,c)+U_0 S_1+M_0\big(U_0 S_2+R_0+P_0\big)<1 .
+\]
+The expression on the left bounds the right side of
+\eqref{eq:parts}, since $mt=\lambda$ and $m/n\le1$.
+The subdivisions recorded in \texttt{ExteriorReplay} use
+1,303 nonempty terminal boxes and seven empty ones. The nonempty
+boxes pass the test with a total of 204,432 mesh intervals.
+The recursion in \texttt{ExteriorPlan} checks both children at
+each subdivision, so the comparison holds throughout the original
+region. This final contradiction proves the proposition.
+\end{proof}
+
+\section{Conclusion and verification}\label{sec:finish}
+
+\subsection{Putting the estimates together}
+Fix a zero $a$ with $d_a\ge\sigma_1(p)$. The pure power, repeated
+root, regular polygon and two-site cases were settled at the beginning
+of Section~\ref{sec:start}. In all other cases we have a positive
+variance, a simple root and at least two distinct critical points.
+Normalize the median, scale and rotation as in Section~\ref{sec:normal}.
+
+Proposition~\ref{sm:main} treats $2\le n\le6$, using the signed
+comparisons of Proposition~\ref{prop:finite-comparison} for $n=5,6$.
+Suppose $n\ge7$. Theorem~\ref{th:ninetenths} gives $R<.9$, so
+$|\mu|\le R<.9$ because $d_a\ge1$. By \eqref{eq:aa} we have $a>0$. Since the other roots do not
+all coincide, Theorem~\ref{th:ranks7} gives $a<a_0$. If $7\le n\le31$, Proposition~\ref{prop:finite-comparison} now gives a contradiction. If
+$n\ge32$ we have $m\ge31$ and $a_0=m/6$. The three intervals
+\[
+ (0,.36],\qquad [.36,2],\qquad [2,m/6]
+\]
+are covered by Sections~\ref{sec:smallradius}, \ref{sec:central}
+and \ref{sec:ext}, respectively. Each contradicts the comparison
+in Section~\ref{sec:parts}. This exhausts the possibilities.
+
+Thus in every case $d_a\ge\sigma_1(p)$ forces one of the specified
+forms. In these forms there is equality. Indeed for a monic
+$p(z)=(z-b)^n-C$ with $C\ne0$ every vertex is at distance
+$|C|^{1/n}$ from $b$, the only critical point. Rotating a trial center by each multiple of $2\pi/n$ about $b$
+leaves the sum of distances unchanged. These centers average to $b$,
+so convexity shows that $b$ is a median. For $p(z)=(z-a)(z-b)^{n-1}$ the computation in
+Section~\ref{sec:small} gives $|a-b|/n$. A nonzero leading coefficient
+does not affect either list of roots. This proves Theorems A and B.
+
+\subsection{Reading the formal statement}
+\texttt{Borcea/MainDefinitions.lean} imports only Mathlib \cite{mathlib}.
+It forms the sum of distances by mapping the function $z\mapsto|z-c|$
+over the multiset of polynomial roots. A multiset records a separate
+copy for each occurrence. Division by the degree gives the mean,
+whose infimum defines \texttt{sigmaOne}. The distance to the nearest
+critical point is the infimum over the set of derivative roots.
+The supremum over the original root set gives
+\texttt{criticalHausdorff}. The degree assumption makes both finite
+sets nonempty by the fundamental theorem of algebra, and the continuous
+minimum argument in Section~\ref{sec:start} justifies the infimum over
+centers. These attainment facts are also proved in Lean.
+
+\texttt{Borcea/MainStatements.lean} imports this single file. The
+statements are propositions, expressions that Lean can check for
+well-formedness independently of their proofs. The formal version
+of Theorem B says, with $A$ the leading coefficient, that
+$d_a=\sigma_1(p)$ if and only if
+\[
+ p(z)=A((z-b)^n-C)\quad\text{for some }b,C,\qquad\text{or}\qquad
+ p(z)=A(z-a)(z-b)^{n-1}\quad\text{for some }b .
+\]
+For positive variance the first identity forces $C\ne0$, so
+$C=(a-b)^n$ and the roots are precisely $b+(a-b)u$ for $u^n=1$,
+each once. The second forces $a\ne b$. For zero variance both
+descriptions admit the pure power. The multiset equivalence with the
+geometric version is proved in \texttt{Borcea/Consequences.lean}.
+
+The proofs in \texttt{Borcea/Proofs.lean} derive both theorems from
+the exclusion just proved. This file also proves the direct statement
+\[
+ \forall a\in p^{-1}(0)\ \exists w\in(p')^{-1}(0)\
+ \forall c\in\mathbb C,\qquad
+ |w-a|\le\frac1n\sum_i|b_i-c|.
+\]
+Indeed choose a nearest derivative root once. The inequality with
+the minimum then implies all the displayed inequalities. Conversely
+take the minimum over $c$ and then the maximum over $a$.
+The same critical point thus works for all centers, as stated in
+the pointwise formulation.
+
+\subsection{How a finite check becomes a proof}
+Lean represents a proof by a term whose type is the proposition proved.
+The kernel checks that type by the rules of its underlying type theory
+\cite{lean}. One of those rules is conversion. For example, a proof
+of $3=3$ also proves $1+2=3$ when the addition reduces to $3$.
+This explains how computations on natural numbers enter the argument.
+The general mathematical lemma for a box says that if a specified test
+evaluates to true then the box cannot contain a remaining configuration.
+A concrete list of integers supplies a proposed witness for the test.
+Reflexivity at true has the required type only when the actual test
+reduces to true. The kernel also checks the lemma interpreting the test.
+
+For example, in the quartic calculation one terminal comparison is a
+disjunction of three strict integer inequalities. A failed comparison
+can be replaced by proofs for four smaller squares. The theorem
+combining the children is proved for arbitrary coordinates and the
+proof at the top is for the entire original square. For signed rules,
+the input includes a list of nodes, integer weights and indices of
+proved endpoint or supporting inequalities. The code translates a
+compact text representation into explicit terms. Closed bisections,
+bounds on the error of the monomials and the strict comparison are
+verified for the resulting terms. Choosing a bad index cannot certify
+an invalid bound. The proofs require the parameters of the selected
+support and its validity at the relevant box.
+Numerical optimization helps find candidates and has no role in the
+logical inference from a successful test.
+
+An exact acceleration is useful for the moment sums in
+Section~\ref{sec:signedrules}. For either sign of the integer weights,
+write $w_i\ge0$ for the corresponding magnitudes and $x_i$ for
+the integer nodes, before restoring scale factors. Choose $B=2^{1536}$.
+When $\sum_i w_i(1+x_i)^n<B$, each of the first $n$ moments is less
+than $B$, so the digits of
+\[
+ \sum_i w_i\sum_{j=0}^{n-1}(x_iB)^j
+     =\sum_{j=0}^{n-1}\left(\sum_i w_i x_i^j\right)B^j
+\]
+recover all of them. For positive $x_i$ the inner sum is
+$((x_iB)^n-1)/(x_iB-1)$. At $x_i=0$ it is one. The size bound
+rules out carries. The code uses the ordinary expression when the
+bound is unavailable. The equivalence with that expression is proved
+in \texttt{FastCharges.lean}. Thus a single division can replace
+many separate multiplications without changing the result.
+
+\subsection{Scope and reproduction}
+The two main theorems, their rootwise formulations and the finite
+exclusions they require have Lean proofs. Corollary~\ref{cor:all},
+the historical discussion and the prose explanations are mathematical
+text. The manuscript and the proof assistant use the same main
+reductions, but their auxiliary bounds and the order of some steps
+differ. The accompanying proof map records those differences.
+
+The source distribution pins Lean 4.24.0 and the Mathlib revision.
+
+\texttt{VerifyMainDefinitions.lean} checks the import
+boundary. \texttt{VerifyManuscript.lean} checks the types of the
+main theorems against the independent statements.
+\texttt{VerifyAll.lean} traverses the transitive dependencies of
+the project declarations, including private and generated ones.
+Its permitted axioms are propositional extensionality, classical
+choice and the soundness of quotient types. Respectively, these
+identify logically equivalent propositions, allow selection from
+nonempty types, and identify equivalent representatives in a quotient.
+No axiom asserting correctness of a native compiler or external
+numerical program is used. A reader can reproduce the checks from the
+repository root using the instructions in the README.
+\phantomsection
+\addcontentsline{toc}{section}{References}
+\begin{thebibliography}{9}
+\bibitem{complex}
+L.~V. Ahlfors,
+\emph{Complex Analysis}, third edition, McGraw--Hill, 1979,
+Chapter~4. Maximum modulus and the argument principle.
+
+\bibitem{lean}
+L.~de Moura and S.~Ullrich,
+\href{https://lean-lang.org/papers/lean4.pdf}{The Lean 4 theorem prover and programming language},
+\emph{Automated Deduction -- CADE 28}, Lecture Notes in Computer Science
+12699, Springer, 2021, 625--635.
+
+\bibitem{variance}
+D.~Khavinson, R.~Pereira, M.~Putinar, E.~B. Saff and S.~Shimorin,
+\href{https://arxiv.org/abs/1010.5167}{Borcea's variance conjectures on the critical points of polynomials},
+in \emph{Notions of Positivity and the Geometry of Polynomials},
+Trends in Mathematics, Birkh\"auser, 2011. See Conjectures 1 and 2 and
+the example following them.
+
+\bibitem{mathlib}
+The mathlib Community,
+\href{https://arxiv.org/abs/1910.09336}{The Lean mathematical library},
+\emph{Proceedings of the 9th ACM SIGPLAN International Conference on
+Certified Programs and Proofs}, 2020, 367--381.
+
+\bibitem{pereira}
+R.~Pereira,
+\href{https://www.sciencedirect.com/science/article/pii/S0022247X03004657}{Differentiators and the geometry of polynomials},
+\emph{Journal of Mathematical Analysis and Applications} \textbf{285}
+(2003), 336--348.
+
+\bibitem{rahman}
+Q.~I. Rahman and G.~Schmeisser,
+\emph{Analytic Theory of Polynomials}, London Mathematical Society
+Monographs, New Series 26, Clarendon Press, Oxford, 2002,
+Section~3.4.
+
+\bibitem{digest}
+T.~Tao,
+\href{https://terrytao.wordpress.com/2026/08/12/a-digestion-of-the-proof-of-sendovs-conjecture/}{A digestion of the proof of Sendov's conjecture},
+\emph{What's New}, 12 August 2026.
+\end{thebibliography}
+\end{document}

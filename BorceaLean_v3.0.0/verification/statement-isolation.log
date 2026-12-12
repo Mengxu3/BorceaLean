@@ -1,0 +1,23 @@
+PASS — project imports [Borcea.MainDefinitions, Borcea.MainStatements]
+def Borcea.FirstVariance : Prop :=
+∀ (p : Polynomial ℂ), 2 ≤ p.natDegree → Borcea.criticalHausdorff p ≤ Borcea.sigmaOne p
+def Borcea.FirstVarianceExplicit : Prop :=
+∀ (p : Polynomial ℂ),
+  2 ≤ p.natDegree →
+    ∀ (a : ℂ),
+      Polynomial.eval a p = 0 →
+        ∃ w,
+          Polynomial.eval w (Polynomial.derivative p) = 0 ∧
+            ∀ (c : ℂ), ‖w - a‖ ≤ (Multiset.map (fun z => ‖z - c‖) p.roots).sum / ↑p.natDegree
+def Borcea.EqualityAtRoot : Prop :=
+∀ (p : Polynomial ℂ),
+  2 ≤ p.natDegree →
+    ∀ (a : ℂ),
+      Polynomial.eval a p = 0 →
+        (Borcea.rootDistance (Polynomial.derivative p) a = Borcea.sigmaOne p ↔
+          (∃ b c, p = Polynomial.C p.leadingCoeff * ((Polynomial.X - Polynomial.C b) ^ p.natDegree - Polynomial.C c)) ∨
+            ∃ d,
+              p =
+                Polynomial.C p.leadingCoeff *
+                  ((Polynomial.X - Polynomial.C a) * (Polynomial.X - Polynomial.C d) ^ (p.natDegree - 1)))
+PASS — compiled both public files with no project proof files available.

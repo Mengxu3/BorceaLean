@@ -1,0 +1,27 @@
+name: Verify first variance and equality
+
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check file integrity and the project import graph
+        run: |
+          python3 scripts/verify.py --manifest
+          python3 scripts/test_dependency_checks.py
+          python3 scripts/count_certificates.py | diff -u verification/counts.txt -
+      - uses: leanprover/lean-action@v1
+        with:
+          auto-config: "false"
+          use-mathlib-cache: "true"
+          build: "false"
+      - name: Check the two public files in isolation
+        run: lake env python3 scripts/check_statement_isolation.py
+      - name: Compile all project sources and audit the proofs
+        run: lake env python3 scripts/verify.py --jobs 2
