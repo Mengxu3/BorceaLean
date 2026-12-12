@@ -4,7 +4,7 @@
 
 A Lean 4 formalization of Borcea's first variance conjecture for complex polynomials of arbitrary degree, including a classification of equality cases, together with a stronger Gershgorin-type critical-point localization theorem for sufficiently large degrees.
 
-**Verification status:** The v2.0.0 large-degree results have been verified on macOS and Linux ARM64. The v3.0.0 all-degree proof package includes formal verification records; independent full-source replay and further mathematical review are in progress.
+**Verification status:** On December 12, 2026, an independent full-source replay of v3.0.0 on macOS ARM64 successfully verified all 1,051 project modules and passed the final theorem and transitive axiom audits. The independent Linux ARM64 replay is in progress. The v2.0.0 large-degree results were previously verified on both platforms. Further human mathematical review is ongoing.
 
 ## 1. Mathematical Results
 
@@ -69,7 +69,7 @@ $$
 
 For $n=2$, the two descriptions coincide. When $\sigma_1(f)=0$, all zeros coincide and equality holds at the common zero.
 
-Theorems A and B are the principal results of v3.0.0, whose independent full replay is in progress.
+Theorems A and B are the principal results of v3.0.0 and have passed independent full-source Lean verification on macOS ARM64.
 
 ### Theorem C. A Stronger Critical-Point Localization Theorem
 
@@ -139,7 +139,7 @@ These consequences follow mathematically from Theorem A; they are not presented 
 
 | Version | Mathematical results | Verification status |
 |---|---|---|
-| [v3.0.0](https://github.com/Mengxu3/BorceaLean/releases/tag/v3.0.0) | All-degree first variance inequality and complete equality classification | Supplied formal verification records; independent full replay in progress |
+| [v3.0.0](https://github.com/Mengxu3/BorceaLean/releases/tag/v3.0.0) | All-degree first variance inequality and complete equality classification | Independent macOS ARM64 replay passed; Linux ARM64 replay in progress |
 | [v2.0.0](https://github.com/Mengxu3/BorceaLean/releases/tag/v2.0.0) | Large-degree first variance inequality and stronger Gershgorin-type localization theorem | Verified on macOS and Linux ARM64 |
 
 ### v3.0.0 — All-Degree Proof
@@ -297,7 +297,11 @@ f897ebcf72cd16f89ab4577d0c826cd14afaafc7
 | Independent statement isolation check | Passed |
 | SHA-256 integrity check | Passed |
 | Project dependency check | Passed |
-| Independent macOS ARM64 replay | In progress |
+| Independent macOS ARM64 replay | Passed (December 12, 2026) |
+| Final theorem statement checks | 3/3 passed |
+| Declarations in audited dependency graph | 270,302 |
+| Theorem entries (including auxiliaries) | 138,414 |
+| `sorryAx` or additional mathematical axioms in audited dependency graph | None |
 | Independent Linux ARM64 replay | In progress |
 
 The supplied verification records report successful checks of the three principal theorems using only the standard Lean axioms. See the [v3.0.0 verification report](BorceaLean_v3.0.0/verification/VERIFICATION.md) for the precise scope of these checks.
@@ -323,7 +327,15 @@ Classical.choice
 Quot.sound
 ```
 
-The independent full replay of v3.0.0 is ongoing.
+The independent macOS ARM64 replay completed successfully on December 12, 2026, using Lean 4.24.0. Its final output was:
+
+```text
+PASS 1051 modules, 270302 declarations, 138414 theorem entries (including auxiliaries)
+Axioms in the full dependency graph [propext, Quot.sound, Classical.choice]
+PASS source build and axiom audit for the all-degree theorem
+```
+
+The three principal theorem declarations and the geometric equality characterization `Borcea.first_variance_eq_iff_roots` were audited. Independent Linux ARM64 verification and human mathematical review remain ongoing.
 
 ## 8. Repository Structure
 
@@ -472,7 +484,7 @@ The repository contains formal proof developments for:
 
 Ongoing work includes:
 
-- Completion of independent full-source verification of v3.0.0 on macOS and Linux.
+- Completion of independent full-source verification of v3.0.0 on Linux (macOS replay passed on December 12, 2026).
 - Integration of the stronger large-degree localization theorem into the unified formal development.
 - Further mathematical review and simplification of the proofs.
 - Preparation of a revised manuscript for publication.
