@@ -442,29 +442,7 @@ lake env lean FinalAudit16.lean
 
 Alternatively, the original source can be obtained directly from the [v2.0.0 release](https://github.com/Mengxu3/BorceaLean/releases/tag/v2.0.0).
 
-## 10. Research History and Contributions
-
-The project developed in two principal stages.
-
-**Stage I — Large-Degree Results**
-
-Mengxu Yuan developed the initial sufficiently large degree proof of Borcea's first variance conjecture through a stronger Gershgorin-type critical-point localization theorem, together with its Lean 4 formalization.
-
-This development is preserved in v2.0.0.
-
-**Stage II — All-Degree Results**
-
-Ao Shen subsequently developed the computer-assisted proof covering arbitrary degrees and the complete classification of equality cases, together with the corresponding Lean formalization.
-
-The all-degree development builds in part upon the earlier formalized mathematical infrastructure.
-
-Mengxu Yuan contributed the preceding large-degree development, independent verification, repository integration, and public release of the proof artifacts.
-
-Hristo Sendov has joined the project as a coauthor by agreement of the authors. The above account records the original development history; individual contributions to subsequent mathematical review and manuscript revisions will be documented as the work progresses.
-
-The two developments are maintained together in this repository while preserving their individual mathematical scope and version histories.
-
-## 11. AI Assistance
+## 10. AI Assistance
 
 AI models, including OpenAI models, were used extensively in the mathematical research, development of proof arguments, search for computational certificates, Lean formalization, verification infrastructure, and manuscript preparation.
 
@@ -476,7 +454,7 @@ The authors are responsible for the final mathematical statements, interpretatio
 
 Independent macOS and Linux replays have passed. Further external replication and human mathematical review are encouraged.
 
-## 12. Current Status and Future Work
+## 11. Current Status and Future Work
 
 The repository contains formal proof developments for:
 
@@ -494,13 +472,13 @@ Ongoing work includes:
 
 Historical releases will be preserved for reproducibility and citation.
 
-## 13. Authors
+## 12. Authors
 
 - **Hristo Sendov** — Department of Mathematics, Western University
 - **Ao Shen** — [GitHub (@Leo579172)](https://github.com/Leo579172)
 - **Mengxu Yuan** — [GitHub (@Mengxu3)](https://github.com/Mengxu3)
 
-## 14. References
+## 13. References
 
 - J. Borcea, *Maximal and inextensible polynomials and the geometry of the spectra of normal operators*.
 - D. Khavinson, R. Pereira, M. Putinar, E. B. Saff, and S. Shimorin, [Borcea's variance conjectures on the critical points of polynomials](https://arxiv.org/abs/1010.5167).
