@@ -1,6 +1,6 @@
 # BorceaLean
 
-**[Ao Shen](https://github.com/Leo579172) and [Mengxu Yuan](https://github.com/Mengxu3)**
+**Hristo Sendov, [Ao Shen](https://github.com/Leo579172) and [Mengxu Yuan](https://github.com/Mengxu3)**
 
 A Lean 4 formalization of Borcea's first variance conjecture for complex polynomials of arbitrary degree, including a classification of equality cases, together with a stronger Gershgorin-type critical-point localization theorem for sufficiently large degrees.
 
@@ -460,6 +460,8 @@ The all-degree development builds in part upon the earlier formalized mathematic
 
 Mengxu Yuan contributed the preceding large-degree development, independent verification, repository integration, and public release of the proof artifacts.
 
+Hristo Sendov has joined the project as a coauthor by agreement of the authors. The above account records the original development history; individual contributions to subsequent mathematical review and manuscript revisions will be documented as the work progresses.
+
 The two developments are maintained together in this repository while preserving their individual mathematical scope and version histories.
 
 ## 11. AI Assistance
@@ -494,14 +496,15 @@ Historical releases will be preserved for reproducibility and citation.
 
 ## 13. Authors
 
+- **Hristo Sendov** — Department of Mathematics, Western University
 - **Ao Shen** — [GitHub (@Leo579172)](https://github.com/Leo579172)
 - **Mengxu Yuan** — [GitHub (@Mengxu3)](https://github.com/Mengxu3)
 
 ## 14. Citation
 
-When referring to the all-degree proof and its formalization, please cite:
+When referring to the all-degree project and its formalization under the current authorship, please cite:
 
-> Ao Shen and Mengxu Yuan, *BorceaLean: A Lean 4 Formalization of Borcea's First Variance Conjecture*, version 3.0.0, 2026. https://github.com/Mengxu3/BorceaLean/releases/tag/v3.0.0
+> Hristo Sendov, Ao Shen and Mengxu Yuan, *BorceaLean: A Lean 4 Formalization of Borcea's First Variance Conjecture*, version 3.0.0, 2026. https://github.com/Mengxu3/BorceaLean/releases/tag/v3.0.0
 
 When referring specifically to the original large-degree proof or the stronger Gershgorin-type localization theorem, please cite:
 
