@@ -474,7 +474,7 @@ Historical releases will be preserved for reproducibility and citation.
 
 ## 12. Authors
 
-- **Hristo Sendov** — Department of Mathematics, Western University
+- **Hristo Sendov** — Department of Statistical and Actuarial Sciences, Western University — [Faculty Profile](https://www.uwo.ca/stats/people/bios/hristo-sendov.html)
 - **Ao Shen** — [GitHub (@Leo579172)](https://github.com/Leo579172)
 - **Mengxu Yuan** — [GitHub (@Mengxu3)](https://github.com/Mengxu3)
 
