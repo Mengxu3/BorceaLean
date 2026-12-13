@@ -1,0 +1,45 @@
+
+name: Lean 4 Verification
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'BorceaLean_v3.0.0/**'
+      - '.github/workflows/lean.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+
+    defaults:
+      run:
+        working-directory: BorceaLean_v3.0.0
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check file integrity
+        run: |
+          python3 scripts/verify.py --manifest
+          python3 scripts/test_dependency_checks.py
+          python3 scripts/count_certificates.py | diff -u verification/counts.txt -
+
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: BorceaLean_v3.0.0
+          auto-config: "false"
+          use-github-cache: "false"
+          use-mathlib-cache: "true"
+          build: "false"
+
+      - name: Check statement isolation
+        run: lake env python3 scripts/check_statement_isolation.py
+
+      - name: Verify all Lean proofs and audit axioms
+        run: lake env python3 -u scripts/verify.py --jobs 2
