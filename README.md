@@ -1,5 +1,7 @@
 # BorceaLean
 
+[![Lean 4 Verification](https://github.com/Mengxu3/BorceaLean/actions/workflows/lean.yml/badge.svg)](https://github.com/Mengxu3/BorceaLean/actions/workflows/lean.yml)
+
 **Hristo Sendov, [Ao Shen](https://github.com/Leo579172) and [Mengxu Yuan](https://github.com/Mengxu3)**
 
 A Lean 4 formalization of Borcea's first variance conjecture for complex polynomials of arbitrary degree, including a classification of equality cases, together with a stronger Gershgorin-type critical-point localization theorem for sufficiently large degrees.
